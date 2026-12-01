@@ -55,6 +55,71 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/certificate.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/certificate.html"/>
   </url>
+  <url><loc>https://www.dgxingyoujia.com/cities.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/cities.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/cities.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/cities.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-dongguan.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-dongguan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-dongguan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-dongguan.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-foshan.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-foshan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-foshan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-foshan.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-guangzhou.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-guangzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-guangzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-guangzhou.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-hangzhou.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-hangzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-hangzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-hangzhou.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-huizhou.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-huizhou.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-huizhou.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-huizhou.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-kunshan.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-kunshan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-kunshan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-kunshan.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-ningbo.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-ningbo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-ningbo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-ningbo.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-qingdao.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-qingdao.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-qingdao.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-qingdao.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-shanghai.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-shanghai.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-shanghai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-shanghai.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-shenzhen.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-shenzhen.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-shenzhen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-shenzhen.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-suzhou.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-suzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-suzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-suzhou.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/city-zhongshan.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-zhongshan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-zhongshan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-zhongshan.html"/>
+  </url>
   <url><loc>https://www.dgxingyoujia.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/contact.html"/>
@@ -64,6 +129,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/equipment.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/equipment.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/equipment.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/gallery.html</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/gallery.html"/>
   </url>
   <url><loc>https://www.dgxingyoujia.com/index.html</loc><changefreq>monthly</changefreq><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/index.html"/>
@@ -718,6 +788,71 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/certificate.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/certificate.html"/>
   </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/cities.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/cities.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/cities.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/cities.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-dongguan.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-dongguan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-dongguan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-dongguan.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-foshan.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-foshan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-foshan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-foshan.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-guangzhou.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-guangzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-guangzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-guangzhou.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-hangzhou.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-hangzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-hangzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-hangzhou.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-huizhou.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-huizhou.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-huizhou.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-huizhou.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-kunshan.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-kunshan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-kunshan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-kunshan.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-ningbo.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-ningbo.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-ningbo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-ningbo.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-qingdao.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-qingdao.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-qingdao.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-qingdao.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-shanghai.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-shanghai.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-shanghai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-shanghai.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-shenzhen.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-shenzhen.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-shenzhen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-shenzhen.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-suzhou.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-suzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-suzhou.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-suzhou.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/city-zhongshan.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/city-zhongshan.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/city-zhongshan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/city-zhongshan.html"/>
+  </url>
   <url><loc>https://www.dgxingyoujia.com/zh/contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/contact.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/contact.html"/>
@@ -727,6 +862,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/equipment.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/equipment.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/equipment.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/gallery.html</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/gallery.html"/>
   </url>
   <url><loc>https://www.dgxingyoujia.com/zh/index.html</loc><changefreq>monthly</changefreq><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/index.html"/>
@@ -1133,15 +1273,5 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/tags.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/tags.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/tags.html"/>
-  </url>
-  <url><loc>https://www.dgxingyoujia.com/gallery.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/gallery.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/gallery.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/gallery.html"/>
-  </url>
-  <url><loc>https://www.dgxingyoujia.com/zh/gallery.html</loc><changefreq>monthly</changefreq><priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/gallery.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/gallery.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/gallery.html"/>
   </url>
 </urlset>
