@@ -86,13 +86,19 @@ To make the repository public:
 
 Check `contact.php` (recipient address) and the image licensing before doing that.
 
-**Pushing from the build machine.** Direct HTTPS to github.com is blocked on this network (curl times out,
-git reports `Connection was reset`); the local proxy on port 7897 works. Push through it, per command:
+**Pushing from the build machine.** Two things are already configured in this clone, so `git push` runs
+without any prompt:
 
-    git -c http.proxy=http://127.0.0.1:7897 push
+1. **Proxy** — direct HTTPS to github.com is blocked on this network (curl times out, git reports
+   `Connection was reset`); port 7897 works and is set repo-locally:
+   `git config http.proxy http://127.0.0.1:7897`.
+2. **Credentials** — the GitHub CLI token is handed to git directly, so the Git Credential Manager dialog
+   never opens: `git config credential.https://github.com.helper '!gh auth git-credential'`, set in this
+   clone and in `~/.gitconfig` for every GitHub remote. The token lives in the CLI keyring with the
+   `repo`, `workflow` and `gist` scopes.
 
-or once per clone, `git config http.proxy http://127.0.0.1:7897`. Nothing else about the repository
-depends on the proxy.
+Verified with interactivity switched off — `GIT_TERMINAL_PROMPT=0 git push` and `git ls-remote` both
+succeed. The only remaining manual step is `gh auth login` again if the token is ever revoked.
 
 **GitHub Pages** is not enabled: the site is static except the inquiry form, so Pages would serve every page
 but the form would fall back to the `mailto:` link (see 8.3). Use PHP hosting for the full behaviour.
@@ -613,12 +619,16 @@ Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示
 
     gh repo edit Dingjinjin-chihiro/xingyoujia-website --visibility public --accept-visibility-change-consequences
 
-**这台机器直连 github.com 的 443 是不通的**（curl 超时、git 报 `Connection was reset`），本地 7897 端口有代理，
-推送时带上：
+**推送已经全自动，不用点任何弹窗。** 两件事都在这个克隆里配好了：
 
-    git -c http.proxy=http://127.0.0.1:7897 push
+1. 代理：这台机器直连 github.com 的 443 不通（curl 超时、git 报 `Connection was reset`），7897 端口可用，
+   已写进仓库配置 `git config http.proxy http://127.0.0.1:7897`。
+2. 凭据：把 GitHub CLI 的 token 直接交给 git，Git Credential Manager 的弹窗不会再出现——
+   `git config credential.https://github.com.helper '!gh auth git-credential'`，本仓库和 `~/.gitconfig` 都设了；
+   token 存在 CLI 的 keyring 里，带 `repo` / `workflow` / `gist` 权限。
 
-没用代理的时候，仓库其他部分一切照旧。
+验证方式：把交互关掉跑 `GIT_TERMINAL_PROMPT=0 git push` 与 `git ls-remote`，都成功。唯一还需要手动的一步，
+是 token 失效后用 `gh auth login` 重新授权一次。
 
 **GitHub Pages 没有开**：全站是静态的，只有询盘表单需要 PHP。放 Pages 上页面都能看，但表单会退回
 `mailto:` 链接（见 8.3）；要完整体验就用 PHP 空间。
