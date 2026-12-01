@@ -93,5 +93,31 @@
 <script src="assets/js/site.js?v=21" defer></script>
 <script src="assets/js/search-index.js?v=21" defer></script>
 <script src="assets/js/search.js?v=21" defer></script>
+
+<!--json-ld-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.dgxingyoujia.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Search"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!--/json-ld-->
 </body>
 </html>
