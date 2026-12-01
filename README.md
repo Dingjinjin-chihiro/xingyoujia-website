@@ -576,4 +576,4 @@ Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示
 
 URL 没有 1:1 照搬（原站是 `products_detail/40.html`，这里是 `p-Pulley.html`）；视觉是重绘而非像素级
 复制；原站 60 个单图相册页用 9 张团队照代表；6 个标签页用 `tags.html` + 搜索代替；暂未加 JSON-LD 结构化数据。
-这三件事都可以按需补：URL 镜像 + 301、相册页、像素级视觉。
+以上每一项都可以按需补：URL 镜像 + 301、相册页、城市落地页、像素级视觉、JSON-LD。
