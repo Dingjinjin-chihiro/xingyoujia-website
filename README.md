@@ -19,7 +19,8 @@ diff and ship.
 7. [Verification](#7-verification)
 8. [Run, configure, deploy](#8-run-configure-deploy)
 9. [Known limits](#9-known-limits)
-10. [中文说明](#中文说明)
+10. [Feature parity with the reference](#10-feature-parity-with-the-reference)
+11. [中文说明](#中文说明)
 
 ---
 
@@ -442,6 +443,64 @@ bump that number in every page — otherwise browsers keep serving the old file.
 
 ---
 
+## 10. Feature parity with the reference
+
+What the reference site (dgxingyoujia.com) actually runs, versus what this site does. "Copied" means the
+function exists here with the same purpose; the implementation underneath is ours.
+
+### 10.1 Copied and working
+
+| Reference function | Here |
+|---|---|
+| Home: hero carousel, product picks, company stats, industry switcher, advantages, latest news, inquiry band | all present |
+| Product family list -> detail -> specification table -> related products -> quote request | all present, plus live tab counts, keyword filter and shareable `?cat=` / `?q=` URLs |
+| News list, categories, article page, related reading | all present (pagination + 4 categories) |
+| 6 industry pages; company profile, equipment, certificates, partners, advantages | all present |
+| Contact details, inquiry form, WhatsApp float | all present; the form adds a honeypot, inline validation and a `mailto:` fallback |
+| Language switch, breadcrumbs, footer, sitemap | all present, with fuller `hreflang` than the reference |
+| `globalSearch` site search | rebuilt as a standalone search page with its own index (140 EN / 87 zh entries) |
+| `taglist` / `tagdetail` tags | `tags.html` + search (the 6 individual tag pages are not reproduced) |
+
+### 10.2 Deliberately not copied
+
+Every row below is a URL that exists on the reference but returns a template shell: after stripping tags and
+scripts the page body is navigation and footer only (measured 119-672 characters).
+
+| Reference URL group | What it is | Decision |
+|---|---|---|
+| `AISearch` | platform AI question-answering search | not reproduced (needs a platform backend); keyword search used instead |
+| `DigitalCard`, `DigitalCard_detail_version` | digital business card | not copied - 119 characters of body text |
+| `Video` | video page | not copied - 672-character shell; no video asset exists |
+| `download_list` | download centre | not copied - 507-character shell; no PDFs published |
+| `faq`, `faq/2018` (4 URLs) | FAQ | not copied - 490-character shells; an FAQ block lives on the contact page instead |
+| `Atlas_list`, `Atlas_Detail/*` (60 URLs) | photo albums, one photo per page | 9 of the photos are used on the company page |
+| `Prototype` 1-5 | template pages | not copied - no content |
+| `yunzixun`, `sunmeng` | template pages | not copied - no content |
+| `successfully` | thank-you page after submit | replaced by the inline success message |
+| `csprodetail`, `cscity`, `cstlist`, `En_citylist` | city / region landing pages (SEO matrix) | **not copied** - empty shells on the reference, but the only missing item with real SEO value |
+
+### 10.3 Added here, not on the reference
+
+- Standalone search page with a pre-built index, and a tag hub page.
+- Four static product-family landing pages (the reference only has filtered lists).
+- Real 404 page, privacy page, standalone inquiry page.
+- Inquiry form fallback to `mailto:` when PHP is absent, and per-page translatable form messages.
+- `hreflang` alternates on all 68 twin pages, and a 250-URL sitemap with alternates.
+- Skip link, `aria-live` form status, `prefers-reduced-motion` handling, keyboard-operable drawer.
+- In-table horizontal scrolling on phones, so wide specification tables never push the page sideways.
+- Cache-busting asset versions.
+
+### 10.4 Conclusion
+
+- Against the functions the reference **actually uses**: all copied.
+- Against the reference's **URL inventory**: 9 groups absent, 8 of them template shells with no content.
+  The one real gap is the city landing-page matrix, which is a capability worth building rather than
+  content that was missed (the reference's own city pages are empty).
+- Optional next steps, in value order: city landing pages, video page (needs an asset), download centre
+  (needs PDFs), a 60-photo album page, JSON-LD structured data.
+
+---
+
 ## 中文说明
 
 ### 这是什么
@@ -479,6 +538,26 @@ PHP 接口用来收询盘。没有框架、没有打包、运行时不请求任�
 - **中文站**：103 个页面、中文规格表头、中文表单提示、中文搜索、中文 404，语言切换不 404。
 - **可访问性与性能**：全站 2,102 张图都有 alt（601 张装饰图为空 alt）、键盘可操作抽屉、表单状态 aria-live、
   系统字体、图片懒加载、地图点击后才加载、无第三方请求。
+
+### 功能对照（原站 vs 现在）
+
+**抄了并且能用**：首页轮播/产品推荐/数字/行业切换/优势/新闻/询盘；产品分类→详情→规格表→相关产品→询价
+（还多了实时计数、关键词过滤、可分享链接）；新闻列表/分类/详情/相关阅读；6 个行业页与全部公司页；联系方式、
+询盘表单、WhatsApp；语言切换、面包屑、页脚、sitemap（hreflang 比原站完整）；globalSearch 站内搜索；标签页。
+
+**有意没抄**：AISearch（要平台后端）、DigitalCard 电子名片（正文 119 字符）、Video（672 字符空壳）、
+download_list（无资料可下）、faq 4 个页面（用联系页 FAQ 代替）、Atlas 60 个单图相册（用了 9 张）、
+Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示）。这些在原站都是只有导航和页脚的模板页，
+实测正文 119–672 字符。
+
+**唯一真正缺的功能**：csprodetail / cscity / cstlist / En_citylist 那套**城市落地页（SEO 矩阵）**——原站自己
+也是空壳，但这是值得做的一块。
+
+**我们额外加的**：独立搜索页、标签聚合页、4 个静态分类落地页、404、隐私页、独立询盘页、mailto 降级、
+68 个双语页的 hreflang、250 条 sitemap、跳过导航 / aria-live / 减少动效、手机端表格内滚动、资源版本号。
+
+**结论**：按“原站真实在用的功能”算全部抄到；按“原站 URL 清单”算少 9 类，其中 8 类是内容空壳。
+后续值得补的：城市落地页 → 视频页 → 资料下载 → 相册页 → JSON-LD。
 
 ### 验证结果
 
