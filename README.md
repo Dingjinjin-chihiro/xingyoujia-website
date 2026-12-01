@@ -30,15 +30,15 @@ diff and ship.
 | Item | Value |
 |---|---|
 | Languages | English (`/`) and Simplified Chinese (`zh/`), same filenames |
-| Pages | **252** — 149 English + 103 Chinese |
+| Pages | **254** — 150 English + 104 Chinese |
 | Products | **40** detail pages in 4 families (10 / 11 / 12 / 7) + 4 category landings |
 | Articles | 84 English, 37 Chinese |
-| Site search | client-side index: 140 English entries, 87 Chinese entries |
+| Site search | client-side index: 141 English entries, 88 Chinese entries |
 | Styling | `assets/css/site.css` (one file, tokens at the top) + `assets/css/zh.css` |
 | Scripts | `site.js`, `news.js`, `search.js`, `search-index.js`, `zh-search.js`, `zh-search-index.js` |
 | Backend | `contact.php` (PHP 7.4+), JSON responses |
 | Repository | git, 3 branches, 616 tracked files, 24 MB — [GitHub (public)](https://github.com/Dingjinjin-chihiro/xingyoujia-website) |
-| Verified | 252 pages · 15,574 internal links · 2,966 asset references · 0 broken |
+| Verified | 254 pages · 16,175 internal links · 3,214 asset references · 0 broken |
 | Weight | 20.2 MB of images (was 52.2 MB); mobile image payload 2.3 MB on the blog index, 0.6 MB on the home page |
 
 ---
@@ -79,7 +79,7 @@ The repository is published on GitHub:
 | Visibility | **public** |
 | Branches | `main` (reference navigation), `nav-capabilities` and `nav-capabilities-upgrade` |
 | Contents | 616 tracked files, ~24 MB, largest file 346 KB |
-| Description / homepage | bilingual site, 252 pages · https://www.dgxingyoujia.com/ |
+| Description / homepage | bilingual site, 254 pages · https://www.dgxingyoujia.com/ |
 | Topics | `cnc-machining` `manufacturing` `static-site` `bilingual` `seo` `html-css-javascript` |
 
     git clone https://github.com/Dingjinjin-chihiro/xingyoujia-website.git
@@ -109,7 +109,7 @@ but the form would fall back to the `mailto:` link (see 8.3). Use PHP hosting fo
 
 ## 3. Features
 
-### 3.1 Shared shell — on every one of the 252 pages
+### 3.1 Shared shell — on every one of the 254 pages
 
 - **Header**: logo, six-item navigation with active state, keyword search that submits to
   `products.html?q=`, and a language menu (`English ▾` / `语言 ▾`). Sticky on scroll.
@@ -139,6 +139,9 @@ but the form would fall back to the `mailto:` link (see 8.3). Use PHP hosting fo
   qualifications, counters, "Capacities by process" table (process / equipment / monthly capacity /
   typical tolerance), certifications preview, workshop photos, nine team-building photos.
 - **Workshop equipment** (`equipment.html`): 22 captioned photos (15 workshop + 7 laboratory).
+- **Company gallery** (`gallery.html`): all 59 photographs from the original album — 6 workshop, 16 quality
+  control, 9 certificates, 19 team and 9 customer photos — with a category filter, captions, and a
+  keyboard-driven lightbox (arrows, Esc, focus returns to the card).
 - **Qualifications and patents** (`certificate.html`): ISO 9001, RoHS, invention patent, trademark.
 - **Partners** (`partner.html`): logo wall + customer visits.
 - **Core advantages** (`advantage.html`): four long-form blocks.
@@ -188,7 +191,7 @@ FAI, PPAP, RoHS/REACH).
 ### 3.7 Tags and site search
 
 - **Tags** (`tags.html`): 11 topic tags, each wired to a site-search query.
-- **Search** (`search.html`): client-side over a pre-built JSON index (140 English entries, 87 Chinese),
+- **Search** (`search.html`): client-side over a pre-built JSON index (141 English entries, 88 Chinese),
   multi-word AND matching, title matches ranked above description matches, result count, highlighted
   query, empty state with suggestions, and `?q=` deep links.
 - Search covers products, articles and company pages — not just the blog.
@@ -231,7 +234,7 @@ FAI, PPAP, RoHS/REACH).
 
 - Unique `<title>`, meta description, canonical and Open Graph/Twitter tags on every page.
 - `hreflang` en / zh-CN / x-default between twins.
-- `sitemap.xml`: 250 URLs (148 English + 102 Chinese, 404 pages excluded) with alternates.
+- `sitemap.xml`: 252 URLs (149 English + 103 Chinese, 404 pages excluded) with alternates.
 - `robots.txt` allowing everything and pointing at the sitemap.
 - Human-readable URLs (`p-Pulley.html` rather than `products_detail/40.html`).
 - Breadcrumb trail on every inner page; descriptive `alt` text from the reference where it existed.
@@ -242,7 +245,7 @@ FAI, PPAP, RoHS/REACH).
 - `aria-label` on icon-only controls, `aria-current` on the active nav item, `role="status"` +
   `aria-live` on form feedback, `aria-hidden` on decorative SVGs.
 - Visible focus styles; the drawer is keyboard operable and closes on Esc.
-- Every one of the 2,102 `<img>` elements carries an `alt` attribute (601 are `alt=""` for
+- Every one of the 2,229 `<img>` elements carries an `alt` attribute (606 are `alt=""` for
   decorative repeats); no image is missing the attribute.
 - `prefers-reduced-motion` disables transitions, animations and the hero autoplay.
 
@@ -273,7 +276,7 @@ FAI, PPAP, RoHS/REACH).
 | Group | English | Chinese | Notes |
 |---|---:|---:|---|
 | Home | 1 | 1 | `index.html` |
-| Company | 5 | 5 | about, equipment, certificate, partner, advantage |
+| Company | 6 | 6 | about, equipment, gallery, certificate, partner, advantage |
 | Applications | 6 + 1 index | 7 + 1 index | Chinese adds `app-energy.html` |
 | Products index | 1 | 1 | `products.html` |
 | Product families | 4 | 4 | 10 / 11 / 12 / 7 items |
@@ -283,9 +286,9 @@ FAI, PPAP, RoHS/REACH).
 | Tags + search | 2 | 2 | `tags.html`, `search.html` |
 | Contact + inquiry | 2 | 2 | |
 | Privacy + 404 | 2 | 2 | |
-| **Total** | **149** | **103** | **252** |
+| **Total** | **150** | **104** | **254** |
 
-`assets/images/` holds 206 image files (production photos, product shots, certificates, partner
+`assets/images/` holds 229 image files (production photos, product shots, certificates, partner
 logos, team photos, Chinese article images).
 
 ---
@@ -374,7 +377,7 @@ The generators live outside the repository, in `C:/PROJ/tools/`, and read the no
 
 | Script | What it does |
 |---|---|
-| `zh-build.mjs` | Builds all 103 Chinese pages, downloads Chinese article images, skips CDN placeholders |
+| `zh-build.mjs` | Builds the 103 Chinese content pages (the gallery page comes from `gallery-build.mjs`), downloads Chinese article images, skips CDN placeholders |
 | `zh-data.mjs` | Loads and translates the source data (spec labels/values, boilerplate filtering) |
 | `zh-lib.mjs` | Chinese page shell: head, nav, drawer, footer, language menu, CTA, cache-bust constant `V` |
 | `zh-pages-core.mjs` | Chinese company / industry / contact / inquiry / tags / search / 404 / blog pages |
@@ -382,7 +385,9 @@ The generators live outside the repository, in `C:/PROJ/tools/`, and read the no
 | `zh-search.mjs` | Rebuilds `assets/js/zh-search-index.js` (87 entries) |
 | `stub-products.mjs` | Adds the four made-to-drawing parts: photos, data records, English pages, cards, tabs, search entries |
 | `nav-variant.mjs` | Rewrites header + drawer navigation to the Services/Capabilities/Industries variant |
-| `sitemap.mjs` | Rebuilds `sitemap.xml` with `hreflang` alternates (250 URLs) |
+| `sitemap.mjs` | Rebuilds `sitemap.xml` with `hreflang` alternates (252 URLs) |
+| `gallery-build.mjs` | Builds `gallery.html` / `zh/gallery.html` from the 59 crawled album photos: shell from the equipment page, WebP variants, inline filter + lightbox, JSON-LD |
+| `add-gallery-links.mjs` | Adds the gallery link to every footer (and the five About side-navs), sitemap and both search indexes |
 | `linkcheck.mjs` | Crawls every page, resolves every `href`/`src`, reports broken links, missing titles/descriptions/H1 |
 | `altcheck.mjs` | Separates "missing alt attribute" from "empty alt", so decorative images are not false positives |
 | `statcheck.mjs` | Per-language page / link / asset counts |
@@ -406,17 +411,17 @@ Every number below is reproducible with the scripts in section 6.
 
 | Check | Result |
 |---|---|
-| Pages crawled | 252 (149 EN + 103 zh) |
-| Internal links | **15,574** — 0 broken |
-| Asset references (CSS, JS, images, PHP) | **2,966** — 0 missing |
-| `<img>` elements | 2,102 — 0 without an `alt` attribute (601 are `alt=""`, decorative) |
+| Pages crawled | 254 (150 EN + 104 zh) |
+| Internal links | **16,175** — 0 broken |
+| Asset references (CSS, JS, images, PHP) | **3,214** — 0 missing |
+| `<img>` elements | 2,229 — 0 without an `alt` attribute (606 are `alt=""`, decorative) |
 | `<title>` / meta description / `<h1>` | present on every page (0 empty) |
-| Per language | EN 149 pages / 9,506 links / 1,739 assets — zh 103 / 6,068 / 1,227 |
-| Sitemap | 250 URLs with `hreflang` alternates |
-| Search index | 140 English entries, 87 Chinese entries |
+| Per language | EN 150 pages / 9,837 links / 1,862 assets — zh 104 / 6,338 / 1,352 |
+| Sitemap | 252 URLs with `hreflang` alternates |
+| Search index | 141 English entries, 88 Chinese entries |
 | Product coverage | 40 / 40 pages carry a specification block (material, process, tolerance) |
-| Structured data | JSON-LD on 223 pages; every block parses as valid JSON |
-| Responsive images | 1,488 `srcset` references, 0 missing files |
+| Structured data | JSON-LD on 224 pages; every block parses as valid JSON |
+| Responsive images | 1,670 `srcset` references, 0 missing files |
 | Mobile (390 px) | every page type: `scrollWidth` = viewport width, no horizontal overflow |
 | Language switch | tested both directions; an English-only article lands on `zh/blog.html`, not a 404 |
 
@@ -562,7 +567,7 @@ the site looks or behaves — it changes how much a visitor downloads and what s
 | Remove files no page, stylesheet or script references | 146 files, 12.3 MB (includes a 469 KB BMP and duplicate hero variants) |
 | **Net** | **images 52.2 MB → 20.2 MB; 351 files** |
 
-Responsive `srcset` with per-context `sizes` is now on 729 `<img>` elements (1,488 references, none missing):
+Responsive `srcset` with per-context `sizes` is now on 828 `<img>` elements (1,670 references, none missing):
 cards ask for 46 vw on phones and 400 px on desktop, article heroes for 100 vw, product gallery images for 460 px.
 
 Measured image payload per page (same markup, phone picks the 800 px file):
@@ -576,7 +581,7 @@ Measured image payload per page (same markup, phone picks the 800 px file):
 
 ### 11.2 Loading hints
 
-- `decoding="async"` on all 2,102 images, so decode never blocks the main thread.
+- `decoding="async"` on all 2,229 images, so decode never blocks the main thread.
 - The first hero slide is preloaded with a `<link rel="preload">` that carries `imagesrcset`, `imagesizes="100vw"`
   and `fetchpriority="high"`; the other slides stay `loading="lazy"`.
 - Phones fetch the 960 px hero WebP (47 KB) instead of the 1920 px JPEG (208 KB).
@@ -593,7 +598,7 @@ wrapped in `<!--json-ld-->` markers, so re-running replaces instead of duplicati
 | Article `news-*.html` | `Article` — headline, description, image, `datePublished` from the page dateline | 121 |
 | Every page with a breadcrumb | `BreadcrumbList` matching the visible trail | 221 |
 
-All 223 blocks parse as JSON; every URL inside points at `https://www.dgxingyoujia.com/`.
+All 224 blocks parse as JSON; every URL inside points at `https://www.dgxingyoujia.com/`.
 
 ### 11.4 Tooling added
 
@@ -603,7 +608,7 @@ All scripts live in `C:/PROJ/tools` (outside the repository, like the rest of th
 
 ### 11.5 Re-checked after the change
 
-252 pages · 15,574 internal links · 2,102 `<img>` · 1,488 `srcset` references · **0 broken, 0 missing**. Chromium
+254 pages · 16,175 internal links · 2,229 `<img>` · 1,670 `srcset` references · **0 broken, 0 missing**. Chromium
 screenshots at 1440 px and 390 px: the home hero, the product grid, the blog index and an article all render
 identically. The image re-encode was checked against the alpha channel first — the only image with real
 transparency is the industry-page cutout, which keeps its alpha in WebP.
@@ -623,7 +628,7 @@ PHP 接口用来收询盘。没有框架、没有打包、运行时不请求任�
    照片。模板空壳（Prototype、faq、Capability、History、Video、download_list 等）没有照搬。
 2. **英文站。** 结构、文案、图片取自原站；原站英文是机翻，重写成通顺的 B2B 英文；19 张规格表逐行转成真表格；
    把原站藏在模板页里的内容补成真页面（出口资质、按工艺的产能表、行业用材与文件、FAQ）。
-3. **中文站。** 用原站自己的中文页面生成 103 个页面，文件名与英文站一一对应，语言切换就是换路径。中文文章
+3. **中文站。** 用原站自己的中文页面生成 103 个内容页（相册页单独生成，中文站合计 104 页），文件名与英文站一一对应，语言切换就是换路径。中文文章
    配图从原站 CDN 取，识别出 16 KB 的占位图后换成本地实拍图。
 4. **补齐 4 个原站没写规格的产品**（支架、风扇支架螺母、电脑支架、弹簧玻珠）。页面直说“按图定制”，给出工艺、
    材料范围、常规公差带、表面处理、交期、产能，不编尺寸。
@@ -640,11 +645,11 @@ PHP 接口用来收询盘。没有框架、没有打包、运行时不请求任�
   落地页（10 / 11 / 12 / 7）、分类页签实时计数、关键词过滤、`?cat=` / `?q=` 可分享链接、无结果提示。
 - **新闻**：84 篇英文 / 37 篇中文，每页 12 篇 + “加载更多”，分类页签（全部 / 知识 / 公司新闻 / 行业资讯），文章页
   含日期、分类、主图、正文、相关阅读、文章内询盘条。
-- **搜索与标签**：站内搜索（英文 140 条 / 中文 87 条索引，多词 AND，标题优先排序，空结果提示），11 个标签直达搜索。
+- **搜索与标签**：站内搜索（英文 141 条 / 中文 88 条索引，多词 AND，标题优先排序，空结果提示），11 个标签直达搜索。
 - **询盘表单**：姓名/公司/邮箱/电话/国家/数量/工艺/材料/项目说明，前端校验与页内提示，fetch 提交 JSON，蜂蜜罐
   防垃圾、服务端长度限制与邮箱校验、防邮件头注入；没有 PHP 时自动降级成 mailto 链接，不会卡死。
-- **中文站**：103 个页面、中文规格表头、中文表单提示、中文搜索、中文 404，语言切换不 404。
-- **可访问性与性能**：全站 2,102 张图都有 alt（601 张装饰图为空 alt）、键盘可操作抽屉、表单状态 aria-live、
+- **中文站**：104 个页面、中文规格表头、中文表单提示、中文搜索、中文 404，语言切换不 404。
+- **可访问性与性能**：全站 2,229 张图都有 alt（606 张装饰图为空 alt）、键盘可操作抽屉、表单状态 aria-live、
   系统字体、图片懒加载、地图点击后才加载、无第三方请求。
 
 ### 功能对照（原站 vs 现在）
@@ -654,24 +659,25 @@ PHP 接口用来收询盘。没有框架、没有打包、运行时不请求任�
 询盘表单、WhatsApp；语言切换、面包屑、页脚、sitemap（hreflang 比原站完整）；globalSearch 站内搜索；标签页。
 
 **有意没抄**：AISearch（要平台后端）、DigitalCard 电子名片（正文 119 字符）、Video（672 字符空壳）、
-download_list（无资料可下）、faq 4 个页面（用联系页 FAQ 代替）、Atlas 60 个单图相册（用了 9 张）、
+download_list（无资料可下）、faq 4 个页面（用联系页 FAQ 代替）、
 Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示）。这些在原站都是只有导航和页脚的模板页，
 实测正文 119–672 字符。
 
 **唯一真正缺的功能**：csprodetail / cscity / cstlist / En_citylist 那套**城市落地页（SEO 矩阵）**——原站自己
 也是空壳，但这是值得做的一块。
 
-**我们额外加的**：独立搜索页、标签聚合页、4 个静态分类落地页、404、隐私页、独立询盘页、mailto 降级、
-68 个双语页的 hreflang、250 条 sitemap、跳过导航 / aria-live / 减少动效、手机端表格内滚动、资源版本号。
+**我们额外加的**：公司相册页 `gallery.html`（原站 Atlas 60 张照片去重后 59 张，分类筛选 + 灯箱）、独立搜索页、
+标签聚合页、4 个静态分类落地页、404、隐私页、独立询盘页、mailto 降级、全部页面的 hreflang、252 条 sitemap、
+跳过导航 / aria-live / 减少动效、手机端表格内滚动、资源版本号。
 
 **结论**：按“原站真实在用的功能”算全部抄到；按“原站 URL 清单”算少 9 类，其中 8 类是内容空壳。
-后续值得补的：城市落地页 → 视频页 → 资料下载 → 相册页（JSON-LD 结构化数据已在 `nav-capabilities-upgrade` 分支补上）。
+后续值得补的：城市落地页 → 视频页 → 资料下载（相册页已在此分支补上）。
 
 ### 验证结果
 
-252 个页面、15,574 条内链、2,966 个资源引用，**0 失效**；每页都有 title、description、h1；390 px 下所有页面
-类型无横向溢出；sitemap 250 条（含 hreflang）；产品 40/40 都有规格块；JSON-LD 223 页全部合法；
-响应式图片 1,488 条 `srcset` 引用 0 缺失。`contact.php` 逐行审过但**没有在
+254 个页面、16,175 条内链、3,214 个资源引用，**0 失效**；每页都有 title、description、h1；390 px 下所有页面
+类型无横向溢出；sitemap 252 条（含 hreflang）；产品 40/40 都有规格块；JSON-LD 224 页全部合法；
+响应式图片 1,670 条 `srcset` 引用 0 缺失。`contact.php` 逐行审过但**没有在
 本机执行**（这台机器没装 PHP），上线后先跑 `php -l` 再发一封测试询盘。
 
 ### 性能与结构化数据（`nav-capabilities-upgrade` 分支）
@@ -686,7 +692,7 @@ Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示
 - 删除 146 个没有任何页面引用的文件：12.3 MB（含一个 469 KB 的 BMP 和重复的 hero 变体）
 - 合计：图片 52.2 MB → **20.2 MB**；仓库 550 个文件 / 58 MB → **616 个文件 / 24 MB**
 
-729 个 `<img>` 加了 `srcset` + `sizes`（1,488 条引用，0 缺失）。同一套页面实测手机端图片下载量：
+828 个 `<img>` 加了 `srcset` + `sizes`（1,670 条引用，0 缺失）。同一套页面实测手机端图片下载量：
 
 | 页面 | 桌面 | 手机 |
 |---|---|---|
@@ -695,11 +701,11 @@ Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示
 | `news-109.html`（7 张图）| 0.69 MB | **0.17 MB** |
 | `products.html`（44 张图）| 1.06 MB | **0.61 MB** |
 
-**加载提示**：2,102 张图全部 `decoding="async"`；首屏 hero 用 preload（`as="image"` + `imagesrcset` +
+**加载提示**：2,229 张图全部 `decoding="async"`；首屏 hero 用 preload（`as="image"` + `imagesrcset` +
 `fetchpriority="high"`）预载，第一张 `fetchpriority="high"`，其余仍 lazy。手机首屏拿到的是 47 KB 的 960w
 WebP，而不是 208 KB 的 1920w JPEG。
 
-**结构化数据（JSON-LD，共 223 页）**
+**结构化数据（JSON-LD，共 224 页）**
 
 | 页面 | Schema | 数量 |
 |---|---|---|

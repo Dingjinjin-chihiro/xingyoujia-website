@@ -1134,4 +1134,14 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/tags.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/tags.html"/>
   </url>
+  <url><loc>https://www.dgxingyoujia.com/gallery.html</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/gallery.html"/>
+  </url>
+  <url><loc>https://www.dgxingyoujia.com/zh/gallery.html</loc><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dgxingyoujia.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.dgxingyoujia.com/zh/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dgxingyoujia.com/gallery.html"/>
+  </url>
 </urlset>
