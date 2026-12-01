@@ -1,166 +1,500 @@
-# Xingyoujia Hardware — website
+# Xingyoujia Hardware — bilingual company website
 
-A static, English-language B2B website for **Dongguan Xingyoujia Hardware Technology Co., Ltd.**
-(东莞市兴友佳五金科技有限公司), modelled on the structure and visual identity of
-https://www.dgxingyoujia.com/ and rebuilt as clean, dependency-free HTML/CSS/JS with one PHP
-endpoint for the inquiry form.
+A static B2B website for **Dongguan Xingyoujia Hardware Technology Co., Ltd.** (东莞市兴友佳五金科技有限公司):
+English in the repository root, 简体中文 in `zh/`, rebuilt from the company's public site
+https://www.dgxingyoujia.com/ as plain HTML, CSS and vanilla JavaScript, plus one PHP endpoint for the
+inquiry form.
 
-Everything is plain files: no build step, no framework, no external CDN calls at runtime.
+No framework, no bundler, no runtime CDN, no cookies, no analytics. Every page is a file you can open,
+diff and ship.
+
+**Contents**
+
+1. [At a glance](#1-at-a-glance)
+2. [Repository and branches](#2-repository-and-branches)
+3. [Features](#3-features)
+4. [Page inventory](#4-page-inventory)
+5. [How it was built](#5-how-it-was-built)
+6. [Regenerating content (tooling)](#6-regenerating-content-tooling)
+7. [Verification](#7-verification)
+8. [Run, configure, deploy](#8-run-configure-deploy)
+9. [Known limits](#9-known-limits)
+10. [中文说明](#中文说明)
 
 ---
 
-## 0. Branches
+## 1. At a glance
 
-The repository carries two navigation variants of the same site:
+| Item | Value |
+|---|---|
+| Languages | English (`/`) and Simplified Chinese (`zh/`), same filenames |
+| Pages | **252** — 149 English + 103 Chinese |
+| Products | **40** detail pages in 4 families (10 / 11 / 12 / 7) + 4 category landings |
+| Articles | 84 English, 37 Chinese |
+| Site search | client-side index: 140 English entries, 87 Chinese entries |
+| Styling | `assets/css/site.css` (one file, tokens at the top) + `assets/css/zh.css` |
+| Scripts | `site.js`, `news.js`, `search.js`, `search-index.js`, `zh-search.js`, `zh-search-index.js` |
+| Backend | `contact.php` (PHP 7.4+), JSON responses |
+| Repository | git, 2 branches, 550 tracked files |
+| Verified | 252 pages · 15,574 internal links · 2,966 asset references · 0 broken |
+
+---
+
+## 2. Repository and branches
+
+The repository holds two navigation variants of the same site — everything else is identical.
 
 | Branch | Header / drawer navigation |
 |---|---|
 | `main` | The reference site's navigation: Home / About Us / **Product** / **Application** / Blog / Contact Us (中文：首页 / 关于我们 / 产品中心 / 应用领域 / 新闻动态 / 联系我们) |
-| `nav-capabilities` | The originally requested navigation: Home / About Us / **Services** / **Capabilities** / **Industries** / Contact (中文：首页 / 关于我们 / 服务 / 能力 / 产业 / 联系方式) |
+| `nav-capabilities` | The navigation originally requested: Home / About Us / **Services** / **Capabilities** / **Industries** / Contact (中文：首页 / 关于我们 / 服务 / 能力 / 产业 / 联系方式) |
 
-Both branches contain all 252 pages and all 40 products; only the header nav, the mobile drawer and the
-active-state mapping differ. On `nav-capabilities` the links resolve as Services → `products.html`,
-Capabilities → `advantage.html`, Industries → `application.html`, Contact → `contact.html`.
-The regeneration script is `tools/nav-variant.mjs` (run it on the `nav-capabilities` branch only).
+On `nav-capabilities` the links resolve as Services → `products.html`, Capabilities →
+`advantage.html`, Industries → `application.html`, Contact → `contact.html`; the active
+state follows the filename (index; about/equipment/certificate/partner; products/p-*; advantage;
+application/app-*; contact/inquiry). Only the header list, the drawer list and that mapping differ — the
+diff is 252 files, 1,959 insertions, 929 deletions, no content change.
 
-Switch with `git checkout main` / `git checkout nav-capabilities`.
+    git checkout main              # reference navigation
+    git checkout nav-capabilities  # Services / Capabilities / Industries navigation
+
+The rewrite script is `tools/nav-variant.mjs` (idempotent; run it only on the
+`nav-capabilities` branch). The footer is deliberately *not* treated as navigation — it is a content
+map (About Us / Product / Application / Blog columns) and stays the same on both branches.
 
 ---
 
-## 1. What is in the box
+## 3. Features
 
-| Path | Purpose |
+### 3.1 Shared shell — on every one of the 252 pages
+
+- **Header**: logo, six-item navigation with active state, keyword search that submits to
+  `products.html?q=`, and a language menu (`English ▾` / `语言 ▾`). Sticky on scroll.
+- **Mobile drawer**: full-height panel, six links, "Send inquiry" button, closes on Esc / backdrop /
+  link, body scroll locked while open.
+- **Breadcrumbs** under the page banner, matching the site hierarchy.
+- **Footer**: four link columns, contact block (phone, e-mail, address, socials), legal line, privacy /
+  sitemap / support links.
+- **WhatsApp floating button** with the real number (+86 139 2280 5209).
+- **Skip link**, semantic landmarks, one `<h1>` per page, unique `<title>` and meta description.
+- **SEO head**: canonical, Open Graph + Twitter card, `hreflang` alternates (en / zh-CN / x-default).
+- **Cache-busted assets**: `site.css?v=21` (English) and `?v=23` (Chinese) — see 8.5.
+
+### 3.2 Home page
+
+- Three-slide hero (6 s autoplay, dots, pauses for `prefers-reduced-motion`), each slide with its own
+  headline and product bubbles; the red "VIEW DETAILS" control is real HTML over the photo.
+- Product strip: 8 cards with the family tabs above them.
+- "About us" dark band, then the four counters (1999 founded / 4500+ m² / 100+ employees / 100+
+  production equipment).
+- Application block with a tabbed image switcher (Aerospace, Car, Medicine, Automation, Family, Robot).
+- Four core advantages, latest three articles, contact band with the RFQ form, partner logo wall.
+
+### 3.3 Company pages
+
+- **Company profile** (`about.html`): profile, main equipment counts, quality control, export
+  qualifications, counters, "Capacities by process" table (process / equipment / monthly capacity /
+  typical tolerance), certifications preview, workshop photos, nine team-building photos.
+- **Workshop equipment** (`equipment.html`): 22 captioned photos (15 workshop + 7 laboratory).
+- **Qualifications and patents** (`certificate.html`): ISO 9001, RoHS, invention patent, trademark.
+- **Partners** (`partner.html`): logo wall + customer visits.
+- **Core advantages** (`advantage.html`): four long-form blocks.
+- **Privacy** (`privacy.html`) and a real **404** page with navigation back into the site.
+
+### 3.4 Products
+
+- **Product centre** (`products.html`): 40 cards, family tabs with live counts (All 40, CNC machined
+  parts 10, Pressing accessories 11, CNC lathe accessories 12, Automatic Lathe Accessories 7), keyword
+  filter, empty state. Filtering is URL-driven: `?cat=` (family) and `?q=` (keyword), so a filtered
+  view can be linked, bookmarked and shared; the tab click rewrites the query string with
+  `history.replaceState` instead of reloading.
+- **Four family landings**: `products-cnc-machined-parts.html`, `products-pressing-accessories.html`,
+  `products-cnc-lathe-accessories.html`, `products-automatic-lathe-accessories.html` — banner, family
+  tabs, one-paragraph family description, full card grid, quote CTA.
+- **40 product pages** (`p-<name>.html`): large photo, category link, five quick spec lines
+  (specification, material, process, note, part name), "Request a quote" (prefills the inquiry form with
+  the part name via `?part=`) and a WhatsApp link, then the long description, the full specification
+  table (machine type, item number, precision, material, max diameter/length, tolerance, surface
+  roughness, prototyping and production lead time, annual capacity), and four related products.
+- **Specification coverage**: the 19 tables that exist on the reference site are reproduced row for row;
+  the other 21 pages get a table assembled from that page's own text, with tolerance, finish and lead
+  time stated as "made to drawing". Nothing is invented.
+- **The four parts the reference publishes without any specification** (Bracket, Fan bracket nut,
+  Computer Stand, Spring glass bead) get an honest made-to-drawing page: process family, material range,
+  typical tolerance band, finish, lead time, plant capacity, and a note that size and finish are quoted
+  from the drawing.
+
+### 3.5 Applications
+
+Six industry pages plus an overview: Aerospace, Automotive, Medical, Automation, Household, Robot
+(the Chinese site adds Energy & Power, which exists only on the Chinese reference site). Each page covers
+the parts made for that industry, the materials used and the documents supplied (material certificates,
+FAI, PPAP, RoHS/REACH).
+
+### 3.6 Blog / news
+
+- **Index** (`blog.html`): 84 cards, 12 at a time with a "Load more" button, tabs All (84) /
+  Knowledge (84) / Company News (3) / Industry News (5) driven by `?cat=`; the tab and the button
+  work together (load more inside a filter keeps the filter).
+- **Article pages** (`news-<id>.html`): date, category, lead photo (capped height, cropped, never a
+  1,000 px-tall image), body text, a "Have a part that matches this article?" strip, "More reading" row,
+  and a link back to the category.
+- The Chinese site carries the 37 articles that exist in Chinese; the 81 English-only articles link back
+  to `zh/blog.html` from the language menu instead of 404-ing.
+
+### 3.7 Tags and site search
+
+- **Tags** (`tags.html`): 11 topic tags, each wired to a site-search query.
+- **Search** (`search.html`): client-side over a pre-built JSON index (140 English entries, 87 Chinese),
+  multi-word AND matching, title matches ranked above description matches, result count, highlighted
+  query, empty state with suggestions, and `?q=` deep links.
+- Search covers products, articles and company pages — not just the blog.
+
+### 3.8 Inquiry form and contact
+
+- Fields: name, company, e-mail, phone/WhatsApp, country, estimated quantity, process, material,
+  project details, consent note. Process and material are selects with real options (CNC milling,
+  CNC turning, automatic lathe, pressing/stamping, grinding, assembly; 6061-T6, 7075, 304, 316L, carbon
+  steel, brass/copper, engineering plastics).
+- Client-side validation with inline messages and focus on the first invalid field; the form never
+  navigates away.
+- `fetch()` POST to `contact.php` with JSON; success, validation error and network error each have
+  their own message, all translatable per page via `data-msg-*` attributes (that is how the Chinese form
+  speaks Chinese).
+- **Static-hosting fallback**: when `contact.php` is absent or the request fails, the error message
+  contains a live `mailto:ceolu@xingyoujia.cn` link and the WhatsApp number — the form degrades to a
+  mail client instead of a dead end.
+- Server side: honeypot field `_honey` (silently accepted, never mailed), field trimming and length
+  limits, `FILTER_VALIDATE_EMAIL`, header-injection blocking, 64 KB body cap, JSON responses,
+  `mail()` delivery with the reason logged on failure.
+- Contact page also carries address, phone, WhatsApp, e-mail, working hours, process steps, a
+  click-to-load Google map (no third-party request until the visitor asks for it) and an FAQ.
+
+### 3.9 Chinese site and the language switch
+
+- `zh/` mirrors the English tree file for file, so switching language is a path swap — no JavaScript,
+  no redirect, no cookie, no duplicate build.
+- The header menu links to the twin page; where no twin exists it falls back to `zh/blog.html` (and to
+  `index.html` the other way), so the switch never 404s.
+- All 68 English pages that have a Chinese twin carry `hreflang` alternates in `<head>`, and
+  `sitemap.xml` repeats them for all 250 public URLs.
+- Chinese pages use a CJK font stack (Noto Sans SC / PingFang SC / Microsoft YaHei) and a small add-on
+  stylesheet; layout, components and behaviour are shared with the English site.
+- Chinese content keeps the reference's own wording: product tables use the Chinese column names, the
+  article text is the original Chinese, and repeated boilerplate (公司简介, 服务目标, 联系方式,
+  上一页/下一页, paragraphs copied between articles) is stripped.
+
+### 3.10 SEO, metadata and crawling
+
+- Unique `<title>`, meta description, canonical and Open Graph/Twitter tags on every page.
+- `hreflang` en / zh-CN / x-default between twins.
+- `sitemap.xml`: 250 URLs (148 English + 102 Chinese, 404 pages excluded) with alternates.
+- `robots.txt` allowing everything and pointing at the sitemap.
+- Human-readable URLs (`p-Pulley.html` rather than `products_detail/40.html`).
+- Breadcrumb trail on every inner page; descriptive `alt` text from the reference where it existed.
+
+### 3.11 Accessibility
+
+- Skip link, landmarks, one `<h1>` per page, logical heading order.
+- `aria-label` on icon-only controls, `aria-current` on the active nav item, `role="status"` +
+  `aria-live` on form feedback, `aria-hidden` on decorative SVGs.
+- Visible focus styles; the drawer is keyboard operable and closes on Esc.
+- Every one of the 2,102 `<img>` elements carries an `alt` attribute (601 are `alt=""` for
+  decorative repeats); no image is missing the attribute.
+- `prefers-reduced-motion` disables transitions, animations and the hero autoplay.
+
+### 3.12 Performance and privacy
+
+- No third-party requests at page load: fonts are system fonts, icons are inline SVG, the map only loads
+  when clicked.
+- Lazy-loaded images below the fold (`loading="lazy"`), explicit dimensions on cards to avoid layout
+  shift.
+- One CSS file, one small JS file per concern, no framework payload.
+- No cookies, no analytics, no tracking pixels.
+
+### 3.13 Responsive behaviour
+
+- Breakpoints at 1200 / 980 / 900 / 700 / 640 px.
+- Below 980 px the navigation collapses into the drawer, the hero shortens, the WhatsApp float becomes
+  an icon.
+- Tables never force the page sideways: every table sits in a `.table-scroll` wrapper that scrolls
+  inside itself on phones.
+- Verified at 390 px on every page type: `scrollWidth` equals the viewport width (no horizontal
+  overflow), including the 40 product pages and the 84 articles.
+
+---
+
+## 4. Page inventory
+
+| Group | English | Chinese | Notes |
+|---|---:|---:|---|
+| Home | 1 | 1 | `index.html` |
+| Company | 5 | 5 | about, equipment, certificate, partner, advantage |
+| Applications | 6 + 1 index | 7 + 1 index | Chinese adds `app-energy.html` |
+| Products index | 1 | 1 | `products.html` |
+| Product families | 4 | 4 | 10 / 11 / 12 / 7 items |
+| Product detail | 40 | 40 | `p-<name>.html` |
+| Blog index | 1 | 1 | `blog.html` |
+| Articles | 84 | 37 | `news-<id>.html` |
+| Tags + search | 2 | 2 | `tags.html`, `search.html` |
+| Contact + inquiry | 2 | 2 | |
+| Privacy + 404 | 2 | 2 | |
+| **Total** | **149** | **103** | **252** |
+
+`assets/images/` holds 206 image files (production photos, product shots, certificates, partner
+logos, team photos, Chinese article images).
+
+---
+
+## 5. How it was built
+
+### 5.1 Source audit first
+
+Before writing pages, the reference site was inventoried: `sitemap.xml` has 211 URLs, but most of the
+non-product ones are platform template shells. Stripping tags and scripts from those pages leaves 490–520
+characters — navigation and footer only. Measured against that, the reference's real content is:
+
+- 48 product URLs → **40 unique products** (8 duplicates), 4 of them published with a name and a photo
+  and no specification at all;
+- 37 news articles (Chinese), 84 in the English tree;
+- 6 industry pages, ~12 company pages, 60 team/activity photos, 6 tag pages.
+
+The template shells (`Prototype`, `faq`, `Capability`, `History`, `Video`,
+`download_list`, `DigitalCard`, `AISearch`, `globalSearch`, `Atlas_list`) were
+deliberately not cloned — they carry no content and would have shipped 120 dead pages. Everything with
+real content was cloned.
+
+### 5.2 English site
+
+- Structure, copy and photography taken from the reference; the English that the reference serves is
+  machine-translated, so it was rewritten as idiomatic B2B English instead of copied.
+- Product specifications were transcribed row by row into real HTML tables (no screenshots, no PDFs).
+- B2B sections the reference hides in template pages were rebuilt as real content: export
+  qualifications, capacity by process, application materials/documents, FAQ.
+- Client-side search, tags, category landings, sitemap and 404 were added because a 40-product,
+  84-article site needs them to be navigable.
+
+### 5.3 Chinese site
+
+Generated from the reference's own Chinese pages (product tables, article text, company copy) into
+`zh/` with the same filenames, so the two trees stay in lockstep. Chinese article images were pulled
+from the reference CDN; the CDN's 16 KB placeholder images were detected by file size and replaced with
+real local photos instead of shipping grey boxes.
+
+### 5.4 The four published-without-specification parts
+
+Bracket, Fan bracket nut, Computer Stand and Spring glass bead exist on the reference as a name plus one
+photo. They were added anyway (both languages, both branches) with a page that states the part is made to
+drawing: process family, material range, typical tolerance band, finish, lead time and plant capacity,
+plus a note that dimensions are quoted from the customer's drawing. No dimensions were invented.
+
+### 5.5 Content rules
+
+- **Copied**: company facts, addresses, phone numbers, certifications, product photos, certificates,
+  workshop and team photos, partner logos.
+- **Transcribed**: the 19 specification tables that exist on the reference.
+- **Rewritten**: English copy (was machine-translated on the reference), section intros where the source
+  had none.
+- **Dropped**: platform template pages, duplicated product URLs, boilerplate repeated on every page,
+  crawler artefacts (navigation text scraped into article bodies).
+
+### 5.6 Bugs found and fixed during QA
+
+These were real defects caught by crawling and by browser passes, not hypotheticals:
+
+1. 84 article pages carried an inline `grid-template-columns:repeat(3,1fr)` that overrode the
+   responsive rule — removed; article pages stopped overflowing at 390 px.
+2. Article lead images had inline `width:100%` and rendered ~1,100 px tall — replaced with a capped
+   `.article-hero` class (520 px desktop / 320 px phone).
+3. The CTA strip inside articles had inline `padding:0` and clipped its heading on phones — given a
+   column layout below 900 px.
+4. 22 tables in 21 pages overflowed the viewport (e.g. the about-page capacity table at 427 px in a
+   390 px window) — wrapped in `.table-scroll`, plus a 40 px figure margin removed.
+5. Three article pages had duplicate titles — dates appended.
+6. Product tab links pointed at `products.html?cat=…` instead of the four static family landings —
+   re-pointed on the home page and the product centre.
+7. Old `blog-1/2/3.html` pages were superseded by `blog.html` — archived out of the tree rather
+   than left as orphans.
+8. Static hosting left the form with no endpoint — added the `mailto:` fallback so the visitor is never
+   stuck.
+9. Python's `http.server` sends no cache headers, so browsers kept old CSS/JS — every asset URL now
+   carries a version query, bumped on each edit.
+
+---
+
+## 6. Regenerating content (tooling)
+
+The generators live outside the repository, in `C:/PROJ/tools/`, and read the normalised source data in
+`C:/PROJ/_probe/` (`prod-norm.json`, `zh-products-raw.json`, `zh-news-raw.json`,
+`zh-news-dates.json`). They write into `C:/PROJ/site/`.
+
+| Script | What it does |
 |---|---|
-| `index.html` | Home — hero slider, product grid, company band + counters, application, advantage, blog, contact band, partners |
-| `about.html` | Company profile, main equipment, quality control, **export qualifications**, counters, **capacities by process**, certifications & patents, workshop photos, team building |
-| `equipment.html` | Workshop equipment (15 workshop + 7 laboratory photos with captions) |
-| `advantage.html` | Four core advantages |
-| `certificate.html` | ISO9001, RoHS, invention patents, trademarks |
-| `partner.html` | Partner logos and customer visits |
-| `products.html` | Product centre — 40 products, category tabs, keyword filter (`?cat=`, `?q=`) |
-| `products-cnc-machined-parts.html`, `products-pressing-accessories.html`, `products-cnc-lathe-accessories.html`, `products-automatic-lathe-accessories.html` | One landing page per product family (10 / 11 / 12 / 7 items), same card layout, linked from every tab bar and the footer |
-| `p-<name>.html` | 40 product detail pages: image, specification / material / process table, full description, related products |
-| `application.html` | Six application areas |
-| `app-aerospace.html`, `app-automotive.html`, `app-medical.html`, `app-automation.html`, `app-household.html`, `app-robot.html` | One page per industry |
-| `blog.html` | Blog index — 84 articles, 12 per page with a "Load more" button, filter tabs All (84) / Knowledge (84) / Company News (3) / Industry News (5) via `?cat=` |
-| `news-<id>.html` | 84 article pages (title, date, category, lead photo, full text, related products strip, "More reading" row) |
-| `tags.html` | 11 topic tags, each linking to a site-search query |
-| `search.html` | Client-side site search over 140 indexed pages (products, articles, company pages), multi-word AND matching |
-| `contact.html` | Address, phone, WhatsApp, e-mail, working hours, RFQ form, map, process steps, FAQ |
-| `inquiry.html` | Standalone inquiry page (same form) |
-| `contact.php` | Form handler — validates, sanitises and e-mails the inquiry |
-| `privacy.html`, `404.html` | Privacy note, error page |
-| `assets/css/site.css` | All styling (design tokens at the top of the file) |
-| `assets/js/site.js` | Mobile drawer, language menu, hero slider, product filter, form validation + AJAX submit with e-mail fallback, click-to-load map |
-| `assets/js/news.js`, `assets/js/search.js`, `assets/js/search-index.js` | Blog paging + category tabs; site search UI; the 140-entry search index |
-| `assets/images/` | 177 production photos, certificates, logos and product shots |
-| `robots.txt`, `sitemap.xml` | Crawler rules and all public URLs |
+| `zh-build.mjs` | Builds all 103 Chinese pages, downloads Chinese article images, skips CDN placeholders |
+| `zh-data.mjs` | Loads and translates the source data (spec labels/values, boilerplate filtering) |
+| `zh-lib.mjs` | Chinese page shell: head, nav, drawer, footer, language menu, CTA, cache-bust constant `V` |
+| `zh-pages-core.mjs` | Chinese company / industry / contact / inquiry / tags / search / 404 / blog pages |
+| `zh-pages-products.mjs` | Chinese product index, family landings, product pages |
+| `zh-search.mjs` | Rebuilds `assets/js/zh-search-index.js` (87 entries) |
+| `stub-products.mjs` | Adds the four made-to-drawing parts: photos, data records, English pages, cards, tabs, search entries |
+| `nav-variant.mjs` | Rewrites header + drawer navigation to the Services/Capabilities/Industries variant |
+| `sitemap.mjs` | Rebuilds `sitemap.xml` with `hreflang` alternates (250 URLs) |
+| `linkcheck.mjs` | Crawls every page, resolves every `href`/`src`, reports broken links, missing titles/descriptions/H1 |
+| `altcheck.mjs` | Separates "missing alt attribute" from "empty alt", so decorative images are not false positives |
+| `statcheck.mjs` | Per-language page / link / asset counts |
 
-Pages: **252 HTML files** — 149 English pages (16 company pages, 40 product detail pages, 4 product-family landings, 6 application pages, 84 articles, blog index, tags and search) and 103 Chinese pages in `zh/`. All internal links verified, every image has an `alt` attribute.
+Order after a data change:
 
-## 1b. Chinese version (`zh/`) and the language switch
+    node C:/PROJ/tools/zh-build.mjs
+    node C:/PROJ/tools/zh-search.mjs
+    node C:/PROJ/tools/sitemap.mjs
+    node C:/PROJ/tools/linkcheck.mjs     # expect "broken 0"
+    node C:/PROJ/tools/statcheck.mjs
 
-`zh/` mirrors the English site file-for-file, so the language switch is a plain path swap — no JavaScript, no redirect, no cookie:
-
-| English | Chinese | Notes |
-|---|---|---|
-| `index.html` | `zh/index.html` | 首页 |
-| `about.html`, `equipment.html`, `certificate.html`, `partner.html`, `advantage.html`, `application.html` | same names in `zh/` | 公司简介 / 车间设备 / 资质专利 / 合作伙伴 / 核心优势 / 应用领域 |
-| `products.html`, `products-<family>.html` | same names in `zh/` | 产品中心 + 4 个产品分类页 |
-| `p-<name>.html` (40) | same names in `zh/` | 40 个产品详情页，规格表用中文表头 |
-| `blog.html`, `news-<id>.html` | same names in `zh/` | 37 篇中文文章（原站中文站共 37 篇；英文站的另外 47 篇在中文站没有对应原文） |
-| `app-<industry>.html` (6) | same names in `zh/` | 6 个行业页 + `app-energy.html`（能源与电力，中文站独有） |
-| `tags.html`, `search.html`, `inquiry.html`, `contact.html`, `privacy.html`, `404.html` | same names in `zh/` | 标签 / 搜索 / 询盘 / 联系我们 / 隐私政策 / 404 |
-
-The language menu in the header (English ▾ / 语言 ▾) links to the same page in the other language. When a page has no counterpart — the 81 English articles that were AI-written for the English site only — the switch falls back to `zh/blog.html` (and `index.html` the other way), so it never 404s.
-
-`<head>` on every page carries `<link rel="alternate" hreflang="en|zh-CN|x-default">` pointing at the matching page, and `sitemap.xml` repeats those alternates for all 250 public URLs.
-
-Chinese content rules: product spec tables come from the reference's own Chinese product pages (`p-<name>.html`), with the English table used only when the reference table had fewer than five rows; descriptions keep the reference's Chinese text and drop the boilerplate it repeats on every page (公司简介, 服务目标, 联系方式, 上一页/下一页 and paragraphs copied between articles). Articles keep the reference's original Chinese paragraphs.
-
-`assets/css/zh.css` adds only what the Chinese pages need on top of `site.css`: the CJK font stack, the application grid, the map block, the process steps and the certificate cards. Everything else is shared with the English site.
-
-## 2. Run it locally
-
-Static preview (no forms):
-
-```bash
-cd site
-python -m http.server 8790
-# open http://127.0.0.1:8790/index.html
-```
-
-Preview **with a working inquiry form** (PHP must be installed):
-
-```bash
-cd site
-php -S 127.0.0.1:8790
-```
-
-> The map is click-to-load on purpose: no Google request is made until the visitor presses
-> "Load interactive Google map", so the page stays fast and GDPR-friendly.
-
-## 3. Configure the inquiry form (the important part)
-
-Open `contact.php` and edit the constants at the top:
-
-```php
-const RECIPIENT      = 'ceolu@xingyoujia.cn';   // where inquiries are delivered
-const FROM_ADDRESS   = 'website@xingyoujia.cn'; // must be a mailbox on your own domain
-const SUBJECT_PREFIX = '[RFQ] ';
-```
-
-- The form posts to `contact.php` with `fetch()`; success and validation errors are shown inline
-  without leaving the page.
-- Spam protection: hidden honeypot field (`_honey`) — bots fill it, humans never see it.
-- Every field is trimmed, length-limited and sanitised; the e-mail address is validated with
-  `FILTER_VALIDATE_EMAIL`; header injection is blocked.
-- Delivery uses PHP `mail()`. If your host requires authenticated SMTP, replace the `mail()` call
-  in `contact.php` with PHPMailer (or your provider's SMTP API) and keep the same JSON responses.
-- `mail()` needs a working local MTA on Linux hosting; on Windows use SMTP.
-- If mail fails the endpoint returns HTTP 500 with a JSON error and writes the details to the PHP
-  error log — check `error_log` first when testing.
-
-## 4. Deploy
-
-1. Upload the whole `site/` folder to the web root (Apache/Nginx with PHP 7.4+).
-2. Make sure `contact.php` is executable by PHP and that the domain's SPF/DKIM records exist,
-   otherwise inquiries land in spam.
-3. Replace the placeholder domain in `sitemap.xml` and `robots.txt` with your live domain.
-4. Optional: enable HTTPS and gzip/brotli; every page is plain HTML so any static host also works
-   (form would then need an external endpoint).
-
-## 5. What was verified
-
-- All 252 pages were crawled: 15,574 internal links and 2,966 asset references (CSS, JS, images, the PHP endpoint) — 0 broken, 0 missing; all 2,102 `<img>` elements carry an `alt` attribute (601 of them `alt=""` for decorative repeats); every page has a `<title>`, a meta description and an `<h1>`. English: 149 pages / 9,506 links / 1,739 assets. Chinese: 103 pages / 6,068 links / 1,227 assets.
-- Language switch tested in the browser both ways (`index.html` → `zh/index.html` → `index.html`); an English article with no Chinese original points at `zh/blog.html` instead of a 404. `sitemap.xml` lists 250 URLs with `hreflang` alternates.
-- Chinese site: mobile scan of the core page types (home, about, products, category landing, industry, blog, article, tags, search, contact, inquiry, privacy, 404) at 390 px — no horizontal overflow. Chinese search returns localised results (e.g. 旋钮 → 8 hits) from an 87-entry index. The Chinese inquiry form shows Chinese validation text and a Chinese `mailto:` fallback when `contact.php` is absent.
-- Chromium pass at 1440 px and 390 px over every page type (home, about, products, product detail, product-family landing, application, article, blog index, tags, search, contact, inquiry, 404): no horizontal overflow, drawer opens, hero slider runs.
-- Blog index: 84 cards render, category filter shows 3 company / 5 industry articles, "Load more" grows the list 12 → 36. Site search returns ranked matches and a proper empty state. Inquiry form shows inline validation, and on a server without PHP it fails over to a `mailto:` link instead of a dead end.
-- Assets are linked with a cache-busting `?v=21` (English) / `?v=23` (Chinese, `const V` in `tools/zh-lib.mjs`) query — bump that number in every page after editing `site.css` or `site.js`.
-- Every one of the 40 product pages carries a specification block with material, tolerance and process (the 19 tables that exist on the reference site are reproduced row for row; the remaining 21 pages get a block built from that page's own text, with tolerance/lead time stated per drawing). On phones the block reflows to two columns instead of scrolling sideways.
-- The 4 parts the reference publishes without any specification (Bracket, Fan bracket nut, Computer Stand, Spring glass bead) were added on both branches. Their pages say plainly that the part is made to drawing, list the process family, the material range, the typical tolerance band, finish, lead time and plant capacity, and quote size and finish per drawing — no invented dimensions.
-- New pages checked in Chromium at 1440 px and 390 px: no horizontal overflow, spec table reflows, related products and CTA render, language switch reaches the Chinese twin.
-- `contact.php` was reviewed line by line but **not executed here** — the build machine has no PHP. Run `php -l contact.php` and send one test inquiry after deploying.
-
-## 6. Content notes
-
-- Company facts, product names, specifications and photos come from the company's own published
-  material, so the site can go live as-is.
-- The three hero images have the headline and product bubbles baked into the JPEG; the red
-  "VIEW DETAILS" button is real HTML positioned on top of it (see `.hero__cta` in `site.css`).
-  If you replace a slide image, either keep the same layout or edit that rule.
-- Product photography is the company's own; certificates and partner logos belong to their owners.
-- Colours: indigo `#1d2087`, red `#e70012`, navy `#16173a`. Font stack: Roboto / Helvetica Neue /
-  Arial / Microsoft YaHei — all system fonts, nothing downloaded.
+The English tree has no generator — it is edited directly, and `stub-products.mjs` is the only script
+that touches it.
 
 ---
 
-## 中文速览
+## 7. Verification
 
-- **内容**：英文外贸站，结构参照 dgxingyoujia.com 复刻，共 252 个页面（英文 149 + 中文 103）；首页 / 关于我们 / 产品中心（40 个产品，含规格、材质、工艺、公差与详细描述）/ 应用领域（6 个行业页）/ 新闻 / 联系我们。
-- **最重要的询盘表单**：`contact.php` 顶部改 `RECIPIENT` 即可换成你的收件邮箱（默认 `ceolu@xingyoujia.cn`）。表单带蜂蜜罐防垃圾、字段校验、页内提示，不跳转。
-- **本地预览**：`cd site && python -m http.server 8790`（静态）；`php -S 127.0.0.1:8790`（可测试发信）。
-- **上线**：整个 `site` 目录上传到支持 PHP 的空间；把 `sitemap.xml`、`robots.txt` 里的域名换成正式域名；配置 SPF/DKIM 否则邮件易进垃圾箱；Windows 主机需用 SMTP 替换 `mail()`。
-- **联系信息**：+86 13922805209、ceolu@xingyoujia.cn、WhatsApp 同号、地址 No. 5 Longnan Road, Youganpu, Fenggang Town, Dongguan。改这些请全局搜索 `13922805209` / `ceolu@`。
-- **导航两个版本（两个分支）**：`main` 用参考站的 Home / About Us / Product / Application / Blog / Contact Us；`nav-capabilities` 用最初设想的 Home / About Us / Services / Capabilities / Industries / Contact（中文：首页 / 关于我们 / 服务 / 能力 / 产业 / 联系方式），映射为 Services→products、Capabilities→advantage、Industries→application、Contact→contact。`git checkout` 即可切换，两分支内容与 40 个产品完全一致。
+Every number below is reproducible with the scripts in section 6.
+
+| Check | Result |
+|---|---|
+| Pages crawled | 252 (149 EN + 103 zh) |
+| Internal links | **15,574** — 0 broken |
+| Asset references (CSS, JS, images, PHP) | **2,966** — 0 missing |
+| `<img>` elements | 2,102 — 0 without an `alt` attribute (601 are `alt=""`, decorative) |
+| `<title>` / meta description / `<h1>` | present on every page (0 empty) |
+| Per language | EN 149 pages / 9,506 links / 1,739 assets — zh 103 / 6,068 / 1,227 |
+| Sitemap | 250 URLs with `hreflang` alternates |
+| Search index | 140 English entries, 87 Chinese entries |
+| Product coverage | 40 / 40 pages carry a specification block (material, process, tolerance) |
+| Mobile (390 px) | every page type: `scrollWidth` = viewport width, no horizontal overflow |
+| Language switch | tested both directions; an English-only article lands on `zh/blog.html`, not a 404 |
+
+Browser checks (Chromium, 1440 px and 390 px): home, about, products, product detail, family landing,
+application, article, blog index, tags, search, contact, inquiry, 404, plus the four new product pages in
+both languages — drawer opens, hero slider runs, tabs filter, "Load more" grows the list, search returns
+ranked results and a proper empty state, the inquiry form validates inline and falls back to `mailto:`.
+
+**Not verified**: `contact.php` was reviewed line by line but never executed — the build machine has no
+PHP. Run `php -l contact.php` and send one test inquiry after deploying.
+
+---
+
+## 8. Run, configure, deploy
+
+### 8.1 Static preview
+
+    cd site
+    python -m http.server 8790
+    # http://127.0.0.1:8790/index.html
+
+### 8.2 Preview with a working form
+
+    cd site
+    php -S 127.0.0.1:8790
+
+### 8.3 Configure the form
+
+Edit the constants at the top of `contact.php`:
+
+    const RECIPIENT      = 'ceolu@xingyoujia.cn';   // where inquiries are delivered
+    const FROM_ADDRESS   = 'website@xingyoujia.cn'; // must be a mailbox on your own domain
+    const SUBJECT_PREFIX = '[RFQ] ';
+
+`mail()` needs a working local MTA; on hosts that require authenticated SMTP, replace the `mail()` call
+with PHPMailer (or the provider's API) and keep the same JSON responses. If delivery fails the endpoint
+returns HTTP 500 with a JSON error and writes the reason to the PHP error log.
+
+### 8.4 Deploy
+
+1. Upload the contents of `site/` to the web root (Apache or Nginx, PHP 7.4+).
+2. Replace the placeholder domain in `sitemap.xml` and `robots.txt` with the live domain.
+3. Publish SPF and DKIM records, otherwise inquiries land in spam.
+4. Enable HTTPS and gzip/brotli; the site also runs on a purely static host (the form then degrades to
+   the `mailto:` fallback).
+
+### 8.5 Asset versioning
+
+Every page links `assets/css/site.css?v=21` (English) and `?v=23` (Chinese, `const V` in
+`tools/zh-lib.mjs`) plus the scripts with the same query. After editing `site.css` or `site.js`,
+bump that number in every page — otherwise browsers keep serving the old file.
+
+---
+
+## 9. Known limits
+
+- **URLs are not the reference's.** Pages are `p-Pulley.html`, not `products_detail/40.html`. A 1:1
+  URL mirror with 301 redirects is possible but not implemented.
+- **Visual identity is rebuilt, not pixel-copied.** Same layout, colours and photography; typography,
+  spacing and radii are ours, and the mobile behaviour is deliberately better than the reference's
+  300.cn template.
+- **60 reference photo-album pages** (`Atlas_Detail/*.html`, one photo each) are represented by nine team
+  photos on the company page.
+- **6 reference tag pages** are replaced by `tags.html` plus site search.
+- **No JSON-LD structured data** (Organization / Product) yet — a small addition if rich results matter.
+- **English articles are AI-written source text** — they were published that way by the reference site and
+  the pages keep its disclaimer. They are marketing copy, not technical documentation.
+- **The PHP handler is untested in this environment** (see section 7).
+
+---
+
+## 中文说明
+
+### 这是什么
+
+东莞市兴友佳五金科技有限公司的双语官网：英文在根目录，中文在 `zh/`，纯 HTML + CSS + 原生 JS，只有一个
+PHP 接口用来收询盘。没有框架、没有打包、运行时不请求任何第三方 CDN、不写 Cookie、不装统计代码。
+
+### 做了什么
+
+1. **先盘点原站再动手。** 原站 sitemap 有 211 个地址，但去掉标签和脚本后，大部分模板页正文只有 490–520 个
+   字符（全是导航和页脚）。真正有内容的是 40 个产品、37 篇中文文章、6 个行业页、约 12 个公司页、60 张活动
+   照片。模板空壳（Prototype、faq、Capability、History、Video、download_list 等）没有照搬。
+2. **英文站。** 结构、文案、图片取自原站；原站英文是机翻，重写成通顺的 B2B 英文；19 张规格表逐行转成真表格；
+   把原站藏在模板页里的内容补成真页面（出口资质、按工艺的产能表、行业用材与文件、FAQ）。
+3. **中文站。** 用原站自己的中文页面生成 103 个页面，文件名与英文站一一对应，语言切换就是换路径。中文文章
+   配图从原站 CDN 取，识别出 16 KB 的占位图后换成本地实拍图。
+4. **补齐 4 个原站没写规格的产品**（支架、风扇支架螺母、电脑支架、弹簧玻珠）。页面直说“按图定制”，给出工艺、
+   材料范围、常规公差带、表面处理、交期、产能，不编尺寸。
+5. **两个导航版本做成两个分支**：`main` 用原站导航，`nav-capabilities` 用最初要的
+   首页 / 关于我们 / 服务 / 能力 / 产业 / 联系方式。
+
+### 实现了哪些功能
+
+- **全站**：吸顶导航 + 关键词搜索、移动端抽屉、面包屑、四栏页脚、WhatsApp 悬浮、跳过导航链接、每页独立
+  title/description/canonical/OG、中英 hreflang、资源版本号防缓存。
+- **首页**：三张轮播（6 秒自动、可点圆点、尊重“减少动态”设置）、产品八宫格 + 分类页签、关于我们 + 四个数字、
+  行业切换图、四大优势、最新三篇文章、带表单的询盘区、合作伙伴墙。
+- **产品**：40 个产品页（大图、5 行速览规格、完整规格表、详细说明、4 个相关产品、一键带产品名询价）、4 个分类
+  落地页（10 / 11 / 12 / 7）、分类页签实时计数、关键词过滤、`?cat=` / `?q=` 可分享链接、无结果提示。
+- **新闻**：84 篇英文 / 37 篇中文，每页 12 篇 + “加载更多”，分类页签（全部 / 知识 / 公司新闻 / 行业资讯），文章页
+  含日期、分类、主图、正文、相关阅读、文章内询盘条。
+- **搜索与标签**：站内搜索（英文 140 条 / 中文 87 条索引，多词 AND，标题优先排序，空结果提示），11 个标签直达搜索。
+- **询盘表单**：姓名/公司/邮箱/电话/国家/数量/工艺/材料/项目说明，前端校验与页内提示，fetch 提交 JSON，蜂蜜罐
+  防垃圾、服务端长度限制与邮箱校验、防邮件头注入；没有 PHP 时自动降级成 mailto 链接，不会卡死。
+- **中文站**：103 个页面、中文规格表头、中文表单提示、中文搜索、中文 404，语言切换不 404。
+- **可访问性与性能**：全站 2,102 张图都有 alt（601 张装饰图为空 alt）、键盘可操作抽屉、表单状态 aria-live、
+  系统字体、图片懒加载、地图点击后才加载、无第三方请求。
+
+### 验证结果
+
+252 个页面、15,574 条内链、2,966 个资源引用，**0 失效**；每页都有 title、description、h1；390 px 下所有页面
+类型无横向溢出；sitemap 250 条（含 hreflang）；产品 40/40 都有规格块。`contact.php` 逐行审过但**没有在
+本机执行**（这台机器没装 PHP），上线后先跑 `php -l` 再发一封测试询盘。
+
+### 上线
+
+1. 把 `site/` 里的文件上传到支持 PHP 7.4+ 的空间根目录。
+2. 改 `contact.php` 顶部的 `RECIPIENT`（收件邮箱）；如主机要求 SMTP，把 `mail()` 换成 PHPMailer。
+3. 把 `sitemap.xml`、`robots.txt` 里的域名换成正式域名，配置 SPF/DKIM。
+4. 改了 CSS/JS 记得把 `?v=` 号加一（英文 21、中文 23）。
+
+### 已知边界
+
+URL 没有 1:1 照搬（原站是 `products_detail/40.html`，这里是 `p-Pulley.html`）；视觉是重绘而非像素级
+复制；原站 60 个单图相册页用 9 张团队照代表；6 个标签页用 `tags.html` + 搜索代替；暂未加 JSON-LD 结构化数据。
+这三件事都可以按需补：URL 镜像 + 301、相册页、像素级视觉。
