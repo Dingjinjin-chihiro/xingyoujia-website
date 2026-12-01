@@ -1,0 +1,168 @@
+(function () {
+  "use strict";
+  // ---- mobile drawer
+  var drawer = document.getElementById("drawer");
+  var burger = document.querySelector(".burger");
+  function openDrawer(o) {
+    if (!drawer || !burger) return;
+    drawer.hidden = !o;
+    drawer.classList.toggle("is-open", o);
+    burger.setAttribute("aria-expanded", o ? "true" : "false");
+    document.body.style.overflow = o ? "hidden" : "";
+  }
+  if (burger) burger.addEventListener("click", function () { openDrawer(drawer.hidden); });
+  document.querySelectorAll("[data-drawer-close]").forEach(function (el) {
+    el.addEventListener("click", function () { openDrawer(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") openDrawer(false); });
+
+  // ---- language menu
+  var lang = document.querySelector(".lang");
+  if (lang) {
+    var lb = lang.querySelector(".lang__btn");
+    lb.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = lang.classList.toggle("is-open");
+      lb.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function () {
+      lang.classList.remove("is-open");
+      lb.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  // ---- hero slider
+  var slides = document.querySelectorAll(".hero__slide");
+  var dots = document.querySelectorAll(".hero__dot");
+  if (slides.length > 1) {
+    var idx = 0, timer = null;
+    var go = function (n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === idx); });
+      dots.forEach(function (d, i) { d.classList.toggle("is-active", i === idx); });
+    };
+    var play = function () {
+      clearInterval(timer);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      timer = setInterval(function () { go(idx + 1); }, 6000);
+    };
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { go(i); play(); }); });
+    go(0); play();
+  }
+
+  // ---- product filter (tabs + query string)
+  var grid = document.querySelector("[data-product-grid]");
+  if (grid) {
+    var tabs = document.querySelectorAll("[data-product-tabs] .tab");
+    var empty = document.querySelector("[data-filter-empty]");
+    var params = new URLSearchParams(location.search);
+    var current = params.get("cat") || "";
+    var query = (params.get("q") || "").toLowerCase().trim();
+    var apply = function (cat, q) {
+      var shown = 0;
+      grid.querySelectorAll(".card-product").forEach(function (c) {
+        var okCat = !cat || (c.getAttribute("data-cat") || "").split("|").indexOf(decodeURIComponent(cat)) > -1;
+        var okQ = !q || (c.getAttribute("data-name") || "").indexOf(q) > -1;
+        var ok = okCat && okQ;
+        c.classList.toggle("is-hidden", !ok);
+        if (ok) shown++;
+      });
+      tabs.forEach(function (t) {
+        t.classList.toggle("is-active", (t.getAttribute("data-cat") || "") === (cat || ""));
+      });
+      if (empty) empty.hidden = shown !== 0;
+    };
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        e.preventDefault();
+        var cat = t.getAttribute("data-cat") || "";
+        var url = cat ? "?cat=" + cat : location.pathname;
+        history.replaceState(null, "", url);
+        apply(cat, query);
+      });
+    });
+    if (current || query) apply(current, query);
+  }
+
+  // ---- inquiry forms
+  var forms = document.querySelectorAll("[data-inquiry-form]");
+  forms.forEach(function (form) {
+    var status = form.querySelector("[data-form-status], .form-status");
+    var M = {
+      invalid: form.getAttribute("data-msg-invalid") || "Please complete the highlighted fields with a valid email address.",
+      sending: form.getAttribute("data-msg-sending") || "Sending...",
+      ok: form.getAttribute("data-msg-ok") || "Thank you — your inquiry is in. An engineer will reply within one working day.",
+      fail: form.getAttribute("data-msg-fail") || "We could not send this from the browser.",
+      mail: form.getAttribute("data-msg-mail") || ' Please email <a href="mailto:ceolu@xingyoujia.cn">ceolu@xingyoujia.cn</a> or add us on WhatsApp +86 139 2280 5209.',
+      net: form.getAttribute("data-msg-net") || 'Network error. Please email <a href="mailto:ceolu@xingyoujia.cn">ceolu@xingyoujia.cn</a> or message WhatsApp +86 139 2280 5209.',
+      submit: form.getAttribute("data-msg-submit") || "Submit"
+    };
+    var setStatus = function (msg, ok) {
+      if (!status) return;
+      status.textContent = msg;
+      status.classList.toggle("is-ok", !!ok);
+      status.classList.toggle("is-err", !ok);
+    };
+    // prefill part name from ?part=
+    var part = new URLSearchParams(location.search).get("part");
+    if (part) {
+      var msg = form.querySelector('[name="message"]');
+      if (msg && !msg.value) msg.value = "Interested in: " + part + "\nQuantity per year: ";
+      var subject = form.querySelector('[name="part"]');
+      if (subject) subject.value = part;
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bad = [];
+      form.querySelectorAll("[required]").forEach(function (el) {
+        var v = (el.value || "").trim();
+        var ok = v.length > 0;
+        if (ok && el.type === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+        el.classList.toggle("has-error", !ok);
+        if (!ok) bad.push(el);
+      });
+      if (bad.length) {
+        setStatus(M.invalid, false);
+        bad[0].focus();
+        return;
+      }
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = M.sending; }
+      fetch(form.getAttribute("action") || "contact.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+      }).then(function (r) {
+        return r.json().catch(function () { return { ok: r.ok }; });
+      }).then(function (data) {
+        if (data && data.ok) {
+          setStatus(M.ok, true);
+          form.reset();
+        } else {
+          var err = (form.getAttribute("data-msg-fail-raw") && data && data.error) || M.fail;
+          setStatus(err, false);
+          if (status) status.innerHTML = err + M.mail;
+        }
+      }).catch(function () {
+        setStatus(M.net, false);
+        if (status) status.innerHTML = M.net;
+      }).finally(function () {
+        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || M.submit; }
+      });
+    });
+  });
+})();
+
+(function(){
+  var map = document.querySelector("[data-map]");
+  if (!map) return;
+  var btn = map.querySelector("[data-map-load]");
+  var frame = map.querySelector("[data-map-frame]");
+  if (!btn || !frame) return;
+  btn.addEventListener("click", function(){
+    frame.src = frame.getAttribute("data-src");
+    frame.hidden = false;
+    map.classList.add("is-loaded");
+    btn.remove();
+  });
+})();
