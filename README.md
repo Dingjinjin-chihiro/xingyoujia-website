@@ -36,7 +36,7 @@ diff and ship.
 | Styling | `assets/css/site.css` (one file, tokens at the top) + `assets/css/zh.css` |
 | Scripts | `site.js`, `news.js`, `search.js`, `search-index.js`, `zh-search.js`, `zh-search-index.js` |
 | Backend | `contact.php` (PHP 7.4+), JSON responses |
-| Repository | git, 2 branches, 550 tracked files |
+| Repository | git, 2 branches, 550 tracked files — [GitHub (private)](https://github.com/Dingjinjin-chihiro/xingyoujia-website) |
 | Verified | 252 pages · 15,574 internal links · 2,966 asset references · 0 broken |
 
 ---
@@ -62,6 +62,41 @@ diff is 252 files, 1,959 insertions, 929 deletions, no content change.
 The rewrite script is `tools/nav-variant.mjs` (idempotent; run it only on the
 `nav-capabilities` branch). The footer is deliberately *not* treated as navigation — it is a content
 map (About Us / Product / Application / Blog columns) and stays the same on both branches.
+
+**Remote**
+
+The repository is published on GitHub:
+
+| Item | Value |
+|---|---|
+| URL | https://github.com/Dingjinjin-chihiro/xingyoujia-website |
+| Visibility | **private** — open it with an account that has access |
+| Branches | `main` (reference navigation) and `nav-capabilities` |
+| Contents | 550 tracked files, ~58 MB, largest file 1.9 MB |
+| Description / homepage | bilingual site, 252 pages · https://www.dgxingyoujia.com/ |
+| Topics | `cnc-machining` `manufacturing` `static-site` `bilingual` `seo` `html-css-javascript` |
+
+    git clone https://github.com/Dingjinjin-chihiro/xingyoujia-website.git
+    cd xingyoujia-website
+    git checkout nav-capabilities   # only if you want the other navigation
+
+To make the repository public:
+
+    gh repo edit Dingjinjin-chihiro/xingyoujia-website --visibility public --accept-visibility-change-consequences
+
+Check `contact.php` (recipient address) and the image licensing before doing that.
+
+**Pushing from the build machine.** Direct HTTPS to github.com is blocked on this network (curl times out,
+git reports `Connection was reset`); the local proxy on port 7897 works. Push through it, per command:
+
+    git -c http.proxy=http://127.0.0.1:7897 push
+
+or once per clone, `git config http.proxy http://127.0.0.1:7897`. Nothing else about the repository
+depends on the proxy.
+
+**GitHub Pages** is not enabled: the site is static except the inquiry form, so Pages would serve every page
+but the form would fall back to the `mailto:` link (see 8.3). Use PHP hosting for the full behaviour.
+
 
 ---
 
@@ -564,6 +599,29 @@ Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示
 252 个页面、15,574 条内链、2,966 个资源引用，**0 失效**；每页都有 title、description、h1；390 px 下所有页面
 类型无横向溢出；sitemap 250 条（含 hreflang）；产品 40/40 都有规格块。`contact.php` 逐行审过但**没有在
 本机执行**（这台机器没装 PHP），上线后先跑 `php -l` 再发一封测试询盘。
+
+### 仓库与推送
+
+- 仓库：https://github.com/Dingjinjin-chihiro/xingyoujia-website （**私有**）
+- 分支：`main`（原站导航）、`nav-capabilities`（服务/能力/产业 导航）；克隆后默认在 `main`
+- 体量：550 个文件、约 58 MB，最大单文件 1.9 MB
+- 主页链接：https://www.dgxingyoujia.com/ ；topics：cnc-machining、manufacturing、static-site、bilingual、seo、html-css-javascript
+
+    git clone https://github.com/Dingjinjin-chihiro/xingyoujia-website.git
+
+改成公开（先确认 `contact.php` 的收件邮箱和图片授权）：
+
+    gh repo edit Dingjinjin-chihiro/xingyoujia-website --visibility public --accept-visibility-change-consequences
+
+**这台机器直连 github.com 的 443 是不通的**（curl 超时、git 报 `Connection was reset`），本地 7897 端口有代理，
+推送时带上：
+
+    git -c http.proxy=http://127.0.0.1:7897 push
+
+没用代理的时候，仓库其他部分一切照旧。
+
+**GitHub Pages 没有开**：全站是静态的，只有询盘表单需要 PHP。放 Pages 上页面都能看，但表单会退回
+`mailto:` 链接（见 8.3）；要完整体验就用 PHP 空间。
 
 ### 上线
 
