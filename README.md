@@ -20,7 +20,8 @@ diff and ship.
 8. [Run, configure, deploy](#8-run-configure-deploy)
 9. [Known limits](#9-known-limits)
 10. [Feature parity with the reference](#10-feature-parity-with-the-reference)
-11. [中文说明](#中文说明)
+11. [Performance and structured data](#11-performance-and-structured-data)
+12. [中文说明](#中文说明)
 
 ---
 
@@ -36,19 +37,23 @@ diff and ship.
 | Styling | `assets/css/site.css` (one file, tokens at the top) + `assets/css/zh.css` |
 | Scripts | `site.js`, `news.js`, `search.js`, `search-index.js`, `zh-search.js`, `zh-search-index.js` |
 | Backend | `contact.php` (PHP 7.4+), JSON responses |
-| Repository | git, 2 branches, 550 tracked files — [GitHub (private)](https://github.com/Dingjinjin-chihiro/xingyoujia-website) |
+| Repository | git, 3 branches, 616 tracked files, 24 MB — [GitHub (public)](https://github.com/Dingjinjin-chihiro/xingyoujia-website) |
 | Verified | 252 pages · 15,574 internal links · 2,966 asset references · 0 broken |
+| Weight | 20.2 MB of images (was 52.2 MB); mobile image payload 2.3 MB on the blog index, 0.6 MB on the home page |
 
 ---
 
 ## 2. Repository and branches
 
-The repository holds two navigation variants of the same site — everything else is identical.
+The repository holds two navigation variants of the same site; a third branch on top of `nav-capabilities`
+carries the performance and structured-data work (section 11). Apart from navigation and that work, the
+branches are identical.
 
 | Branch | Header / drawer navigation |
 |---|---|
 | `main` | The reference site's navigation: Home / About Us / **Product** / **Application** / Blog / Contact Us (中文：首页 / 关于我们 / 产品中心 / 应用领域 / 新闻动态 / 联系我们) |
 | `nav-capabilities` | The navigation originally requested: Home / About Us / **Services** / **Capabilities** / **Industries** / Contact (中文：首页 / 关于我们 / 服务 / 能力 / 产业 / 联系方式) |
+| `nav-capabilities-upgrade` | Same navigation as `nav-capabilities`, plus the image, loading-hint and JSON-LD work described in section 11 |
 
 On `nav-capabilities` the links resolve as Services → `products.html`, Capabilities →
 `advantage.html`, Industries → `application.html`, Contact → `contact.html`; the active
@@ -56,8 +61,9 @@ state follows the filename (index; about/equipment/certificate/partner; products
 application/app-*; contact/inquiry). Only the header list, the drawer list and that mapping differ — the
 diff is 252 files, 1,959 insertions, 929 deletions, no content change.
 
-    git checkout main              # reference navigation
-    git checkout nav-capabilities  # Services / Capabilities / Industries navigation
+    git checkout main                    # reference navigation
+    git checkout nav-capabilities        # Services / Capabilities / Industries navigation
+    git checkout nav-capabilities-upgrade # that navigation + performance work
 
 The rewrite script is `tools/nav-variant.mjs` (idempotent; run it only on the
 `nav-capabilities` branch). The footer is deliberately *not* treated as navigation — it is a content
@@ -70,21 +76,16 @@ The repository is published on GitHub:
 | Item | Value |
 |---|---|
 | URL | https://github.com/Dingjinjin-chihiro/xingyoujia-website |
-| Visibility | **private** — open it with an account that has access |
-| Branches | `main` (reference navigation) and `nav-capabilities` |
-| Contents | 550 tracked files, ~58 MB, largest file 1.9 MB |
+| Visibility | **public** |
+| Branches | `main` (reference navigation), `nav-capabilities` and `nav-capabilities-upgrade` |
+| Contents | 616 tracked files, ~24 MB, largest file 346 KB |
 | Description / homepage | bilingual site, 252 pages · https://www.dgxingyoujia.com/ |
 | Topics | `cnc-machining` `manufacturing` `static-site` `bilingual` `seo` `html-css-javascript` |
 
     git clone https://github.com/Dingjinjin-chihiro/xingyoujia-website.git
     cd xingyoujia-website
-    git checkout nav-capabilities   # only if you want the other navigation
-
-To make the repository public:
-
-    gh repo edit Dingjinjin-chihiro/xingyoujia-website --visibility public --accept-visibility-change-consequences
-
-Check `contact.php` (recipient address) and the image licensing before doing that.
+    git checkout nav-capabilities         # only if you want the other navigation
+    git checkout nav-capabilities-upgrade # … plus the performance work
 
 **Pushing from the build machine.** Two things are already configured in this clone, so `git push` runs
 without any prompt:
@@ -249,8 +250,9 @@ FAI, PPAP, RoHS/REACH).
 
 - No third-party requests at page load: fonts are system fonts, icons are inline SVG, the map only loads
   when clicked.
-- Lazy-loaded images below the fold (`loading="lazy"`), explicit dimensions on cards to avoid layout
-  shift.
+- Responsive images: `srcset` with 800 px WebP variants and per-context `sizes`, `loading="lazy"` below
+  the fold, `decoding="async"` everywhere, real dimensions on cards to avoid layout shift.
+- The hero image is preloaded with `fetchpriority="high"`; phones get a 47 KB WebP instead of a 208 KB JPEG.
 - One CSS file, one small JS file per concern, no framework payload.
 - No cookies, no analytics, no tracking pixels.
 
@@ -413,6 +415,8 @@ Every number below is reproducible with the scripts in section 6.
 | Sitemap | 250 URLs with `hreflang` alternates |
 | Search index | 140 English entries, 87 Chinese entries |
 | Product coverage | 40 / 40 pages carry a specification block (material, process, tolerance) |
+| Structured data | JSON-LD on 223 pages; every block parses as valid JSON |
+| Responsive images | 1,488 `srcset` references, 0 missing files |
 | Mobile (390 px) | every page type: `scrollWidth` = viewport width, no horizontal overflow |
 | Language switch | tested both directions; an English-only article lands on `zh/blog.html`, not a 404 |
 
@@ -477,7 +481,7 @@ bump that number in every page — otherwise browsers keep serving the old file.
 - **60 reference photo-album pages** (`Atlas_Detail/*.html`, one photo each) are represented by nine team
   photos on the company page.
 - **6 reference tag pages** are replaced by `tags.html` plus site search.
-- **No JSON-LD structured data** (Organization / Product) yet — a small addition if rich results matter.
+- **JSON-LD lives on `nav-capabilities-upgrade`** (section 11), not on `main`.
 - **English articles are AI-written source text** — they were published that way by the reference site and
   the pages keep its disclaimer. They are marketing copy, not technical documentation.
 - **The PHP handler is untested in this environment** (see section 7).
@@ -538,10 +542,73 @@ scripts the page body is navigation and footer only (measured 119-672 characters
   The one real gap is the city landing-page matrix, which is a capability worth building rather than
   content that was missed (the reference's own city pages are empty).
 - Optional next steps, in value order: city landing pages, video page (needs an asset), download centre
-  (needs PDFs), a 60-photo album page, JSON-LD structured data.
+  (needs PDFs), a 60-photo album page.
 
 ---
 
+## 11. Performance and structured data
+
+This work lives on branch `nav-capabilities-upgrade`, cut from `nav-capabilities`. Nothing below changes how
+the site looks or behaves — it changes how much a visitor downloads and what search engines can read.
+
+### 11.1 Smaller images
+
+| Step | Result |
+|---|---|
+| Re-encode every image (max 1920 px, JPEG q82 progressive, WebP q80, only kept when < 92 % of the original) | 202 files, 52.2 MB → 24.8 MB |
+| Convert the transparent cutout used on 22 industry pages to alpha WebP | 489 KB → 65 KB, 22 references repointed |
+| Generate 800 px WebP derivatives for every image wider than 800 px | 204 files |
+| Generate 960 / 1280 px hero derivatives | 8 files, used through `srcset` |
+| Remove files no page, stylesheet or script references | 146 files, 12.3 MB (includes a 469 KB BMP and duplicate hero variants) |
+| **Net** | **images 52.2 MB → 20.2 MB; 351 files** |
+
+Responsive `srcset` with per-context `sizes` is now on 729 `<img>` elements (1,488 references, none missing):
+cards ask for 46 vw on phones and 400 px on desktop, article heroes for 100 vw, product gallery images for 460 px.
+
+Measured image payload per page (same markup, phone picks the 800 px file):
+
+| Page | Desktop | Phone |
+|---|---|---|
+| `blog.html` (75 images) | 7.36 MB | **2.34 MB** |
+| `index.html` (25 images) | 2.00 MB | **0.56 MB** |
+| `news-109.html` (7 images) | 0.69 MB | **0.17 MB** |
+| `products.html` (44 images) | 1.06 MB | **0.61 MB** |
+
+### 11.2 Loading hints
+
+- `decoding="async"` on all 2,102 images, so decode never blocks the main thread.
+- The first hero slide is preloaded with a `<link rel="preload">` that carries `imagesrcset`, `imagesizes="100vw"`
+  and `fetchpriority="high"`; the other slides stay `loading="lazy"`.
+- Phones fetch the 960 px hero WebP (47 KB) instead of the 1920 px JPEG (208 KB).
+
+### 11.3 Structured data
+
+`tools/jsonld.mjs` reads each page's own markup and writes one `@graph` block before `</body>`; the block is
+wrapped in `<!--json-ld-->` markers, so re-running replaces instead of duplicating.
+
+| Page type | Schema | Pages |
+|---|---|---|
+| Home (EN + zh) | `Organization` + `WebSite` with `SearchAction` (`search.html?q=`) | 2 |
+| Product `p-*.html` | `Product` — name, image, description, category, material, process, tolerance, brand | 80 |
+| Article `news-*.html` | `Article` — headline, description, image, `datePublished` from the page dateline | 121 |
+| Every page with a breadcrumb | `BreadcrumbList` matching the visible trail | 221 |
+
+All 223 blocks parse as JSON; every URL inside points at `https://www.dgxingyoujia.com/`.
+
+### 11.4 Tooling added
+
+All scripts live in `C:/PROJ/tools` (outside the repository, like the rest of the build tooling):
+`img-opt.py`, `img-800.py`, `img-dims.py`, `img-decoding.mjs`, `img-srcset.mjs`, `hero-srcset.py`, `hero-srcset.mjs`,
+`jsonld.mjs`, `jsonld-check.mjs`, `srcset-check.mjs`, `page-weight.mjs`, `mobile-weight.mjs`, `unused-images.mjs`.
+
+### 11.5 Re-checked after the change
+
+252 pages · 15,574 internal links · 2,102 `<img>` · 1,488 `srcset` references · **0 broken, 0 missing**. Chromium
+screenshots at 1440 px and 390 px: the home hero, the product grid, the blog index and an article all render
+identically. The image re-encode was checked against the alpha channel first — the only image with real
+transparency is the industry-page cutout, which keeps its alpha in WebP.
+
+---
 ## 中文说明
 
 ### 这是什么
@@ -598,26 +665,60 @@ Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示
 68 个双语页的 hreflang、250 条 sitemap、跳过导航 / aria-live / 减少动效、手机端表格内滚动、资源版本号。
 
 **结论**：按“原站真实在用的功能”算全部抄到；按“原站 URL 清单”算少 9 类，其中 8 类是内容空壳。
-后续值得补的：城市落地页 → 视频页 → 资料下载 → 相册页 → JSON-LD。
+后续值得补的：城市落地页 → 视频页 → 资料下载 → 相册页（JSON-LD 结构化数据已在 `nav-capabilities-upgrade` 分支补上）。
 
 ### 验证结果
 
 252 个页面、15,574 条内链、2,966 个资源引用，**0 失效**；每页都有 title、description、h1；390 px 下所有页面
-类型无横向溢出；sitemap 250 条（含 hreflang）；产品 40/40 都有规格块。`contact.php` 逐行审过但**没有在
+类型无横向溢出；sitemap 250 条（含 hreflang）；产品 40/40 都有规格块；JSON-LD 223 页全部合法；
+响应式图片 1,488 条 `srcset` 引用 0 缺失。`contact.php` 逐行审过但**没有在
 本机执行**（这台机器没装 PHP），上线后先跑 `php -l` 再发一封测试询盘。
+
+### 性能与结构化数据（`nav-capabilities-upgrade` 分支）
+
+这一轮只减少下载量和补齐机器可读信息，不改视觉与交互。
+
+**图片**
+
+- 202 张图重压（最长边 1920、JPEG q82 渐进式、WebP q80，只有小于原图 92% 才替换）：52.2 MB → 24.8 MB
+- 22 个行业页共用的透明抠图转 alpha WebP：489 KB → 65 KB
+- 每张宽于 800 px 的图另出 800w WebP（204 张），首屏轮播再出 960/1280（8 张）
+- 删除 146 个没有任何页面引用的文件：12.3 MB（含一个 469 KB 的 BMP 和重复的 hero 变体）
+- 合计：图片 52.2 MB → **20.2 MB**；仓库 550 个文件 / 58 MB → **616 个文件 / 24 MB**
+
+729 个 `<img>` 加了 `srcset` + `sizes`（1,488 条引用，0 缺失）。同一套页面实测手机端图片下载量：
+
+| 页面 | 桌面 | 手机 |
+|---|---|---|
+| `blog.html`（75 张图）| 7.36 MB | **2.34 MB** |
+| `index.html`（25 张图）| 2.00 MB | **0.56 MB** |
+| `news-109.html`（7 张图）| 0.69 MB | **0.17 MB** |
+| `products.html`（44 张图）| 1.06 MB | **0.61 MB** |
+
+**加载提示**：2,102 张图全部 `decoding="async"`；首屏 hero 用 preload（`as="image"` + `imagesrcset` +
+`fetchpriority="high"`）预载，第一张 `fetchpriority="high"`，其余仍 lazy。手机首屏拿到的是 47 KB 的 960w
+WebP，而不是 208 KB 的 1920w JPEG。
+
+**结构化数据（JSON-LD，共 223 页）**
+
+| 页面 | Schema | 数量 |
+|---|---|---|
+| 首页（中英）| `Organization` + `WebSite`（含 `SearchAction` 站内搜索）| 2 |
+| 产品页 | `Product`——名称、图片、描述、分类、材料、工艺、公差、品牌 | 80 |
+| 新闻页 | `Article`——标题、描述、图片、发布时间（取自页面日期）、语言 | 121 |
+| 有面包屑的页面 | `BreadcrumbList`——与可见路径一致 | 221 |
+
+所有块都能被 JSON 解析，URL 统一指向 `https://www.dgxingyoujia.com/`。
 
 ### 仓库与推送
 
-- 仓库：https://github.com/Dingjinjin-chihiro/xingyoujia-website （**私有**）
-- 分支：`main`（原站导航）、`nav-capabilities`（服务/能力/产业 导航）；克隆后默认在 `main`
-- 体量：550 个文件、约 58 MB，最大单文件 1.9 MB
+- 仓库：https://github.com/Dingjinjin-chihiro/xingyoujia-website （**公开**）
+- 分支：`main`（原站导航）、`nav-capabilities`（服务/能力/产业 导航）、`nav-capabilities-upgrade`
+  （性能与结构化数据优化）；克隆后默认在 `main`
+- 体量：616 个文件、约 24 MB，最大单文件 346 KB
 - 主页链接：https://www.dgxingyoujia.com/ ；topics：cnc-machining、manufacturing、static-site、bilingual、seo、html-css-javascript
 
     git clone https://github.com/Dingjinjin-chihiro/xingyoujia-website.git
-
-改成公开（先确认 `contact.php` 的收件邮箱和图片授权）：
-
-    gh repo edit Dingjinjin-chihiro/xingyoujia-website --visibility public --accept-visibility-change-consequences
 
 **推送已经全自动，不用点任何弹窗。** 两件事都在这个克隆里配好了：
 
@@ -643,5 +744,5 @@ Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示
 ### 已知边界
 
 URL 没有 1:1 照搬（原站是 `products_detail/40.html`，这里是 `p-Pulley.html`）；视觉是重绘而非像素级
-复制；原站 60 个单图相册页用 9 张团队照代表；6 个标签页用 `tags.html` + 搜索代替；暂未加 JSON-LD 结构化数据。
-以上每一项都可以按需补：URL 镜像 + 301、相册页、城市落地页、像素级视觉、JSON-LD。
+复制；原站 60 个单图相册页用 9 张团队照代表；6 个标签页用 `tags.html` + 搜索代替。
+以上每一项都可以按需补：URL 镜像 + 301、相册页、城市落地页、视频页、资料下载、像素级视觉。
