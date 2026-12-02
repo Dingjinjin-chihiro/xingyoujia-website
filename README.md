@@ -36,7 +36,7 @@ diff and ship.
 | Site search | client-side index: 154 English entries, 101 Chinese entries |
 | Styling | `assets/css/site.css` (one file, tokens at the top) + `assets/css/zh.css` |
 | Scripts | `site.js`, `news.js`, `search.js`, `search-index.js`, `zh-search.js`, `zh-search-index.js` |
-| Backend | `contact.php` (PHP 7.4+), JSON responses |
+| Backend | `contact.php` (PHP 7.4+, verified on 8.3.37), JSON responses |
 | Repository | git, 3 branches, 664 tracked files, 27 MB — [GitHub (public)](https://github.com/Dingjinjin-chihiro/xingyoujia-website) |
 | Verified | 280 pages · 18,224 internal links · 3,398 asset references · 0 broken (278 public URLs in the sitemap) |
 | Weight | 22.8 MB of images (was 52.2 MB); mobile image payload 2.3 MB on the blog index, 0.6 MB on the home page |
@@ -463,6 +463,7 @@ Every number below is reproducible with the scripts in section 6.
 | Responsive images | 1,696 `srcset` references, 0 missing files |
 | Mobile (390 px) | every page type: `scrollWidth` = viewport width, no horizontal overflow |
 | Language switch | tested both directions; an English-only article lands on `zh/blog.html`, not a 404 |
+| Inquiry endpoint | 405 / 422 / 413 / 500 branches and successful delivery verified on PHP 8.3.37 |
 
 Browser checks (Chromium, 1440 px and 390 px): home, about, products, product detail, family landing,
 application, article, blog index, tags, search, contact, inquiry, 404, plus the four new product pages in
@@ -471,8 +472,15 @@ ranked results and a proper empty state, the inquiry form validates inline and f
 checked the same way: 1440 px and 390 px, no horizontal overflow, FAQ blocks toggle, every sibling link
 resolves, and the language switch lands on the twin page.
 
-**Not verified**: `contact.php` was reviewed line by line but never executed — the build machine has no
-PHP. Run `php -l contact.php` and send one test inquiry after deploying.
+**Inquiry endpoint, tested end to end** on PHP 8.3.37 with the built-in server and a local SMTP capture
+in place of a live MTA: `GET` → 405; empty name or message, or an invalid email → 422 with per-field
+messages; an address carrying CRLF → 422 (no header injection); the honeypot returns 200 and sends
+nothing; a valid JSON inquiry and a form-encoded one both return 200 and arrive as
+`[RFQ] Controller housing - Wei Zhang` with `Reply-To` set to the customer; a Chinese name, part and
+message survive the base64 subject and UTF-8 body intact; a 60 KB inquiry is accepted, a 70 KB one is
+refused with 413; with the SMTP port closed the endpoint returns 500 and writes `[RFQ] mail() failed …`
+to the PHP error log. What is still untested is the host's own `mail()` path and inbox deliverability
+(SPF/DKIM), which only a real deployment can show.
 
 ---
 
@@ -488,6 +496,14 @@ PHP. Run `php -l contact.php` and send one test inquiry after deploying.
 
     cd site
     php -S 127.0.0.1:8790
+
+`contact.php` sends through `mail()`, so the PHP process needs a local MTA or SMTP settings in `php.ini`
+(`SMTP`, `smtp_port`, `sendmail_from`). To test without sending real mail, point those at a throwaway
+SMTP sink on 127.0.0.1 and read what it captures.
+
+PHP buffers request bodies above roughly 16 KB in its temp directory: if `sys_temp_dir` /
+`upload_tmp_dir` is not writable the body is discarded ("POST data can't be buffered") and the form
+answers 422 — check that directory when a long inquiry fails while a short one succeeds.
 
 ### 8.3 Configure the form
 
@@ -508,6 +524,9 @@ returns HTTP 500 with a JSON error and writes the reason to the PHP error log.
 3. Publish SPF and DKIM records, otherwise inquiries land in spam.
 4. Enable HTTPS and gzip/brotli; the site also runs on a purely static host (the form then degrades to
    the `mailto:` fallback).
+5. Make sure PHP's temp directory is writable (`sys_temp_dir` / `upload_tmp_dir`); bodies over ~16 KB are
+   buffered there, and a read-only directory turns long inquiries into a misleading 422.
+6. Send one real inquiry after the DNS and SPF/DKIM records are live, then check it in the inbox.
 
 ### 8.5 Asset versioning
 
@@ -530,7 +549,8 @@ bump that number in every page — otherwise browsers keep serving the old file.
 - **JSON-LD lives on `nav-capabilities-upgrade`** (section 11), not on `main`.
 - **English articles are AI-written source text** — they were published that way by the reference site and
   the pages keep its disclaimer. They are marketing copy, not technical documentation.
-- **The PHP handler is untested in this environment** (see section 7).
+- **The PHP handler was tested against a capture SMTP server, not a production MTA.** Delivery still
+  depends on the host's `mail()` path and on SPF/DKIM (section 8.4).
 
 ---
 
@@ -724,8 +744,9 @@ Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示
 
 280 个页面、18,224 条内链、3,398 个资源引用，**0 失效**；每页都有 title、description、h1；390 px 下所有页面
 类型无横向溢出；sitemap 278 条（含 hreflang）；产品 40/40 都有规格块；JSON-LD 250 页全部合法；
-响应式图片 1,696 条 `srcset` 引用 0 缺失。`contact.php` 逐行审过但**没有在
-本机执行**（这台机器没装 PHP），上线后先跑 `php -l` 再发一封测试询盘。
+响应式图片 1,696 条 `srcset` 引用 0 缺失。`contact.php` 用 **PHP 8.3.37 实际跑通**：`php -l` 无错，405 / 422 /
+413 / 500 各分支都验过，正常询盘落到本地 SMTP 捕获端时主题与中文正文编码正确，60 KB 的询盘能收、70 KB 被
+413 拦下。剩下没验的只有主机自己的 `mail()` 通道和 SPF/DKIM 送达率。
 
 ### 性能与结构化数据（`nav-capabilities-upgrade` 分支）
 
@@ -795,7 +816,10 @@ WebP，而不是 208 KB 的 1920w JPEG。
 1. 把 `site/` 里的文件上传到支持 PHP 7.4+ 的空间根目录。
 2. 改 `contact.php` 顶部的 `RECIPIENT`（收件邮箱）；如主机要求 SMTP，把 `mail()` 换成 PHPMailer。
 3. 把 `sitemap.xml`、`robots.txt` 里的域名换成正式域名，配置 SPF/DKIM。
-4. 改了 CSS/JS 记得把 `?v=` 号加一（英文 21、中文 23）。
+4. 确认 PHP 临时目录可写（`sys_temp_dir` / `upload_tmp_dir`）：超过约 16 KB 的请求体会先落到临时文件，
+   目录不可写时正文被丢弃，长询盘会莫名返回 422。
+5. 改完 CSS/JS 记得把 `?v=` 号加一（英文 21、中文 23）。
+6. 域名和 SPF/DKIM 生效后，从线上表单真发一封询盘，确认能进收件箱、回复地址正确。
 
 ### 已知边界
 

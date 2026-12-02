@@ -24,9 +24,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     respond(405, ['ok' => false, 'error' => 'Use POST to submit an inquiry.']);
 }
 
-$raw = file_get_contents('php://input', false, null, 0, MAX_BODY_BYTES);
+$declared = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+if ($declared > MAX_BODY_BYTES) {
+    respond(413, ['ok' => false, 'error' => 'That inquiry is larger than 64 KB. Please shorten the message or email us directly.']);
+}
+
+$raw = file_get_contents('php://input', false, null, 0, MAX_BODY_BYTES + 1);
 if ($raw === false) {
     respond(400, ['ok' => false, 'error' => 'Could not read the request body.']);
+}
+if (strlen($raw) > MAX_BODY_BYTES) {
+    respond(413, ['ok' => false, 'error' => 'That inquiry is larger than 64 KB. Please shorten the message or email us directly.']);
 }
 $data = json_decode($raw, true);
 if (!is_array($data)) {
@@ -47,7 +55,7 @@ function field(array $data, string $key, int $max = 200): string {
 /** Same as field() but keeps line breaks (used for the free-text message). */
 function multiline(array $data, string $key, int $max = 4000): string {
     $value = isset($data[$key]) && is_scalar($data[$key]) ? (string)$data[$key] : '';
-    $value = str_replace(["", "\0"], '', $value);
+    $value = str_replace(["\r", "\0"], '', $value);
     $value = trim($value);
     return function_exists('mb_substr') ? mb_substr($value, 0, $max) : substr($value, 0, $max);
 }
@@ -103,6 +111,9 @@ $lines = [
     'Time: ' . gmdate('Y-m-d H:i:s') . ' UTC',
 ];
 $body = implode("\r\n", $lines);
+// Normalise the whole body to CRLF, including line breaks inside the customer message.
+$body = str_replace(["\r\n", "\r"], "\n", $body);
+$body = str_replace("\n", "\r\n", $body);
 
 $headers = [
     'From: Website <' . FROM_ADDRESS . '>',
