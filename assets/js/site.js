@@ -98,6 +98,75 @@
   initProductFilter();
   window.__xyjInitProductFilter = initProductFilter;
 
+  // ---- blog categories + "load more" (same document, no reload)
+  // Re-runnable: the soft navigator calls it again after swapping <main>.
+  function initBlogFilter() {
+    var grid = document.querySelector("[data-blog-grid]");
+    var more = document.getElementById("blog-more");
+    if (!grid || grid.hasAttribute("data-filter-bound")) return;
+    grid.setAttribute("data-filter-bound", "1");
+    var PAGE = 24;
+    var tabs = document.querySelectorAll("[data-blog-tabs] .tab");
+    var empty = document.getElementById("blog-empty");
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".card-blog[data-cat]"));
+    var has = function (card, cat) {
+      if (!cat) return true;
+      var list = " " + (card.getAttribute("data-cat") || "").replace(/\|/g, " ") + " ";
+      return list.indexOf(" " + cat + " ") > -1;
+    };
+    var params = new URLSearchParams(location.search);
+    var cat = decodeURIComponent(params.get("cat") || "");
+    // "knowledge" is the bucket every article carries, so it equals "all"
+    if (cat === "all" || cat === "knowledge") cat = "";
+    var limit = PAGE;
+    var apply = function () {
+      var matched = 0, shown = 0;
+      cards.forEach(function (c) {
+        if (!has(c, cat)) { c.classList.add("is-hidden"); return; }
+        matched++;
+        var ok = matched <= limit;
+        c.classList.toggle("is-hidden", !ok);
+        if (ok) shown++;
+      });
+      tabs.forEach(function (t) {
+        var on = (t.getAttribute("data-cat") || "all") === (cat || "all");
+        t.classList.toggle("is-active", on);
+        if (on) t.setAttribute("aria-current", "page");
+        else t.removeAttribute("aria-current");
+      });
+      if (empty) empty.hidden = matched !== 0;
+      if (more) more.hidden = matched <= limit;
+    };
+    // labels carry a hard-coded count; recompute from the grid so a tab never
+    // promises a number the page does not show
+    tabs.forEach(function (t) {
+      var c = t.getAttribute("data-cat") || "";
+      var n = c && c !== "all" ? cards.filter(function (x) { return has(x, c); }).length : cards.length;
+      t.textContent = t.textContent.replace(/[（(]\s*\d+\s*[）)]/, "(" + n + ")");
+    });
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var next = t.getAttribute("data-cat") || "";
+        if (next === "all") next = "";
+        cat = next;
+        limit = PAGE;
+        history.replaceState(null, "", cat ? "?cat=" + cat : location.pathname);
+        apply();
+      });
+    });
+    if (more) {
+      more.addEventListener("click", function () {
+        limit += PAGE;
+        apply();
+      });
+    }
+    apply();
+  }
+  initBlogFilter();
+  window.__xyjInitBlogFilter = initBlogFilter;
+
   // ---- inquiry forms
   var forms = document.querySelectorAll("[data-inquiry-form]");
   forms.forEach(function (form) {

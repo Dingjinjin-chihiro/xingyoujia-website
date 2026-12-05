@@ -80,6 +80,7 @@
     syncHead(doc);
     if (typeof restoreY === "number") window.scrollTo(0, restoreY);
     if (window.__xyjInitProductFilter) window.__xyjInitProductFilter();
+    if (window.__xyjInitBlogFilter) window.__xyjInitBlogFilter();
 
     var heading = main.querySelector("h1");
     if (moveFocus && heading) {

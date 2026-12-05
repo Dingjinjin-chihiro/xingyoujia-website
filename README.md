@@ -436,7 +436,10 @@ The generators live outside the repository, in `C:/PROJ/tools/`, and read the no
 | `redirects-check.py` | Replays all 603 rules through the parsed `.htaccess`, checks targets, second hops, and that no new page is captured |
 | `modernize.mjs` | Idempotently inserts the `<!-- modern:head -->` block (speculation rules, view-transition meta, theme-color) into every page; snippet lives in `tools/snippets/modern-head.html` |
 | `append-modern-css.mjs` | Appends the `/* modern:css */` block once: view transitions, `text-wrap`, `content-visibility`, `:focus-visible` |
-| `add-soft-nav.mjs` | Marks the product tab bars with `data-soft-nav`, loads `soft-nav.js` after `site.js` on the ten product index pages, and bumps the `site.js?v=` query — idempotent |
+| `add-soft-nav.mjs` | Marks the product tab bars with `data-soft-nav` and loads `soft-nav.js` after `site.js` on the ten product index pages — idempotent |
+| `add-soft-nav-app.mjs` | Same for the six industry pages (`app-*.html`), whose strip lists the other industries — idempotent |
+| `fix-softnav-app.mjs` | One-off: replaced the duplicated `site.js` tag the first patch run left on the industry pages with the `soft-nav.js` tag |
+| `bump-js-version.mjs` | Normalises every `site.js?v=` reference to one value (`26`) so the drifted 21/22/23/24 query strings stop diverging |
 | `normalize-product-cats.mjs` | Rewrites product `data-cat` values from display names to slugs (`Pressing accessories` → `pressing-accessories`) across the tree; idempotent |
 | `fix-product-counts.mjs` | One-off: corrects the two `<h2>` product counts that disagreed with the cards below them |
 
@@ -636,14 +639,18 @@ worse than the network), a framework, a general client-side router (only the pro
 in place — section 8.8), and a CSP (the pages inline JSON-LD and a few `style` attributes, so a strict
 policy would need nonces generated per page).
 
-### 8.8 Product tab navigation
+### 8.8 Tab navigation: switch without reloading
+
+Three strips used to behave like links to a fresh document, which threw the reader back to the top of the
+page: the product family bar (five English + five Chinese index pages), the blog category bar
+(`blog.html`) and the industry bar (`app-*.html`). The jump was inherited, not invented here — the
+reference site really did give every category its own page (`/products-list/2.html`, `/Blog/2.html`,
+section 10) — so this rebuild keeps the URLs but drops the reload.
 
 The five product index pages (`products.html`, `products-cnc-machined-parts.html`,
 `products-pressing-accessories.html`, `products-cnc-lathe-accessories.html`,
-`products-automatic-lathe-accessories.html`, plus the five `zh/` twins) share a tab bar. Clicking a tab
-used to load a whole document, which pushed the reader back to the top of the page — the banner and the
-heading they were looking at disappeared. `assets/js/soft-nav.js` (loaded right after `site.js`) now
-swaps the tab content in place:
+`products-automatic-lathe-accessories.html`, plus the five `zh/` twins) share a tab bar.
+`assets/js/soft-nav.js` (loaded right after `site.js`) swaps the tab content in place:
 
 - `fetch()` the target page, parse it with `DOMParser`, replace `<main id="main">` and the
   page-specific `<head>` nodes (title, description, canonical, hreflang, Open Graph, JSON-LD).
@@ -656,8 +663,28 @@ swaps the tab content in place:
 - After a swap, `window.__xyjInitProductFilter()` (exposed by `site.js`) re-binds the `?cat=`/search
   filter, so `products.html` still filters in place once it has been reached this way.
 
-Markup hooks: the tab container carries `data-soft-nav`; only those links are intercepted. To extend the
-behaviour to another tab strip (blog categories, gallery filters), add the attribute and load the script.
+Markup hooks: the tab container carries `data-soft-nav`; only those links are intercepted.
+
+**Blog categories** are filtered in the same document instead of swapped, because the grid is already on the
+page: `site.js` hides `.card-blog` elements whose `data-cat` (space-separated) does not match, writes
+`?cat=` with `replaceState`, and recomputes the counters from the grid. The same block drives the
+"Load more articles" button — 24 cards per click, hidden once the category is exhausted — which used to be
+dead markup. `?cat=knowledge` is treated as "all", since every article carries that tag, so the bar now
+reads All (84) / Company News (3) / Industry News (5) rather than repeating "All (84)" twice. Without
+JavaScript all 84 cards stay visible and every tab is still a working link.
+
+**Industry tabs** (`app-aerospace.html`, `app-automotive.html`, `app-medical.html`,
+`app-automation.html`, `app-household.html`, `app-robot.html`) share one strip that lists the *other*
+industries; `data-soft-nav` makes the swap keep the scroll position. `tools/add-soft-nav-app.mjs` wires
+the six pages idempotently.
+
+**Gallery filters** (`gallery.html`, `zh/gallery.html`) were already `<button data-filter>` chips that
+filter in place, so they never reloaded; nothing to change there.
+
+After a swap the soft navigator calls `window.__xyjInitProductFilter()` and `window.__xyjInitBlogFilter()`
+so either filter re-binds if it arrived through a soft navigation. Asset query strings are now a single
+`site.js?v=26` / `soft-nav.js?v=2` site-wide (`tools/bump-js-version.mjs`), replacing the drifted
+21/22/23/24 values.
 
 **Product category data.** `data-cat` on `.card-product` must hold the URL slug
 (`cnc-machined-parts`, `pressing-accessories`, `cnc-lathe-accessories`,
