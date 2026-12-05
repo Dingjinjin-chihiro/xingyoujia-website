@@ -1127,6 +1127,55 @@ Verified: axe over 280 pages at 1280×900 with motion running — **0 violations
 `jsonld-check` 278 blocks / 0 bad JSON, `audit-a11y` all counters zero. Cache paths: `site.js?v=30`,
 `motion.js?v=2`.
 
+## 19. Motion round 3: a swipeable related strip, image fade-in, counters, edge cues and directional transitions
+
+The motion layer from section 16 was already doing the main job — reveal on scroll, hover, a reading bar. This round
+adds the details that make a page feel watched rather than merely styled, with the same three rules: no third-party
+runtime, displacement only through the independent `translate` property (never `transform`, which the cards already
+use for their hover lift), and every hiding or moving rule scoped to `html[data-motion="on"]`.
+
+| Change | Where | Detail |
+|---|---|---|
+| Related products, phone layout | 80 product pages (40 English, 40 Chinese), ≤640 px | the four-card `.grid-products` block becomes one horizontal, snapping strip: columns 72% wide, 14 px gap, full-bleed so the first card starts at the container edge and the next one peeks. No autoplay — nothing moves unless the reader swipes (WCAG 2.2.2). JS adds `tabindex="0"`, `role="group"` and an `aria-label` copied from the "Related products" heading only while the strip actually overflows, and removes them above 640 px; cards keep `content-visibility: visible` so an off-screen card cannot collapse and make the strip jump |
+| Image fade-in | every `<main>` image below the fold that has not finished loading | opacity 0 → 1 over 0.55 s on `load`/`error`, 8 s failsafe; images already loaded, above the fold, or in the hero, page banner, brand block and logo strip are left alone; intrinsic `width`/`height` were already reserved, so nothing reflows |
+| Stat counters | the four-number band on the home page and about page | digits are wrapped in `.stat__val` with `tabular-nums` and the box locked to the final width, so the label and the neighbouring cells never move; 1 s ease-out, the year 1999 starts at 1959, the other figures at 10% of their value; starts when the band scrolls in; if `data-motion` disappears mid-count the final value is written immediately |
+| Table edge cue | every `.table-scroll` | `is-xscroll` plus `at-start`/`at-end` from scroll and resize; an inset shadow fades in on whichever edge is cut and disappears at that end. `box-shadow`, not `mask`, so the focus outline on the scrollable region is never clipped |
+| Directional soft navigation | soft-nav pages (products categories, applications) | forward: the old page leaves 24 px to the left in 0.18 s, the new one arrives from 24 px right in 0.34 s; back is mirrored. `html[data-navdir]` and `.vt-run` (which sets `overflow-x: clip` while snapshots are shifted) are cleared on `transition.finished` and by a 900 ms fallback; only when `startViewTransition` exists and motion is on |
+| Filter re-entrance | product and blog category tabs | switching category replays the card entrance in 45 ms steps through `window.__xyjReplayReveal()`; the blog's "load more" still lets the observer fade the new cards in naturally |
+
+One layout bug surfaced while testing the edge cue: `about.html` carried an inline
+`grid-template-columns: 1.15fr .85fr` that never collapsed, so at 390 px the table had 183 px to live in next to a
+135 px text column. It is now a `.split-table` class that stacks below 900 px — which is what `zh/about.html` already
+did with a single-column prose block, so the two languages now behave the same.
+
+**Verification** (Chromium through Playwright; screenshots in `C:/PROJ/_tmp/r13`):
+
+- axe-core over all 280 pages with motion running at **1280×900, 1024×768, 768×1024 and 390×844: 0 violations, 0
+  horizontal overflow**. The runner now waits for running animations to settle before running axe: a heading sampled
+  mid-fade composites to a lower-contrast colour and axe rightly flags it, which was a timing flake in the harness,
+  not a page defect (three pages failed that way on the first 390 px run, none reproduce when the fade is finished).
+- Reduced motion at 390×844 and 1280×900: `data-motion` absent, no reveal targets armed, counters already at their
+  final values, no `.img-fade`, no `.is-xscroll`/`at-start`/`at-end` and no shadow, related products back to the
+  2×2 grid, no `tabindex`/`role`/`aria-label` added — the page is the pre-round page.
+- Related strip at 390×844 (`p-Pulley.html`): scroll width 1090 / client 390, four cards 252 px each,
+  `scroll-snap-type: x mandatory`, `tabindex="0"`, `role="group"`, label "Related products"; document overflow 0;
+  at the end of the strip the last card sits 20 px from the right edge.
+- Counters at 1280×900: mid-animation sample 1987 / 2818+ / 57+ / 57+, 1.6 s later 1999 / 4500+ / 100+ / 100+; the
+  label offset from its cell was `[96 px, 0]` before and after, i.e. no layout shift.
+- Table at 390×844 (`about.html`): `table-scroll is-xscroll at-start` with the inset shadow on the right edge,
+  `… at-end` with it on the left after scrolling to the end, shadow value toggling accordingly.
+- Soft navigation at 1280×900 (products-cnc-machined-parts → products-cnc-lathe-accessories): `data-navdir="fwd"`
+  and `.vt-run` present at 100 ms with the URL already changed, both gone by 1.1 s, document width never exceeding
+  the viewport; `goBack()` repeats the same with `back`.
+- Long list: all 84 blog cards expanded, scrolled end to end in 9 s with the CPU throttled 4×: 539 frames,
+  average/p50/p95/p99 = 17 ms, **no frame over 50 ms, no long task during the scroll**, at both 1280×900 (14,038 px of
+  page) and 390×844 (37,888 px).
+- Regression audits unchanged: `linkcheck` 280 pages, 18,524 links, 2,319 images, **0 broken**; `jsonld-check` 278
+  blocks, 0 bad JSON, 0 breadcrumb issues; `audit-a11y` all counters zero; `tools/sitemap-lastmod.mjs` rewrites
+  278 URLs.
+- Cache paths bumped on all 280 pages: `site.css?v=36`, `motion.js?v=3`, `site.js?v=31`; `soft-nav.js?v=5` on the
+  16 pages that use it; `zh.css` untouched at `v=27`.
+
 ---
 ## 中文说明
 
@@ -1455,6 +1504,47 @@ cd C:/PROJ/_aa && node axe-all.mjs 1280 900 blog.html   # 开动效，抽一页
 验证：开启动效全站 280 页 @1280×900 axe **0 违规**；产品页 390×844 无横向溢出，按钮在 WhatsApp 悬浮球上方
 14px；减弱动效运行下没有 `data-motion`、没有 reveal 目标、没有平滑滚动；`linkcheck` 18,524 链接 0 断链，
 `jsonld-check` 278 块 0 错误，`audit-a11y` 全零。缓存号：`site.js?v=30`、`motion.js?v=2`。
+
+### 动效第三轮：横滑、淡入、计数、边缘提示与方向过渡（本轮）
+
+第 16 节那层动效已经干完了主要的事（滚动揭示、悬停、阅读进度），这一轮补的是“被看着”的细节。三条规矩没变：
+不引第三方运行时；位移只用独立的 `translate`，不碰卡片悬停已经在用的 `transform`；所有会藏、会动的规则都
+挂在 `html[data-motion="on"]` 下。
+
+| 改动 | 位置 | 做法 |
+|---|---|---|
+| 相关产品手机版 | 80 个产品页（英 40、中 40），≤640px | 四张卡从 2×2 变成一条可横滑、带吸附的卡片带：列宽 72%、间距 14px、负边距铺到容器外，第一张贴左边、第二张露一角。**不自动轮播**，读者不滑就完全不动（WCAG 2.2.2）。JS 只在真的溢出时加 `tabindex="0"`、`role="group"` 和取自“相关产品”标题的 `aria-label`，宽过 640px 再移除；卡片强制 `content-visibility: visible`，避免滑到一半某张卡高度塌陷让整条带子跳一下 |
+| 图片淡入 | 每个 `<main>` 里首屏之外、尚未加载完的图 | 加载完成（或失败）后 0.55 秒内透明度 0→1，8 秒兜底；已加载的、首屏内的，以及首屏、内页横幅、品牌区、logo 墙里的图都不动；宽高本来就写死了，不会引起回流 |
+| 统计计数 | 首页与关于页的四格数字带 | 数字包进 `.stat__val`，用 `tabular-nums` 并把盒子锁到终值宽度，标签和旁边的格子全程不动；1 秒 ease-out，年份 1999 从 1959 起跑，其余从终值的 10% 起跑；数字带滚进视口才触发；中途 `data-motion` 被去掉就直接写终值 |
+| 表格边缘提示 | 所有 `.table-scroll` | 滚动和窗口变化时切换 `is-xscroll`、`at-start`、`at-end`，被切掉的那一边浮出内阴影，滑到那一端就消失。用 `box-shadow` 而不是 `mask`，可滚动区域的焦点轮廓不会被裁掉 |
+| 方向感软导航 | 走软导航的页面（产品分类、应用页） | 前进：旧页向左退 24px（0.18s），新页从右 24px 进（0.34s）；后退反向。快照位移期间 `.vt-run` 给 `overflow-x: clip`，过渡结束（`transition.finished`，另有 900ms 兜底）清掉 `data-navdir` 和 `.vt-run`；只在支持 `startViewTransition` 且动效开启时生效 |
+| 筛选重新入场 | 产品/博客分类 tab | 切分类时用 `window.__xyjReplayReveal()` 让卡片以 45ms 错峰重播一次入场；博客“加载更多”仍交给观察器自然淡入 |
+
+测边缘提示时顺手挖出一个布局 bug：`about.html` 里有个内联的 `grid-template-columns: 1.15fr .85fr` 从不塌陷，
+390px 下表格只剩 183px 可用，旁边还挤着 135px 的文字列。现在换成 `.split-table` 类，900px 以下改单列——这本来
+就是 `zh/about.html` 单列正文的形态，中英两版现在一致了。
+
+**验证**（Playwright 真跑 Chromium，截图在 `C:/PROJ/_tmp/r13`）：
+
+- 开动效全站 280 页 axe：**1280×900、1024×768、768×1024、390×844 四个视口均 0 违规、0 横向溢出**。扫描器现在
+  会先等运行中的动画停下来再跑 axe：标题淡入到一半时合成出来的颜色确实对比度偏低，axe 报得没错，但这是测试
+  时序抖动而不是页面缺陷（第一轮 390 有 3 个页面这样报，等动画结束再跑全部复现不了）。
+- 减弱动效 @390×844 与 1280×900：没有 `data-motion`、没有 reveal 目标、数字已是终值、没有 `.img-fade`、
+  没有表格 class 和内阴影、相关产品回到 2×2、也没有补 `tabindex`/`role`/`aria-label`——就是这一轮之前的页面。
+- 390×844 的相关产品（`p-Pulley.html`）：scrollWidth 1090 / client 390，四张卡各 252px，`scroll-snap-type: x mandatory`，
+  `tabindex="0"`、`role="group"`、label 为“Related products”；整页横向溢出 0；滑到末尾最后一张距右边缘 20px。
+- 1280×900 的计数：滚动到位 240ms 时采样 1987 / 2818+ / 57+ / 57+，1.6 秒后 1999 / 4500+ / 100+ / 100+；
+  标签相对格子的偏移前后都是 `[96px, 0]`，没有位移。
+- 390×844 的表格（`about.html`）：`table-scroll is-xscroll at-start`，右侧内阴影；滑到末尾变 `… at-end`，
+  阴影换到左侧。
+- 1280×900 软导航（products-cnc-machined-parts → products-cnc-lathe-accessories）：100ms 时 `data-navdir="fwd"`
+  和 `.vt-run` 已在、地址已换，1.1 秒后都清掉，文档宽度始终没超过视口；`goBack()` 同样走 `back`。
+- 长列表：84 张博客卡全部展开，CPU 降速 4× 下 9 秒从头滚到尾：539 帧，平均/p50/p95/p99 都是 17ms，
+  **没有一帧超过 50ms，滚动期间没有长任务**，1280×900（页面高 14,038px）和 390×844（37,888px）都一样。
+- 回归审计不变：`linkcheck` 280 页、18,524 条链接、2,319 张图、**0 断链**；`jsonld-check` 278 块、0 坏 JSON、
+  0 面包屑问题；`audit-a11y` 全零；`tools/sitemap-lastmod.mjs` 重写 278 条 URL。
+- 缓存号 280 页统一提到 `site.css?v=36`、`motion.js?v=3`、`site.js?v=31`；用到软导航的 16 页 `soft-nav.js?v=5`；
+  `zh.css` 未改，仍是 `v=27`。
 
 ### 上线
 

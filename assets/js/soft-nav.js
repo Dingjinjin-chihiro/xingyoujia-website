@@ -93,10 +93,22 @@
     announce((heading2 || heading || {}).textContent || document.title);
   }
 
-  function commit(doc, restoreY, moveFocus) {
+  function commit(doc, restoreY, moveFocus, dir) {
     var apply = function () { render(doc, restoreY, moveFocus); };
     if (document.startViewTransition && !reduced()) {
-      document.startViewTransition(apply);
+      // page transitions slide the way the click went: forward pushes the old
+      // page left, back pulls the previous one in from the left
+      var html = document.documentElement;
+      var clear = function () {
+        html.removeAttribute("data-navdir");
+        html.classList.remove("vt-run");
+      };
+      html.setAttribute("data-navdir", dir === "back" ? "back" : "fwd");
+      html.classList.add("vt-run");
+      var t = document.startViewTransition(apply);
+      if (t && t.finished && t.finished.then) t.finished.then(clear, clear);
+      // a cancelled or stalled transition must never leave the page clipped
+      window.setTimeout(clear, 900);
     } else {
       apply();
     }
@@ -110,7 +122,7 @@
         positions[location.href] = window.scrollY;
         history.pushState({ soft: 1 }, "", url);
       }
-      commit(doc, opts.restoreY, opts.focus);
+      commit(doc, opts.restoreY, opts.focus, opts.dir);
     }).catch(function () {
       window.location.href = url;
     });
@@ -133,12 +145,12 @@
     } catch (err) { return; }
 
     e.preventDefault();
-    navigate(url, { push: true, focus: e.detail === 0, restoreY: window.scrollY });
+    navigate(url, { push: true, focus: e.detail === 0, restoreY: window.scrollY, dir: "fwd" });
   });
 
   window.addEventListener("popstate", function () {
     var url = location.href;
     var y = typeof positions[url] === "number" ? positions[url] : 0;
-    navigate(url, { push: false, focus: false, restoreY: y });
+    navigate(url, { push: false, focus: false, restoreY: y, dir: "back" });
   });
 })();

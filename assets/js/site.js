@@ -70,7 +70,7 @@
       });
       t.textContent = t.textContent.replace(/[（(]\s*\d+\s*[）)]/, "(" + n + ")");
     });
-    var apply = function (cat, q) {
+    var apply = function (cat, q, animate) {
       var shown = 0;
       grid.querySelectorAll(".card-product").forEach(function (c) {
         var okCat = !cat || (c.getAttribute("data-cat") || "").split("|").indexOf(decodeURIComponent(cat)) > -1;
@@ -83,6 +83,7 @@
         t.classList.toggle("is-active", (t.getAttribute("data-cat") || "") === (cat || ""));
       });
       if (empty) empty.hidden = shown !== 0;
+      if (animate && window.__xyjReplayReveal) window.__xyjReplayReveal(grid);
     };
     tabs.forEach(function (t) {
       t.addEventListener("click", function (e) {
@@ -90,7 +91,7 @@
         var cat = t.getAttribute("data-cat") || "";
         var url = cat ? "?cat=" + cat : location.pathname;
         history.replaceState(null, "", url);
-        apply(cat, query);
+        apply(cat, query, true);
       });
     });
     if (current || query) apply(current, query);
@@ -123,7 +124,7 @@
     // link means "everything"; on the Chinese list it is a real subset (32 of 37).
     else if (cat === "knowledge" && cards.every(function (c) { return has(c, "knowledge"); })) cat = "";
     var limit = PAGE;
-    var apply = function () {
+    var apply = function (animate) {
       var matched = 0, shown = 0;
       cards.forEach(function (c) {
         if (!has(c, cat)) { c.classList.add("is-hidden"); return; }
@@ -140,6 +141,7 @@
       });
       if (empty) empty.hidden = matched !== 0;
       if (more) more.hidden = !paged || matched <= limit;
+      if (animate && window.__xyjReplayReveal) window.__xyjReplayReveal(grid);
     };
     // labels carry a hard-coded count; recompute from the grid so a tab never
     // promises a number the page does not show
@@ -157,7 +159,7 @@
         cat = next;
         limit = PAGE;
         history.replaceState(null, "", cat ? "?cat=" + cat : location.pathname);
-        apply();
+        apply(true);
       });
     });
     if (more) {

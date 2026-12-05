@@ -587,3 +587,73 @@ html[data-motion="on"] .section-head.is-shown:not(:has(.tabs)) h2::after{transfo
 @keyframes xyj-vt-out{to{opacity:0}}
 @keyframes xyj-vt-in{from{opacity:0}}
 
+
+/* ==========================================================================
+   Motion layer, round 2 — filmstrip, image fade, table edge, page direction.
+   Same contract as above: nothing here changes the page unless motion.js has
+   set html[data-motion="on"], which it only does when the visitor has not
+   asked for reduced motion.
+   ========================================================================== */
+
+/* Related products on phones: the four cards become one swipeable filmstrip
+   instead of a 2x2 block, so the quote strip sits one screen closer. Static,
+   no autoplay — nothing moves under the reader's finger (WCAG 2.2.2). Gated on
+   data-motion like everything else, so the no-JS and reduced-motion pages keep
+   the plain 2x2 grid they had before this round. */
+@media (max-width:640px){
+  html[data-motion="on"] .grid-related{
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:72%;
+    gap:14px;
+    margin:0 -20px;
+    padding:2px 20px 8px;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:20px;
+    scrollbar-width:none;
+  }
+  html[data-motion="on"] .grid-related::-webkit-scrollbar{width:0;height:0}
+  /* off-screen cards must keep their height here: a collapsed card would make
+     the strip jump while swiping */
+  html[data-motion="on"] .grid-related>*{scroll-snap-align:start;content-visibility:visible}
+}
+
+/* Images below the fold fade in once decoded. Only opacity animates, and the
+   intrinsic width/height are already reserved, so nothing shifts. */
+html[data-motion="on"] img.img-fade{opacity:0}
+html[data-motion="on"] img.img-fade.is-in{opacity:1;animation:xyj-img-in .55s var(--ease-out) both}
+@keyframes xyj-img-in{from{opacity:0}to{opacity:1}}
+
+/* Stats: equal-width digits and a box locked to the final width, so the count
+   never nudges the label or the cell beside it. */
+html[data-motion="on"] .stat__val{display:inline-block;font-variant-numeric:tabular-nums}
+
+/* A table that scrolls sideways gets a soft shadow on whichever edge is cut,
+   saying "there is more" without covering the text under it. */
+html[data-motion="on"] .table-scroll{transition:box-shadow .3s var(--ease-out)}
+html[data-motion="on"] .table-scroll.is-xscroll:not(.at-start):not(.at-end){box-shadow:inset 30px 0 24px -26px rgba(18,22,60,.38),inset -30px 0 24px -26px rgba(18,22,60,.38)}
+html[data-motion="on"] .table-scroll.is-xscroll.at-start:not(.at-end){box-shadow:inset -30px 0 24px -26px rgba(18,22,60,.38)}
+html[data-motion="on"] .table-scroll.is-xscroll.at-end:not(.at-start){box-shadow:inset 30px 0 24px -26px rgba(18,22,60,.38)}
+
+/* Soft navigation: forward and back move the page sideways a little, so the
+   direction is felt and not just seen. The shift is on the snapshots only. */
+@media (prefers-reduced-motion: no-preference){
+  html[data-motion="on"][data-navdir="fwd"]::view-transition-old(root){animation:xyj-vt-out-left .18s ease-in both}
+  html[data-motion="on"][data-navdir="fwd"]::view-transition-new(root){animation:xyj-vt-in-right .34s var(--ease-out) both}
+  html[data-motion="on"][data-navdir="back"]::view-transition-old(root){animation:xyj-vt-out-right .18s ease-in both}
+  html[data-motion="on"][data-navdir="back"]::view-transition-new(root){animation:xyj-vt-in-left .34s var(--ease-out) both}
+  /* while the snapshots are shifted, keep the document from growing a
+     horizontal scrollbar or jumping its width */
+  html.vt-run{overflow-x:clip}
+}
+@keyframes xyj-vt-out-left{to{opacity:0;translate:-24px 0}}
+@keyframes xyj-vt-in-right{from{opacity:0;translate:24px 0}to{opacity:1;translate:0 0}}
+@keyframes xyj-vt-out-right{to{opacity:0;translate:24px 0}}
+@keyframes xyj-vt-in-left{from{opacity:0;translate:-24px 0}to{opacity:1;translate:0 0}}
+
+/* ===== motion round 2 ===== */
+.split-table{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:start}
+@media (max-width:900px){.split-table{grid-template-columns:minmax(0,1fr);gap:24px}}
+/* ===== end motion round 2 ===== */
