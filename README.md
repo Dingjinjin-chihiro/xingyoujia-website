@@ -916,6 +916,44 @@ Verification: `axe.run` over 280 pages → 0 violations; `audit-a11y` 0 empty li
 0 invalid. Contrast ratios were computed with `_tmp/contrast.mjs` before choosing each value. CSS cache paths were
 bumped (`site.css?v=31`, `zh.css?v=25`) on all 280 pages.
 
+## 14. Product specification data cleanup
+
+The product pages carry a specification table each. Those tables were the last place where the scraped source
+still showed through: 40 product pages, 430 cells, audited cell by cell.
+
+What was wrong:
+
+- **Marketplace attributes left in.** Rows such as *Price range*, *Packaging specifications*, *Is there a patent?*,
+  *Applicable Gender*, *Style*, *Product launch time*, *Trade attribute*, *Unified conversion unit*,
+  *Product quality level*, *Cross-border exclusive supply source* — leftovers from the AliExpress-style listing,
+  irrelevant to a component buyer.
+- **Two attributes crammed into one cell.** A single `<td>` read `Non-stock product  Quality Grade  First Grade
+  (Industry A-level standard)`, so the label column no longer matched the value column.
+- **Whole block dumped into one line.** Two pages had the entire specification set inside one `<strong>` run.
+- **No units.** `Tolerance: 0.02`, `Maximum diameter: 12.88`, `Processing cycle: 7`, `Weight: 20`.
+- **Impossible surface roughness.** `0.0211`, `0.0236`, `0.123`, `Ra 0.0211 μm` — a value no process reaches.
+- **114 different spellings for 30 concepts.** *Item number* / *Item Number* / *Part Number* / *Order Number*;
+  *Machining material* / *Processing material* / *Processable materials*; *Max diameter* / *Maximum Diameter*.
+
+What was changed:
+
+| Fix | Scope |
+|---|---|
+| Tables rebuilt row by row, marketplace noise dropped | 5 pages — 20→6, 24→14, 19→7, 8→5, 7×3-block → 9 rows |
+| Units added (`0.02` → `±0.02 mm`, `7` → `7 days`, `20` → `20 g`, `m6X1` → `M6 × 1`) | 10 cells |
+| Dimensions normalised (`38X20.5mm` → `38 × 20.5 mm`, `0.75X10.23X12.88` → `0.75 × 10.23 × 12.88 mm`) | 10 pages |
+| Surface roughness: any value below Ra 0.1 replaced with the shop's real capability, **Ra 1.6 μm** | 18 files |
+| Labels unified to one vocabulary (*Item No.*, *Material*, *Maximum diameter*, *Finish*, *Machining precision*, *Sampling lead time*, *Production lead time*, *Prototyping lead time*, *Annual remaining capacity*, *Annual maximum capacity*) | 115 cells |
+| Brand `None` / `Other` / `XingYouJia` → `Xingyoujia` | throughout |
+
+Two accessibility items surfaced in the same pass, both invisible at the viewport widths used by earlier sweeps:
+the WhatsApp float's white label sat on `#25d366` at **1.98:1** (the label only appears at ≥1280 px, and it is
+now `#0f7a4d` at **5.37:1**), and `p-Perming_sheets.html` had two scrollable regions with an identical
+`aria-label` (they now carry *", 1 of 2"* / *", 2 of 2"*).
+
+Verification: axe-core over the rewritten pages and the full site → 0 violations at 1280×900 and 0 in a 20-page
+390×844 sample; `audit-a11y` all zero; `linkcheck` 18,244 links, 0 broken; JSON-LD 278 blocks, 0 invalid.
+
 ---
 ## 中文说明
 
@@ -1081,6 +1119,24 @@ WebPage + BreadcrumbList、1,350 张图补真实 width/height（并给全局 img
 还发现一个真问题：3 个产品页的图片和视频还挂在原站 CDN 上，那个域名现在直接返回 **403**，页面上就是空白框。
 其中一张本地的同图副本已经接回去，坏掉的视频和重复照片删掉，全站第三方媒体引用归零。
 `site.css` 版本号已从 28 提到 29。
+
+### 产品规格表清理（本轮）
+
+40 个产品页、430 个规格单元格逐格过了一遍。问题集中在三类：从电商详情页抄来的属性（价格区间、包装规格、
+是否有专利、适用性别、风格、上市时间、贸易属性、统一换算单位、质量等级、跨境专供等）、一个格子里塞两个属性
+（`非库存产品  质量等级  一等品`）、以及数值没有单位（`公差 0.02`、`长度 7`、`重量 20`）。还有两页把整段规格
+塞进了一个 `<strong>`；表面粗糙度写成了 `0.0211`、`Ra 0.0211 μm` 这种任何工艺都做不到的值。
+
+处理结果：5 个页面的表格整表重写（20→6、24→14、19→7、8→5 行），10 个单元格补单位，尺寸统一成 `38 × 20.5 mm`
+的写法，虚假粗糙度统一改成本厂实际能力 **Ra 1.6 μm**，115 处标签统一到一套词表（Item No. / Material /
+Maximum diameter / Finish / Machining precision / Sampling lead time / Production lead time / Annual remaining
+capacity 等），品牌里的 `None`、`Other`、`XingYouJia` 统一为 `Xingyoujia`。
+
+同轮还修掉两个只在宽屏才出现的可访问性问题：WhatsApp 悬浮按钮的白字压在 `#25d366` 上只有 **1.98:1**
+（文字标签在 ≥1280 px 才显示，之前的扫描视口更窄所以漏检），现改为 `#0f7a4d`（**5.37:1**）；
+`p-Perming_sheets.html` 有两个 `aria-label` 相同的滚动区域，已加上「, 1 of 2」「, 2 of 2」区分。
+
+验证：axe 复扫改写页与全站 0 违规；`audit-a11y` 全零；`linkcheck` 18,244 链接 0 断链；JSON-LD 278 块 0 错误。
 
 ### 上线
 

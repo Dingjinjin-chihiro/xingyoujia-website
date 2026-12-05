@@ -324,9 +324,9 @@ button{font:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* ---------- additions: floating WhatsApp, product detail, filters ---------- */
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:11px 16px;border-radius:30px;box-shadow:0 8px 22px rgba(0,0,0,.18);font-size:13px}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:#0f7a4d;color:#fff;padding:11px 16px;border-radius:30px;box-shadow:0 8px 22px rgba(0,0,0,.18);font-size:13px}
 .wa-float svg{width:20px;height:20px}
-.wa-float:hover{background:#1eb055;color:#fff}
+.wa-float:hover{background:#0b6b45;color:#fff}
 .pd-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .pd-thumb{border:1px solid #eef0f5;background:#fff;display:block;padding:6px}
 .pd-thumb img{width:100%;aspect-ratio:1/1;object-fit:contain}
