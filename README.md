@@ -955,6 +955,22 @@ material; *加工周期* / *批量加工周期* for lead time), values in half-w
 年剩余产能 / 年最大产能), 21 marketplace rows were dropped, and every value was localised and given its unit.
 Chinese product pages now use the same vocabulary throughout, so the spec block reads the same way on both sites.
 
+Descriptions were the last scraped layer. 23 English product pages still carried the generator string
+(*"X manufactured by Dongguan Xingyoujia Hardware Technology Co., Ltd. Product Name: … Specification: 38X20.5mm
+Material: …"*), and 31 of the 40 Chinese pages had a description sliced mid-sentence inside a bulleted feature
+list (*"…适配零件： 与编码器（脉冲式旋钮）或"*). All 80 now carry one sentence built from the page itself: the
+product's own opening prose when it is a complete sentence under 158 characters, otherwise a spec-backed line
+(*"Adjusting knob — custom-manufactured in aluminum alloy — 38 × 20.5 mm, tolerance ±0.01 mm. Made to drawing by
+Dongguan Xingyoujia, ISO 9001 certified."*; Chinese *"调节旋钮——东莞兴友佳按图定制，铝合金，公差 ±0.01 mm。ISO 9001 体系，
+来图报价。"*). The same string feeds `meta description`, `og:description`, `twitter:description` and the Product
+JSON-LD, so the four can no longer disagree; all 80 descriptions are unique.
+
+Building them out of the spec tables exposed data no browse would have caught: `Material: 6063` (alloy number
+only), `Material: 45 steel` (GB grade without the steel), a tolerance cell holding a full English sentence
+(*"Per drawing — typically ±0.01 mm turned / ±0.05 mm stamped"*), a material cell reading
+*"… or aluminium — per drawing"* that then re-appeared as a dimension, and a copper sheet whose body text called
+C1100 *"Purple copper"* — the same machine translation that had turned a tin-bronze worm gear into "red copper"
+earlier in this round. Each was corrected at the source table.
 Two accessibility items surfaced in the same pass, both invisible at the viewport widths used by earlier sweeps:
 the WhatsApp float's white label sat on `#25d366` at **1.98:1** (the label only appears at ≥1280 px, and it is
 now `#0f7a4d` at **5.37:1**), and `p-Perming_sheets.html` had two scrollable regions with an identical
@@ -1148,6 +1164,19 @@ capacity 等），品牌里的 `None`、`Other`、`XingYouJia` 统一为 `Xingyo
 加工工艺 / 加工精度 / 最大直径 / 最大长度 / 公差 / 表面粗糙度 / 打样周期 / 生产周期 / 年剩余产能 / 年最大产能），
 删掉 21 行电商属性，数值全部本地化并补齐单位 —— 现在中英文两个站的规格表读起来是同一套写法。
 
+最后一层是产品页的描述。英文 40 页里有 23 页的 `meta description` 还是抓取模板（「X manufactured by Dongguan
+Xingyoujia Hardware Technology Co., Ltd. Product Name: … Specification: 38X20.5mm Material: …」），中文 40 页里
+有 31 页的描述是从「应用场景 / 适配零件」列表里截断的半句（「…适配零件： 与编码器（脉冲式旋钮）或」）。现在 80 页每页一句：
+正文里有完整、158 字以内的开头句就直接用，否则按规格表拼一句
+（英文「Adjusting knob — custom-manufactured in aluminum alloy — 38 × 20.5 mm, tolerance ±0.01 mm. Made to drawing
+by Dongguan Xingyoujia, ISO 9001 certified.」；中文「调节旋钮——东莞兴友佳按图定制，铝合金，公差 ±0.01 mm。ISO 9001
+体系，来图报价。」）。同一个字符串同时写进 `meta description`、`og:description`、`twitter:description` 和 Product
+JSON-LD，四处不会再各说各话；80 条描述互不重复。
+
+拼描述时又翻出一批平时浏览看不出来的数据问题：`Material: 6063`（只有合金号）、`Material: 45 steel`（只有钢号）、
+公差格里放着整句英文「Per drawing — typically ±0.01 mm turned / ±0.05 mm stamped」、材质格写成
+「… or aluminium — per drawing」又被当成尺寸读、以及 DC 电源铜片正文把 C1100 写成「紫铜（Purple copper）」——
+和本轮早先那个把锡青铜写成「紫铜」的机器翻译是同一个毛病。这些都在源头表里改掉了。
 同轮还修掉两个只在宽屏才出现的可访问性问题：WhatsApp 悬浮按钮的白字压在 `#25d366` 上只有 **1.98:1**
 （文字标签在 ≥1280 px 才显示，之前的扫描视口更窄所以漏检），现改为 `#0f7a4d`（**5.37:1**）；
 `p-Perming_sheets.html` 有两个 `aria-label` 相同的滚动区域，已加上「, 1 of 2」「, 2 of 2」区分。
