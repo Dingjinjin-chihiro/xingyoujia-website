@@ -257,6 +257,10 @@ FAI, PPAP, RoHS/REACH).
   the fold, `decoding="async"` everywhere, real dimensions on cards to avoid layout shift.
 - The hero image is preloaded with `fetchpriority="high"`; phones get a 47 KB WebP instead of a 208 KB JPEG.
 - One CSS file, one small JS file per concern, no framework payload.
+- Speculation rules prefetch the next page on hover and prerender it on pointer-down, so internal
+  navigation is usually instant (section 8.7).
+- Off-screen cards skip layout and paint (`content-visibility: auto`), and a cross-document view
+  transition fades between pages where the browser supports it.
 - No cookies, no analytics, no tracking pixels.
 
 ### 3.13 Responsive behaviour
@@ -430,6 +434,8 @@ The generators live outside the repository, in `C:/PROJ/tools/`, and read the no
 | `redirects-build.py` | Maps every old reference URL (210 zh + 393 en) to the closest page here and writes `redirects.json` |
 | `redirects-emit.py` | Writes `.htaccess` and `deploy/nginx-*.conf`; aborts if any target file is missing |
 | `redirects-check.py` | Replays all 603 rules through the parsed `.htaccess`, checks targets, second hops, and that no new page is captured |
+| `modernize.mjs` | Idempotently inserts the `<!-- modern:head -->` block (speculation rules, view-transition meta, theme-color) into every page; snippet lives in `tools/snippets/modern-head.html` |
+| `append-modern-css.mjs` | Appends the `/* modern:css */` block once: view transitions, `text-wrap`, `content-visibility`, `:focus-visible` |
 
 Order after a data change:
 
@@ -444,6 +450,8 @@ Order after a data change:
     python C:/PROJ/tools/redirects-build.py
     python C:/PROJ/tools/redirects-emit.py
     python C:/PROJ/tools/redirects-check.py   # expect "rules failing 0 ... new files captured 0"
+    node C:/PROJ/tools/modernize.mjs          # after any new page; idempotent
+    node C:/PROJ/tools/append-modern-css.mjs  # only if site.css was rebuilt from scratch
 
 The English tree has no generator — it is edited directly, and `stub-products.mjs` is the only script
 that touches it.
@@ -472,6 +480,8 @@ Every number below is reproducible with the scripts in section 6.
 | Redirects on a real server | Apache 2.4.71 (`mod_rewrite` + `.htaccess`) and nginx 1.27.4: **603/603** return 301 → 200 |
 | Language switch | tested both directions; an English-only article lands on `zh/blog.html`, not a 404 |
 | Inquiry endpoint | 405 / 422 / 413 / 500 branches and successful delivery verified on PHP 8.3.37 |
+| Modern platform features | speculation rules + view transitions on **280 / 280** pages, `content-visibility` on the card grids, 0 console errors |
+| Compression and cache headers | verified on Apache 2.4.71 and nginx 1.27.4: `site.css` 27,505 → **6,756 B** (−75 %), assets `immutable` 1 y, HTML `no-cache`, plus `nosniff` / `Referrer-Policy` / `Permissions-Policy` / HSTS |
 
 Browser checks (Chromium, 1440 px and 390 px): home, about, products, product detail, family landing,
 application, article, blog index, tags, search, contact, inquiry, 404, plus the four new product pages in
@@ -538,9 +548,12 @@ returns HTTP 500 with a JSON error and writes the reason to the PHP error log.
 
 ### 8.5 Asset versioning
 
-Every page links `assets/css/site.css?v=21` (English) and `?v=23` (Chinese, `const V` in
+Every page links `assets/css/site.css?v=22` (English) and `?v=24` (Chinese, `const V` in
 `tools/zh-lib.mjs`) plus the scripts with the same query. After editing `site.css` or `site.js`,
-bump that number in every page — otherwise browsers keep serving the old file.
+bump that number in every page — otherwise browsers keep serving the old file. This is not optional
+any more: `deploy/*-headers.conf` mark CSS and JS `immutable` for a year, so the query string is the
+only thing that can invalidate them. `tools/bump-css-version.mjs` rewrites the two numbers across all
+280 pages.
 
 ### 8.6 Old-URL redirects
 
@@ -579,6 +592,45 @@ new lowercase URLs are never redirected.
 **Verified:** all 603 rules were replayed against Apache 2.4.71 (`mod_rewrite`, `.htaccess`, both `Host`
 values) and nginx 1.27.4 (two `server` blocks): 603/603 returned 301 to the expected path and then 200,
 with 0 second hops and 0 redirects on any URL of this site.
+
+### 8.7 Modern platform features
+
+Every page carries the same small block at the end of `<head>` (marker `<!-- modern:head -->`, written by
+`tools/modernize.mjs`, which is idempotent — re-run it after adding pages):
+
+- **Speculation Rules** — `moderate` prefetch on hover, `conservative` prerender on pointer-down.
+  Links carrying a query string (`?cat=…`, `?v=…`), `contact.php` and anything marked
+  `data-no-prefetch` are excluded, so the form and the filtered lists are never pre-rendered.
+- **Cross-document view transitions** — `<meta name="view-transition" content="same-origin">` plus
+  `@view-transition { navigation: auto; }` in `site.css`. Browsers without support simply navigate as
+  before; `prefers-reduced-motion: reduce` switches the cross-fade off.
+- **`theme-color`** (`#1d2087`) and **`color-scheme: light`** for the mobile browser chrome.
+
+`site.css` (marker `/* modern:css */`) adds, all as progressive enhancement:
+
+| Feature | Applied to | Fallback |
+|---|---|---|
+| `text-wrap: balance` / `pretty` | headings / paragraphs, lists, `dd` | normal wrapping |
+| `content-visibility: auto` + `contain-intrinsic-size: auto 340px` | children of `.grid-products`, `.grid-blog`, `.gallery`, `.album-grid`, `.cert-grid`, `.adv-grid` | normal layout, nothing hidden |
+| `:focus-visible` ring, `::selection` in brand indigo | keyboard users, text selection | browser defaults |
+
+**Server configuration.** Two snippets ship the transport-level half of this:
+
+- `deploy/nginx-headers.conf` — paste inside the `server { }` block, after the 301 rules of
+  `deploy/nginx-en.conf` / `deploy/nginx-zh.conf`. gzip on text assets, `expires 1y` for CSS/JS/images,
+  `no-cache` for HTML, and `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS.
+- `deploy/apache-headers.conf` — the same for Apache; `tools/redirects-emit.py` appends it to
+  `.htaccess` automatically, so it survives regeneration. It needs `mod_deflate`, `mod_expires` and
+  `mod_headers` loaded (`mod_rewrite` is already required for the redirects).
+
+Measured locally: Apache 2.4.71 on port 8811 and nginx 1.27.4 on port 8799 both returned
+`Content-Encoding: gzip` for `site.css` (27,505 → 6,756 bytes, −75 %), `Cache-Control: public,
+max-age=31536000, immutable` for assets, `Cache-Control: no-cache` for HTML, and the four security
+headers. HSTS is only meaningful over HTTPS — the Apache rule is gated on `env=HTTPS`.
+
+**What is deliberately not here:** a service worker (the pages are static and 280 pages of precache is
+worse than the network), a framework, client-side routing, and a CSP (the pages inline JSON-LD and a few
+`style` attributes, so a strict policy would need nonces generated per page).
 
 ---
 
@@ -875,8 +927,11 @@ WebP，而不是 208 KB 的 1920w JPEG。
 5. 旧地址 301：Apache 把 `site/.htaccess` 放到站点根目录，开 `mod_rewrite`、`AllowOverride FileInfo`
    或 `All`；nginx 把 `site/deploy/nginx-zh.conf` 粘进 `www.` 的 `server {}`、`nginx-en.conf` 粘进
    `en.` 的 `server {}`。详见 8.6。
-6. 改完 CSS/JS 记得把 `?v=` 号加一（英文 21、中文 23）。
-7. 域名和 SPF/DKIM 生效后，从线上表单真发一封询盘，确认能进收件箱、回复地址正确；再随手打开几条旧地址
+6. 性能与安全响应头：nginx 把 `site/deploy/nginx-headers.conf` 粘进 `server {}`（gzip + 静态资源一年缓存 +
+   HTML 不缓存 + 四个安全头）；Apache 用 `site/deploy/apache-headers.conf`（已自动追加到 `.htaccess`），
+   需要 `mod_deflate`、`mod_expires`、`mod_headers`。实测 `site.css` 27,505 → 6,756 B（-75%）。详见 8.7。
+7. 改完 CSS/JS 记得把 `?v=` 号加一（英文 21、中文 23）。
+8. 域名和 SPF/DKIM 生效后，从线上表单真发一封询盘，确认能进收件箱、回复地址正确；再随手打开几条旧地址
    （`/products_detail/40.html`、`/News-Detail/2027290124975710208.html`）确认是 301 而不是 404。
 
 ### 已知边界

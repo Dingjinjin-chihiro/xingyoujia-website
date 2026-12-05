@@ -41,7 +41,7 @@ button{font:inherit}
 .brand img{width:300px;height:auto}
 .nav{margin-left:auto}
 .nav__list{display:flex;align-items:center;gap:34px}
-.nav__link{position:relative;display:inline-block;padding:6px 0;font-size:16px;color:#333;transition:color .18s}
+.nav__link{position:relative;display:inline-block;padding:6px 0;font-size:16px;white-space:nowrap;color:#333;transition:color .18s}
 .nav__link:hover,.nav__link[aria-current="page"]{color:var(--indigo)}
 .nav__link[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--red)}
 .header-tools{display:flex;align-items:center;gap:18px;flex:none}
@@ -262,6 +262,12 @@ button{font:inherit}
 .faq p{margin-top:10px;color:#5a5f6d;font-size:14px}
 
 /* ---------- responsive ---------- */
+@media (max-width:1440px){
+  .site-header__inner{gap:24px}
+  .brand img{width:260px}
+  .nav__list{gap:26px}
+  .search{width:180px}
+}
 @media (max-width:1200px){
   .grid-products{grid-template-columns:repeat(3,1fr)}
   .adv-grid{grid-template-columns:repeat(2,1fr)}
@@ -422,3 +428,17 @@ figure.table{margin-left:0;margin-right:0;max-width:100%}
 /* spec tables stack instead of clipping on small screens */
 @media(max-width:700px){.table-scroll.spec-scroll table{min-width:0}}
 .spec-scroll table td:first-child{white-space:nowrap;color:#6b7180}
+
+/* modern:css — progressive enhancements, safe fallbacks for older browsers */
+@view-transition { navigation: auto; }
+::selection { background: #1d2087; color: #fff; }
+:focus-visible { outline: 2px solid #1d2087; outline-offset: 3px; }
+@supports (text-wrap: balance) {
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+}
+/* skip layout work for off-screen cards; contain-intrinsic-size keeps the scrollbar stable */
+.grid-products > *, .grid-blog > *, .gallery > *, .album-grid > *, .cert-grid > *, .adv-grid > * { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
