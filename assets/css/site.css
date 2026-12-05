@@ -480,6 +480,26 @@ figure.table{margin-left:0;margin-right:0;max-width:100%}
 html[data-motion="on"] [data-reveal]{opacity:0;translate:0 24px}
 html[data-motion="on"] [data-reveal].is-armed{transition:opacity .7s var(--ease-out),translate .7s var(--ease-out);transition-delay:var(--reveal-delay,0ms)}
 html[data-motion="on"] [data-reveal].is-shown{opacity:1;translate:0 0}
+/* product detail — the gallery and the spec rows answer the pointer, the way
+   the old site's product modules did, without moving any text */
+.product-detail__media{overflow:hidden}
+.product-detail__media img{transition:transform .7s var(--ease-out)}
+html[data-motion="on"] .spec-line{transition:background-color .25s linear}
+@media (hover:hover) and (pointer:fine){
+  .product-detail__media{transition:box-shadow .35s var(--ease-out),border-color .35s var(--ease-out)}
+  .product-detail__media:hover{box-shadow:0 16px 36px rgba(18,22,60,.10);border-color:#e5e8f1}
+  .product-detail__media:hover img{transform:scale(1.045)}
+  html[data-motion="on"] .spec-line:hover{background:#f7f8fc}
+}
+
+/* back-to-top — created by site.js on every page, fades in past 600px */
+.to-top{position:fixed;right:22px;bottom:84px;z-index:70;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #e6e9f2;background:#fff;color:var(--indigo);box-shadow:0 8px 22px rgba(16,20,58,.14);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out),visibility 0s linear .3s,background-color .2s,color .2s,box-shadow .25s}
+.to-top.is-visible{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.to-top:hover{background:var(--indigo);color:#fff;box-shadow:0 12px 26px rgba(16,20,58,.24)}
+.to-top svg{width:18px;height:18px}
+@media (max-width:980px){.to-top{right:16px;bottom:80px;width:42px;height:42px}}
+@media (prefers-reduced-motion: reduce){.to-top{transition:background-color .2s,color .2s,opacity .2s}}
+
 
 /* section headings draw a short red rule in under themselves */
 /* only for heading rows without a tab strip: the rule would otherwise push

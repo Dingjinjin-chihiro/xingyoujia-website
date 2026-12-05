@@ -238,4 +238,34 @@
       });
     });
   });
+
+  // ---- back to top (lives outside <main>, so a soft navigation keeps it)
+  (function () {
+    if (document.querySelector(".to-top") || !document.body) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "to-top";
+    var zh = (document.documentElement.lang || "").toLowerCase().indexOf("zh") === 0;
+    btn.setAttribute("aria-label", zh ? "\u56de\u5230\u9876\u90e8" : "Back to top");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>';
+    document.body.appendChild(btn);
+    var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var sync = function () {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      btn.classList.toggle("is-visible", y > 600);
+    };
+    btn.addEventListener("click", function () {
+      var smooth = !(reduce && reduce.matches);
+      try { window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" }); }
+      catch (e) { window.scrollTo(0, 0); }
+      var main = document.getElementById("main");
+      var target = main && main.querySelector("h1");
+      if (target) {
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        try { target.focus({ preventScroll: true }); } catch (e2) {}
+      }
+    });
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+  })();
 })();

@@ -1096,6 +1096,37 @@ Verified: `contact.html` and `zh/contact.html` at 1280×900 and 390×844 — 0 a
 no console errors; all 280 pages still pass `linkcheck` and `jsonld-check`. Cache paths were bumped again
 (`site.css?v=35`, `site.js?v=29`, `zh.css?v=27`, `soft-nav.js?v=4`).
 
+## 18. Product-page motion, matched to the reference
+
+The reference product page (`products_detail/44.html`) gets its liveliness from three mechanisms: WOW.js
+`fadeInUp` on nearly every module (measured on the live page: 102 targets, 1 s duration, 0.2 s delay), two
+Swiper carousels of related products (4 per view, `autoplay: 3000`, `speed: 300`, loop) and a header class
+that lands after 150 px of scroll.
+
+This round ports the first and third ideas onto every product page of the rebuild. Our product pages do
+already end in a related-products block — a static four-card `.grid-products` under an `All products` link —
+so the carousel is the one piece of the reference left out on purpose: autoplaying it would slide content
+under the reader's pointer every three seconds, needs its own pause control to stay honest with WCAG 2.2.2,
+and reads worse on a phone than the grid that stacks there today. What did come across is the entrance
+rhythm the carousel was really providing: the four cards fade up in sequence like every other card grid.
+
+| Change | Detail |
+|---|---|
+| Detail-page reveal | the reveal list now includes `.product-detail__media`, every `.spec-line`, `.product-detail__actions` and `.form-note`; spec rows inherit the 60 ms sibling stagger, so the table fills in row by row |
+| Gallery hover | 1.045 image zoom over 0.7 s and a soft shadow, inside `@media (hover: hover) and (pointer: fine)` only |
+| Spec row hover | a `#f7f8fc` wash on the row under the pointer |
+| Back to top | `site.js` injects one `.to-top` button on every page; it fades in past 600 px, scrolls smoothly unless reduced motion is requested, moves focus to the page `<h1>`, and carries a Chinese label on `zh/` pages |
+
+The button is created by JavaScript and sits outside `<main>`, so it survives the soft navigator, and a page
+without JavaScript simply does not show it — no markup churn across 280 files. Without `data-motion` (no JS
+or reduced motion) the button still exists and still jumps to the top, but instantly and without the fade.
+
+Verified: axe over 280 pages at 1280×900 with motion running — **0 violations**; product page at 390×844 —
+0 horizontal overflow, the button lands 14 px above the WhatsApp pill; a reduced-motion run reports no
+`data-motion`, no reveal targets and no smooth scroll; `linkcheck` 18,524 links / 0 broken,
+`jsonld-check` 278 blocks / 0 bad JSON, `audit-a11y` all counters zero. Cache paths: `site.js?v=30`,
+`motion.js?v=2`.
+
 ---
 ## 中文说明
 
@@ -1399,6 +1430,31 @@ cd C:/PROJ/_aa && node axe-all.mjs 1280 900 blog.html   # 开动效，抽一页
 
 验证：`contact.html` 和 `zh/contact.html` 在 1280×900、390×844 下 0 axe 违规、0 横向溢出、无 console 报错；280 页
 `linkcheck`、`jsonld-check` 仍然全过。缓存号再提一版（`site.css?v=35`、`site.js?v=29`、`zh.css?v=27`、`soft-nav.js?v=4`）。
+
+### 产品页动效：对齐参考站（本轮）
+
+参考站产品页（`products_detail/44.html`）的“灵动”来自三样东西：WOW.js 的 `fadeInUp`（实测 102 个目标、
+1 秒时长、0.2 秒延迟）、两个相关产品 Swiper 轮播（一屏 4 个、`autoplay: 3000`、`speed: 300`、循环），以及
+滚动 150px 后给页头加的类名。
+
+本轮把“入场节奏”和页头滚动反馈落到我们自己的产品页上。我们的产品页末尾本来就有一块相关产品
+（`.grid-products` 里四张卡片，配 `All products` 链接），所以唯一没照搬的是自动轮播：它每三秒把内容在读者
+指针底下挪一次，要合规就得再配一个暂停按钮（WCAG 2.2.2），手机上也不如现在这样上下堆叠好读。轮播真正提供的
+是入场节奏，这部分已经跟着卡片网格的逐张浮起一起过来了。
+
+| 改动 | 细节 |
+|---|---|
+| 详情页入场 | reveal 名单加入 `.product-detail__media`、每一条 `.spec-line`、`.product-detail__actions`、`.form-note`；规格行沿用同级 60ms 错峰，表格逐行浮起 |
+| 图片悬停 | 图片 0.7 秒放大到 1.045，容器浮起一层柔阴影；只在 `@media (hover: hover) and (pointer: fine)` 下生效 |
+| 规格行悬停 | 指针所在行铺一层 `#f7f8fc` |
+| 回到顶部 | `site.js` 在每页注入一个 `.to-top`：滚动超过 600px 淡入，非减弱动效时平滑滚动，键盘用户焦点移到页面 `<h1>`，中文页带中文标签 |
+
+按钮由 JS 生成、放在 `<main>` 外面，软导航换页不会丢；没有 JS 就不会出现，也就无需改 280 个 HTML。
+减弱动效或没有 `data-motion` 时按钮仍然可用，只是不做淡入、直接跳顶。
+
+验证：开启动效全站 280 页 @1280×900 axe **0 违规**；产品页 390×844 无横向溢出，按钮在 WhatsApp 悬浮球上方
+14px；减弱动效运行下没有 `data-motion`、没有 reveal 目标、没有平滑滚动；`linkcheck` 18,524 链接 0 断链，
+`jsonld-check` 278 块 0 错误，`audit-a11y` 全零。缓存号：`site.js?v=30`、`motion.js?v=2`。
 
 ### 上线
 

@@ -33,7 +33,13 @@
     ".form-panel",
     ".side-nav",
     ".contact-list li",
-    ".cta-strip .container > *"
+    ".cta-strip .container > *",
+    // product pages: the gallery, each spec row and the call-to-action rise
+    // together, the way the original site's product module did
+    ".product-detail__media",
+    ".product-detail__meta .spec-line",
+    ".product-detail__actions",
+    ".form-note"
   ].join(",");
 
   var progress = null;
