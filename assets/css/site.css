@@ -107,7 +107,7 @@ button{font:inherit}
 .link-more:hover{border-color:var(--red);color:var(--red)}
 
 /* ---------- product grid ---------- */
-.grid-products{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.grid-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
 /* grid items default to min-width:auto, so a product photo wider than the column
    would blow the 1fr track out and make the whole page scroll sideways on phones */
 .grid-products>*{min-width:0}
@@ -147,7 +147,7 @@ button{font:inherit}
 .app-panel__caption{position:absolute;left:24px;bottom:22px;background:rgba(8,10,30,.7);padding:8px 16px;font-size:14px}
 
 /* ---------- advantage ---------- */
-.adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:6px}
+.adv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:6px}
 .adv-grid>*{min-width:0}
 .adv-item{background:#fff;border:1px solid #eef0f5;padding:24px;position:relative}
 .adv-item__num{position:absolute;right:16px;top:6px;font-size:56px;font-weight:700;color:#eef0f8;line-height:1}
@@ -158,7 +158,7 @@ button{font:inherit}
 .adv-item__icon svg{width:20px;height:20px}
 
 /* ---------- blog ---------- */
-.grid-blog{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grid-blog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 .card-blog{background:#fff;border:1px solid #eef0f5;display:flex;flex-direction:column}
 .card-blog__media{aspect-ratio:16/9;overflow:hidden;background:#eef0f5}
 .card-blog__media img{width:100%;height:100%;object-fit:cover}
@@ -229,7 +229,7 @@ button{font:inherit}
 .prose ul{list-style:disc;padding-left:20px;margin:0 0 16px}
 .prose li{color:#4b505e;font-size:14.5px;margin:6px 0}
 .prose img{border-radius:4px;margin:18px 0}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .gallery figure{margin:0;background:#fff;border:1px solid #eef0f5}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .gallery figcaption{padding:10px 14px;font-size:13px;color:#5a5f6d}
@@ -276,8 +276,8 @@ button{font:inherit}
   .search{width:180px}
 }
 @media (max-width:1200px){
-  .grid-products{grid-template-columns:repeat(3,1fr)}
-  .adv-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .adv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .logo-strip{grid-template-columns:repeat(4,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr 1fr}
   .app-panel{grid-template-columns:260px 1fr}
@@ -295,27 +295,27 @@ button{font:inherit}
   .section{padding:44px 0}
   .section-head h2{font-size:28px}
   .page-banner h1{font-size:30px}
-  .grid-products{grid-template-columns:repeat(2,1fr);gap:16px}
+  .grid-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .stats__inner{grid-template-columns:repeat(2,1fr);padding:0 20px}
   .stat:nth-child(2){border-right:0}
   .stat{border-bottom:1px solid rgba(255,255,255,.14);padding:22px 8px}
   .stat__num{font-size:38px}
   .app-panel{grid-template-columns:1fr}
   .app-panel__media{min-height:240px}
-  .grid-blog{grid-template-columns:1fr}
+  .grid-blog{grid-template-columns:minmax(0,1fr)}
   .contact-band__inner{grid-template-columns:1fr;gap:30px}
   .product-detail{grid-template-columns:1fr;gap:26px}
   .contact-grid{grid-template-columns:1fr;gap:30px}
   .side-layout{grid-template-columns:1fr}
-  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-grid{grid-template-columns:1fr 1fr;padding:0 20px}
   .form-grid{grid-template-columns:1fr}
   .about-band p{font-size:13.5px;padding:0 4px}
 }
 @media (max-width:640px){
-  .grid-products{grid-template-columns:1fr 1fr}
+  .grid-products{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .logo-strip{grid-template-columns:repeat(2,1fr)}
-  .gallery{grid-template-columns:1fr}
+  .gallery{grid-template-columns:minmax(0,1fr)}
   .section-head{gap:14px}
   .section-head h2{font-size:24px}
   .card-product__name{font-size:13px;min-height:0}
@@ -394,8 +394,8 @@ button{font:inherit}
 .tag-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .tag-cloud a{padding:8px 16px;border:1px solid #e3e5ec;border-radius:2px;font-size:14px;color:#333}
 .tag-cloud a:hover{border-color:var(--indigo);color:var(--indigo)}
-@media(max-width:900px){.grid-blog{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.grid-blog{grid-template-columns:1fr}}
+@media(max-width:900px){.grid-blog{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.grid-blog{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- site search ---------- */
 .search--large input{height:46px;font-size:15px}
@@ -456,4 +456,4 @@ figure.table{margin-left:0;margin-right:0;max-width:100%}
 
 /* advantage cards stay two-up down to 640px; below that the 56px index numbers
    and the body copy no longer fit side by side */
-@media (max-width:640px){.adv-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.adv-grid{grid-template-columns:minmax(0,1fr)}}

@@ -979,6 +979,43 @@ now `#0f7a4d` at **5.37:1**), and `p-Perming_sheets.html` had two scrollable reg
 Verification: axe-core over the rewritten pages and the full site → 0 violations at 1280×900 and 0 in a 20-page
 390×844 sample; `audit-a11y` all zero; `linkcheck` 18,244 links, 0 broken; JSON-LD 278 blocks, 0 invalid.
 
+## 15. Layout overflow, and axe made re-runnable
+
+The earlier axe sweeps had to be run from tooling that was not part of the workspace, so they could not be repeated
+on demand. That is now fixed: `axe-core` 4.10.2 and Playwright's Chromium are installed under `_aa/` (outside the
+repository) and `_aa/axe-all.mjs` scans every HTML file in `site/` through the local preview server, printing one
+block per failing rule with the offending markup. Two arguments take the viewport, so the same script covers desktop
+and phone:
+
+```bash
+cd C:/PROJ/_aa && node axe-all.mjs 1280 900   # desktop
+cd C:/PROJ/_aa && node axe-all.mjs 390 844    # phone
+```
+
+Run at 1280×900 it caught two things the previous (narrower) sweeps had missed:
+
+| Finding | Scope | Fix |
+|---|---|---|
+| `landmark-unique` — two `role="search"` landmarks on one page (header form + page form) | `search.html`, `zh/search.html` | the in-page form gained `aria-label="Search the site"` / `aria-label="站内搜索"` |
+| 28 px horizontal scroll | 55 pages (blog and news listings) | `.grid-blog` columns were `repeat(3, 1fr)`, whose `1fr` floor is min-content — the card's intrinsic 340 px won and the row overflowed the 820 px container |
+
+The grid fix changes `1fr` to `minmax(0, 1fr)` for `.grid-blog`, `.grid-products`, `.gallery` and
+`.adv-grid` at every breakpoint (the products and advantages grids already carried `min-width: 0` on their
+children, which is why only the blog listing overflowed). With the floor gone the three blog columns measure
+256 px each and the page fits exactly.
+
+Verification after the fix — the full 280 pages at four viewports, all **0 violations and 0 horizontal overflow**:
+
+| Viewport | Pages | axe violations | Horizontal overflow |
+|---|---|---|---|
+| 1280×900 | 280 | 0 | 0 |
+| 1024×768 | 280 | 0 | 0 |
+| 768×1024 | 280 | 0 | 0 |
+| 390×844 | 280 | 0 | 0 |
+
+CSS cache paths were bumped to `site.css?v=33` and `zh.css?v=26` on all 280 pages.
+
+
 ---
 ## 中文说明
 
@@ -1182,6 +1219,38 @@ JSON-LD，四处不会再各说各话；80 条描述互不重复。
 `p-Perming_sheets.html` 有两个 `aria-label` 相同的滚动区域，已加上「, 1 of 2」「, 2 of 2」区分。
 
 验证：axe 复扫改写页与全站 0 违规；`audit-a11y` 全零；`linkcheck` 18,244 链接 0 断链；JSON-LD 278 块 0 错误。
+
+### 布局溢出与可复跑的 axe 扫描（本轮）
+
+之前的 axe 扫描依赖工作区外的工具，无法随时复跑。现在把 `axe-core` 4.10.2 和 Playwright 的 Chromium 装在
+`_aa/`（仓库之外），`_aa/axe-all.mjs` 会通过本地预览服务把 `site/` 下每个 HTML 都跑一遍，按规则分组打印失败
+节点和对应标签。视口宽度作为参数传入，桌面和手机用同一个脚本：
+
+```bash
+cd C:/PROJ/_aa && node axe-all.mjs 1280 900   # 桌面
+cd C:/PROJ/_aa && node axe-all.mjs 390 844    # 手机
+```
+
+按 1280×900 跑，抓到两个之前更窄视口没发现的问题：
+
+| 问题 | 范围 | 处理 |
+|---|---|---|
+| `landmark-unique` —— 同一页两个 `role="search"` 地标（页头搜索框 + 页内搜索框） | `search.html`、`zh/search.html` | 页内表单补 `aria-label="Search the site"` / `aria-label="站内搜索"` |
+| 横向溢出 28 px | 55 个页面（博客、新闻列表） | `.grid-blog` 的列宽是 `repeat(3, 1fr)`，`1fr` 的下限是 min-content，卡片固有 340 px 撑破了 820 px 的容器 |
+
+网格问题统一改成 `minmax(0, 1fr)`，涉及 `.grid-blog`、`.grid-products`、`.gallery`、`.adv-grid` 的所有断点
+（产品网格和优势网格早就在子元素上写了 `min-width: 0`，所以只有博客列表溢出）。改完三列各 256 px，正好铺满。
+
+修改后在四个视口把 280 页全跑了一遍，**全部 0 违规、0 横向溢出**：
+
+| 视口 | 页面 | axe 违规 | 横向溢出 |
+|---|---|---|---|
+| 1280×900 | 280 | 0 | 0 |
+| 1024×768 | 280 | 0 | 0 |
+| 768×1024 | 280 | 0 | 0 |
+| 390×844 | 280 | 0 | 0 |
+
+缓存版本号已提到 `site.css?v=33`、`zh.css?v=26`（280 页）。
 
 ### 上线
 
