@@ -427,6 +427,9 @@ The generators live outside the repository, in `C:/PROJ/tools/`, and read the no
 | `linkcheck.mjs` | Crawls every page, resolves every `href`/`src`, reports broken links, missing titles/descriptions/H1 |
 | `altcheck.mjs` | Separates "missing alt attribute" from "empty alt", so decorative images are not false positives |
 | `statcheck.mjs` | Per-language page / link / asset counts |
+| `redirects-build.py` | Maps every old reference URL (210 zh + 393 en) to the closest page here and writes `redirects.json` |
+| `redirects-emit.py` | Writes `.htaccess` and `deploy/nginx-*.conf`; aborts if any target file is missing |
+| `redirects-check.py` | Replays all 603 rules through the parsed `.htaccess`, checks targets, second hops, and that no new page is captured |
 
 Order after a data change:
 
@@ -438,6 +441,9 @@ Order after a data change:
     node C:/PROJ/tools/sitemap.mjs
     node C:/PROJ/tools/linkcheck.mjs     # expect "broken 0"
     node C:/PROJ/tools/statcheck.mjs
+    python C:/PROJ/tools/redirects-build.py
+    python C:/PROJ/tools/redirects-emit.py
+    python C:/PROJ/tools/redirects-check.py   # expect "rules failing 0 ... new files captured 0"
 
 The English tree has no generator — it is edited directly, and `stub-products.mjs` is the only script
 that touches it.
@@ -462,6 +468,8 @@ Every number below is reproducible with the scripts in section 6.
 | Structured data | JSON-LD on 250 pages; every block parses as valid JSON |
 | Responsive images | 1,696 `srcset` references, 0 missing files |
 | Mobile (390 px) | every page type: `scrollWidth` = viewport width, no horizontal overflow |
+| Old reference URLs | **603** (210 zh + 393 en) — all 301 to an existing page; 0 second hops, 0 new-site URLs captured |
+| Redirects on a real server | Apache 2.4.71 (`mod_rewrite` + `.htaccess`) and nginx 1.27.4: **603/603** return 301 → 200 |
 | Language switch | tested both directions; an English-only article lands on `zh/blog.html`, not a 404 |
 | Inquiry endpoint | 405 / 422 / 413 / 500 branches and successful delivery verified on PHP 8.3.37 |
 
@@ -534,12 +542,52 @@ Every page links `assets/css/site.css?v=21` (English) and `?v=23` (Chinese, `con
 `tools/zh-lib.mjs`) plus the scripts with the same query. After editing `site.css` or `site.js`,
 bump that number in every page — otherwise browsers keep serving the old file.
 
+### 8.6 Old-URL redirects
+
+Every URL the reference site published — 210 Chinese, 393 English — answers with a 301 to the closest page
+here. `redirects.json` is the source of truth; `.htaccess` (Apache) and `deploy/nginx-en.conf` /
+`deploy/nginx-zh.conf` (nginx) are generated from it by `tools/redirects-emit.py`.
+
+**Apache.** Copy `.htaccess` to the directory that holds `index.html`, enable `mod_rewrite` and set
+`AllowOverride FileInfo` (or `All`) on that directory. One file serves both hosts: the English block is
+guarded by `RewriteCond %{HTTP_HOST} ^en\.` and the Chinese block by its negation.
+
+**nginx.** Paste the body of `deploy/nginx-zh.conf` into the `www.` `server { }` block and
+`deploy/nginx-en.conf` into the `en.` block (after `server_name`). The snippets carry no host test of
+their own.
+
+How the targets were chosen:
+
+| Old URL | Goes to |
+|---|---|
+| `News-Detail/*`, `Blog/*`, `aboutUs/*` with a headline | the page here with the same headline (exact normalised `<h1>` match) |
+| `products_detail/<id>.html` | the same product, matched by name, then URL-slug tokens, then the old `<title>`, then the family keyword |
+| `Atlas_Detail/*` | `gallery.html` / `zh/gallery.html` |
+| `tagdetail/*`, `taglist.html` | `tags.html` / `zh/tags.html` |
+| `faq*`, `download_list.html` | the contact page |
+| `/lang/<code>/` and `/lang/<code>/news/` | home and blog |
+| `/cy/lst/cstlist/<slug>.html` | `city-<slug>.html` |
+| anything left | the products index (never the home page) |
+
+Query strings survive the hop (301 keeps them), and the mapping is path-only.
+
+**Windows / case-insensitive hosts.** Apache canonicalises the request to the on-disk name, so `/Contact.html`
+reaches the rewrite as `contact.html` and a case-sensitive pattern misses. The ten rules whose old URL
+collides with an existing file therefore carry `[NC]` plus `RewriteCond %{REQUEST_URI} [A-Z]`, so the
+new lowercase URLs are never redirected.
+
+**Verified:** all 603 rules were replayed against Apache 2.4.71 (`mod_rewrite`, `.htaccess`, both `Host`
+values) and nginx 1.27.4 (two `server` blocks): 603/603 returned 301 to the expected path and then 200,
+with 0 second hops and 0 redirects on any URL of this site.
+
 ---
 
 ## 9. Known limits
 
-- **URLs are not the reference's.** Pages are `p-Pulley.html`, not `products_detail/40.html`. A 1:1
-  URL mirror with 301 redirects is possible but not implemented.
+- **Paths are not the reference's, but its URLs still work.** Pages here are `p-Pulley.html`, not
+  `products_detail/40.html`; the 603 old URLs 301 to the closest page (section 8.6). The mapping is by topic:
+  an old product URL lands on the same product (or its family index when the part is not one of the 40), a
+  tag URL on the tag hub, a gallery URL on the album page.
 - **Visual identity is rebuilt, not pixel-copied.** Same layout, colours and photography; typography,
   spacing and radii are ours, and the mobile behaviour is deliberately better than the reference's
   300.cn template.
@@ -571,6 +619,7 @@ function exists here with the same purpose; the implementation underneath is our
 | Language switch, breadcrumbs, footer, sitemap | all present, with fuller `hreflang` than the reference |
 | `globalSearch` site search | rebuilt as a standalone search page with its own index (154 EN / 101 zh entries) |
 | `taglist` / `tagdetail` tags | `tags.html` + search (the 6 individual tag pages are not reproduced) |
+| Old URLs: `products_detail/*`, `News-Detail/*`, `Atlas_Detail/*`, `tagdetail/*`, `/lang/xx/*`, root landing pages | 301 to the matching page here — 603 rules, replayed on Apache 2.4 and nginx 1.27 (8.6) |
 
 ### 10.2 Deliberately not copied
 
@@ -588,7 +637,7 @@ scripts the page body is navigation and footer only (measured 119-672 characters
 | `Prototype` 1-5 | template pages | not copied - no content |
 | `yunzixun`, `sunmeng` | template pages | not copied - no content |
 | `successfully` | thank-you page after submit | replaced by the inline success message |
-| `csprodetail`, `cscity`, `cstlist`, `En_citylist` | city / region landing pages (SEO matrix) | the reference’s pages are empty shells, so none of their copy was used; **12 real city pages** are built here instead (3.14) |
+| `csprodetail`, `cscity`, `cstlist`, `En_citylist` | city / region landing pages (SEO matrix) | the reference’s pages are empty shells, so none of their copy was used; **12 real city pages** are built here instead (3.14), and the old `cstlist/<city>.html` URLs 301 to them |
 
 ### 10.3 Added here, not on the reference
 
@@ -606,11 +655,11 @@ scripts the page body is navigation and footer only (measured 119-672 characters
 ### 10.4 Conclusion
 
 - Against the functions the reference **actually uses**: all copied.
-- Against the reference's **URL inventory**: 9 groups differ, 8 of them template shells with no content.
-  The ninth — the city landing-page matrix — is now built with twelve real pages rather than the
-  reference's empty shells (3.14).
+- Against the reference's **URL inventory**: every URL it published (603) resolves through a 301 to a
+  page here, including the groups that were template shells on the reference. 8 of those groups have no
+  content to copy; the ninth — the city landing-page matrix — is built with twelve real pages (3.14).
 - Optional next steps, in value order: a video page (no footage exists), a download centre (no PDFs were
-  ever published), URL mirroring with 301s.
+  ever published), pixel-level visual matching (a rebuild, not a copy, by design).
 
 ---
 
@@ -736,9 +785,10 @@ Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示
 + 城市索引（中英各 13 页）、独立搜索页、标签聚合页、4 个静态分类落地页、404、隐私页、独立询盘页、mailto
 降级、全部页面的 hreflang、278 条 sitemap、跳过导航 / aria-live / 减少动效、手机端表格内滚动、资源版本号。
 
-**结论**：按“原站真实在用的功能”算全部抄到；按“原站 URL 清单”算 9 类不同，其中 8 类是内容空壳，第 9 类
-城市落地页已经用 12 个真页面补上（相册页也在这一轮补上）。剩下只有视频页（原站没有素材）和资料下载
-（原站没有文件），要做得先有素材。
+**结论**：按“原站真实在用的功能”算全部抄到；按“原站 URL 清单”算，原站发布过的 **603 个旧地址**全部
+301 到这里对应的页面（英文 393、中文 210，见 8.6），其中 8 类本身是内容空壳，第 9 类城市落地页用 12 个
+真页面补上（相册页也在这一轮补上）。剩下只有视频页（原站没有素材）和资料下载（原站没有文件），要做得
+先有素材。
 
 ### 验证结果
 
@@ -747,6 +797,10 @@ Prototype 1–5、yunzixun/sunmeng、successfully 成功页（改用页内提示
 响应式图片 1,696 条 `srcset` 引用 0 缺失。`contact.php` 用 **PHP 8.3.37 实际跑通**：`php -l` 无错，405 / 422 /
 413 / 500 各分支都验过，正常询盘落到本地 SMTP 捕获端时主题与中文正文编码正确，60 KB 的询盘能收、70 KB 被
 413 拦下。剩下没验的只有主机自己的 `mail()` 通道和 SPF/DKIM 送达率。
+
+**旧 URL 重定向**：603 条规则（英文 393、中文 210）在 **Apache 2.4.71**（`mod_rewrite` + `.htaccess`，
+两种 Host 都试过）和 **nginx 1.27.4**（两个 `server` 块）上逐条真跑过：603/603 都是先 `301` 到预期路径、
+再 `200`，没有二次跳转，本站自己的 URL 一个都没被误拦。
 
 ### 性能与结构化数据（`nav-capabilities-upgrade` 分支）
 
@@ -818,12 +872,17 @@ WebP，而不是 208 KB 的 1920w JPEG。
 3. 把 `sitemap.xml`、`robots.txt` 里的域名换成正式域名，配置 SPF/DKIM。
 4. 确认 PHP 临时目录可写（`sys_temp_dir` / `upload_tmp_dir`）：超过约 16 KB 的请求体会先落到临时文件，
    目录不可写时正文被丢弃，长询盘会莫名返回 422。
-5. 改完 CSS/JS 记得把 `?v=` 号加一（英文 21、中文 23）。
-6. 域名和 SPF/DKIM 生效后，从线上表单真发一封询盘，确认能进收件箱、回复地址正确。
+5. 旧地址 301：Apache 把 `site/.htaccess` 放到站点根目录，开 `mod_rewrite`、`AllowOverride FileInfo`
+   或 `All`；nginx 把 `site/deploy/nginx-zh.conf` 粘进 `www.` 的 `server {}`、`nginx-en.conf` 粘进
+   `en.` 的 `server {}`。详见 8.6。
+6. 改完 CSS/JS 记得把 `?v=` 号加一（英文 21、中文 23）。
+7. 域名和 SPF/DKIM 生效后，从线上表单真发一封询盘，确认能进收件箱、回复地址正确；再随手打开几条旧地址
+   （`/products_detail/40.html`、`/News-Detail/2027290124975710208.html`）确认是 301 而不是 404。
 
 ### 已知边界
 
-URL 没有 1:1 照搬（原站是 `products_detail/40.html`，这里是 `p-Pulley.html`）；视觉是重绘而非像素级
-复制；6 个标签页用 `tags.html` + 搜索代替；城市页是 12 个真实产业带，不是原站 403 个门户页的镜像。
-原站 60 个单图相册页已经合成一个相册页（59 张、可筛选、可放大）。
-还可以按需补：URL 镜像 + 301、视频页、资料下载、像素级视觉。
+页面路径是我们自己的（原站 `products_detail/40.html`，这里 `zh/p-Nail_drill_bit.html`），但原站发布过的
+603 个旧地址都会 **301** 过去——旧链接、搜索引擎收录、外部反链都不会 404；只覆盖原站真实发布过的地址，
+自己编的路径仍然是 404。视觉是重绘而非像素级复制；6 个标签页用 `tags.html` + 搜索代替；城市页是 12 个
+真实产业带，不是原站 403 个门户页的镜像。原站 60 个单图相册页已经合成一个相册页（59 张、可筛选、可放大）。
+还可以按需补：视频页、资料下载、像素级视觉。

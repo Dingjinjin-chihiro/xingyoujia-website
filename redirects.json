@@ -1,0 +1,3022 @@
+{
+ "generated_by": "tools/redirects-build.py",
+ "cn": [
+  {
+   "from": "/taglist.html",
+   "to": "/zh/tags.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/tagdetail/2008946184959369216.html",
+   "to": "/zh/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2007381880857206784.html",
+   "to": "/zh/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2007381880790097920.html",
+   "to": "/zh/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2004600419927531520.html",
+   "to": "/zh/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/1996029955361808384.html",
+   "to": "/zh/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/1935622277014065152.html",
+   "to": "/zh/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/Prototype/3.html",
+   "to": "/zh/products-pressing-accessories.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/DigitalCard.html",
+   "to": "/zh/about.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Atlas_list.html",
+   "to": "/zh/gallery.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/faq.html",
+   "to": "/zh/contact.html",
+   "group": "faq"
+  },
+  {
+   "from": "/News.html",
+   "to": "/zh/blog.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/products-list.html",
+   "to": "/zh/products.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/yunzixunList.html",
+   "to": "/zh/blog.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Prototype/5.html",
+   "to": "/zh/products-automatic-lathe-accessories.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Prototype/4.html",
+   "to": "/zh/products-cnc-lathe-accessories.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Prototype/2.html",
+   "to": "/zh/products-cnc-machined-parts.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Blog/1.html",
+   "to": "/zh/blog.html",
+   "group": "blog"
+  },
+  {
+   "from": "/Blog/2.html",
+   "to": "/zh/blog.html",
+   "group": "blog"
+  },
+  {
+   "from": "/Blog/3.html",
+   "to": "/zh/blog.html",
+   "group": "blog"
+  },
+  {
+   "from": "/Prototype/1.html",
+   "to": "/zh/products.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/faq/1724995909930405888.html",
+   "to": "/zh/contact.html",
+   "group": "faq"
+  },
+  {
+   "from": "/faq/2019.html",
+   "to": "/zh/contact.html",
+   "group": "faq"
+  },
+  {
+   "from": "/faq/2018.html",
+   "to": "/zh/contact.html",
+   "group": "faq"
+  },
+  {
+   "from": "/Aerospace-Aviation.html",
+   "to": "/zh/app-aerospace.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Automotive.html",
+   "to": "/zh/app-automotive.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Robot.html",
+   "to": "/zh/app-robot.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Household.html",
+   "to": "/zh/app-household.html",
+   "group": "application"
+  },
+  {
+   "from": "/Automation.html",
+   "to": "/zh/app-automation.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Medical.html",
+   "to": "/zh/app-medical.html",
+   "group": "application"
+  },
+  {
+   "from": "/News-Detail/2027290124975710208.html",
+   "to": "/zh/news-2027290124975710208.html",
+   "group": "article"
+  },
+  {
+   "from": "/csprodetail.html",
+   "to": "/zh/products.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/cscity.html",
+   "to": "/zh/cities.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/cstlist.html",
+   "to": "/zh/cities.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/En_cyproductlist_details.html",
+   "to": "/zh/products.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/En_cyproductlist.html",
+   "to": "/zh/products.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/En_citylist.html",
+   "to": "/zh/cities.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/yunzixun.html",
+   "to": "/zh/blog.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/AISearch.html",
+   "to": "/zh/search.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/globalSearch.html",
+   "to": "/zh/search.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Culture.html",
+   "to": "/zh/about.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Contact.html",
+   "to": "/zh/contact.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/about_1.html",
+   "to": "/zh/about.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/History.html",
+   "to": "/zh/about.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Solution.html",
+   "to": "/zh/application.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Privacy-Policy.html",
+   "to": "/zh/privacy.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Capability.html",
+   "to": "/zh/advantage.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Video.html",
+   "to": "/zh/gallery.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/download_list.html",
+   "to": "/zh/contact.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Partner.html",
+   "to": "/zh/partner.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Certificate.html",
+   "to": "/zh/certificate.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Solution_Detail0.html",
+   "to": "/zh/application.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/About.html",
+   "to": "/zh/about.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/successfully.html",
+   "to": "/zh/inquiry.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Inquirys.html",
+   "to": "/zh/inquiry.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Equipment.html",
+   "to": "/zh/equipment.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/News-Detail/2022495511901986816.html",
+   "to": "/zh/news-2022495511901986816.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2024730745666101248.html",
+   "to": "/zh/news-2024730745666101248.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2022494297856499712.html",
+   "to": "/zh/news-2022494297856499712.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2022241889486200832.html",
+   "to": "/zh/news-2022241889486200832.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2019667457605496832.html",
+   "to": "/zh/news-2019667457605496832.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2017135745977675776.html",
+   "to": "/zh/news-2017135745977675776.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2016710912911470592.html",
+   "to": "/zh/news-2016710912911470592.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/38.html",
+   "to": "/zh/news-38.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/37.html",
+   "to": "/zh/news-37.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/36.html",
+   "to": "/zh/news-36.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/35.html",
+   "to": "/zh/news-35.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/34.html",
+   "to": "/zh/news-34.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/28.html",
+   "to": "/zh/news-28.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/29.html",
+   "to": "/zh/news-29.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/30.html",
+   "to": "/zh/news-30.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/31.html",
+   "to": "/zh/news-31.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/32.html",
+   "to": "/zh/news-32.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/33.html",
+   "to": "/zh/news-33.html",
+   "group": "article"
+  },
+  {
+   "from": "/products_detail/52.html",
+   "to": "/zh/p-Radiator_housing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/43.html",
+   "to": "/zh/p-Beryllium_bronze_bushing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/42.html",
+   "to": "/zh/p-Stainless_steel_spray_painting_accessories.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/35.html",
+   "to": "/zh/p-Wine_dispenser_tube.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/33.html",
+   "to": "/zh/p-Bronze_worm_gear_of_a_speed_reducer.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Atlas_Detail/40.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/39.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/38.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/37.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/News-Detail/27.html",
+   "to": "/zh/news-27.html",
+   "group": "article"
+  },
+  {
+   "from": "/products_detail/32.html",
+   "to": "/zh/p-Aluminum_alloy_audio_multimedia_knob.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/31.html",
+   "to": "/zh/p-Adjusting_knob.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/29.html",
+   "to": "/zh/p-Steering_ball_joint.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/28.html",
+   "to": "/zh/p-Tattoo_pen_casing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/27.html",
+   "to": "/zh/p-Folding_head_accessories.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/26.html",
+   "to": "/zh/p-Standing_draping_mannequin_with_a_hanging_rod.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/25.html",
+   "to": "/zh/p-Pulley.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/23.html",
+   "to": "/zh/p-Nail_drill_bit.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/21.html",
+   "to": "/zh/p-Arcade_machine_joystick_shaft.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/20.html",
+   "to": "/zh/p-Motor_shaft_Fan_shaft_Precision_shaft_Knurled_shaft_Toy_shaft.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/18.html",
+   "to": "/zh/p-Wine_dispenser_tube.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/17.html",
+   "to": "/zh/p-Stainless_steel_locating_sleeve.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/16.html",
+   "to": "/zh/p-Radiator_water_cooling_bracket.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/15.html",
+   "to": "/zh/p-Hot_air_brush_housing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/14.html",
+   "to": "/zh/p-Perming_sheets.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/13.html",
+   "to": "/zh/p-Controller_Casing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/11.html",
+   "to": "/zh/p-Spiral_bevel_gear.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/10.html",
+   "to": "/zh/p-Cap_torque_wrench.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/9.html",
+   "to": "/zh/p-Toy_car_pedals.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/8.html",
+   "to": "/zh/p-Electric_massage_gun.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/7.html",
+   "to": "/zh/p-Electric_vehicle_heat_sink.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/6.html",
+   "to": "/zh/p-External_threaded_knurling_ring.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/5.html",
+   "to": "/zh/p-CNC_combined_turning_and_milling_machine_parts.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/News-Detail/24.html",
+   "to": "/zh/news-24.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/23.html",
+   "to": "/zh/news-23.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/22.html",
+   "to": "/zh/news-22.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/21.html",
+   "to": "/zh/news-21.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/20.html",
+   "to": "/zh/news-20.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/1983846001591025664.html",
+   "to": "/zh/news-1983846001591025664.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/1983406088608235520.html",
+   "to": "/zh/news-1983406088608235520.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/1982303732464816128.html",
+   "to": "/zh/news-1982303732464816128.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/1981236676153262080.html",
+   "to": "/zh/news-1981236676153262080.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/1980134410204311552.html",
+   "to": "/zh/news-1980134410204311552.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/1979037313881108480.html",
+   "to": "/zh/news-1979037313881108480.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/1977970215450779648.html",
+   "to": "/zh/news-1977970215450779648.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/1976872966013288448.html",
+   "to": "/zh/news-1976872966013288448.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/1975788247196598272.html",
+   "to": "/zh/news-1975788247196598272.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/1974723765259173888.html",
+   "to": "/zh/news-1974723765259173888.html",
+   "group": "article"
+  },
+  {
+   "from": "/products_detail/51.html",
+   "to": "/zh/p-Stainless_Steel_Knurled_Threaded_Screws.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/50.html",
+   "to": "/zh/p-Various_types_of_knobs.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/News-Detail/19.html",
+   "to": "/zh/news-19.html",
+   "group": "article"
+  },
+  {
+   "from": "/sunmeng",
+   "to": "/zh/about.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Atlas_Detail/36.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/35.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/29.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/7.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/aboutUs/1.html",
+   "to": "/zh/about.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Atlas_Detail/33.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/34.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/12.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/10.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/9.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/4.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/products_detail/48.html",
+   "to": "/zh/p-DC_power_copper_sheet.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Atlas_Detail/28.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/27.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/26.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/25.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/24.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/23.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/22.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/21.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/20.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/19.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/18.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/17.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/16.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/15.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/products_detail/49.html",
+   "to": "/zh/p-Limit_post.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/1398012561873776640.html",
+   "to": "/zh/p-Mainspring_gear_rivets.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/47.html",
+   "to": "/zh/p-Shaft_core.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/46.html",
+   "to": "/zh/p-Positioning_screw.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/45.html",
+   "to": "/zh/p-Mainspring_gear_rivets.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/44.html",
+   "to": "/zh/p-3D_printer_nozzle.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/40.html",
+   "to": "/zh/p-Nail_drill_bit.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/30.html",
+   "to": "/zh/p-Gravity_Bearing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/38.html",
+   "to": "/zh/p-Arcade_machine_joystick_shaft.html",
+   "group": "product"
+  },
+  {
+   "from": "/Atlas_Detail/13.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333719904256.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333694738432.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333669572608.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333648601088.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333623435264.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333602463744.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333577297920.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333552132096.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333526966272.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333505994752.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333485023232.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333459857408.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333434691584.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333409525760.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387397333371777024.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387374167978344448.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387374167928012800.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387374167902846976.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387374167881875456.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387374167856709632.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387374167827349504.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387373362785222656.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387373362760056832.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387373362688753664.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387373362663587840.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1387373362609061888.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/products_detail/41.html",
+   "to": "/zh/p-Spring_glass_bead.html",
+   "group": "product"
+  },
+  {
+   "from": "/products_detail/39.html",
+   "to": "/zh/p-Computer_Stand.html",
+   "group": "product"
+  },
+  {
+   "from": "/products_detail/37.html",
+   "to": "/zh/p-Motor_shaft_Fan_shaft_Precision_shaft_Knurled_shaft_Toy_shaft.html",
+   "group": "product"
+  },
+  {
+   "from": "/products_detail/36.html",
+   "to": "/zh/p-Fan_bracket_nut.html",
+   "group": "product"
+  },
+  {
+   "from": "/News-Detail/18.html",
+   "to": "/zh/news-18.html",
+   "group": "article"
+  },
+  {
+   "from": "/products_detail/24.html",
+   "to": "/zh/p-Spring_glass_bead.html",
+   "group": "product"
+  },
+  {
+   "from": "/products_detail/22.html",
+   "to": "/zh/p-Computer_Stand.html",
+   "group": "product"
+  },
+  {
+   "from": "/Atlas_Detail/11.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/products_detail/19.html",
+   "to": "/zh/p-Fan_bracket_nut.html",
+   "group": "product"
+  },
+  {
+   "from": "/products_detail/12.html",
+   "to": "/zh/p-Bracket.html",
+   "group": "product"
+  },
+  {
+   "from": "/Atlas_Detail/6.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/3.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/2.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Atlas_Detail/1.html",
+   "to": "/zh/gallery.html",
+   "group": "album"
+  },
+  {
+   "from": "/Blog-Detail/9.html",
+   "to": "/zh/blog.html",
+   "group": "blog"
+  },
+  {
+   "from": "/aboutUs/2.html",
+   "to": "/zh/partner.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Blog-Detail/12.html",
+   "to": "/zh/blog.html",
+   "group": "blog"
+  },
+  {
+   "from": "/Blog-Detail/11.html",
+   "to": "/zh/blog.html",
+   "group": "blog"
+  },
+  {
+   "from": "/Blog-Detail/8.html",
+   "to": "/zh/blog.html",
+   "group": "blog"
+  },
+  {
+   "from": "/news_Detail/2.html",
+   "to": "/zh/blog.html",
+   "group": "article-fallback"
+  },
+  {
+   "from": "/DigitalCard_detail_version/1784816512189337600.html",
+   "to": "/zh/about.html",
+   "group": "card"
+  },
+  {
+   "from": "/aboutUs/2665.html",
+   "to": "/zh/contact.html",
+   "group": "page-h1"
+  }
+ ],
+ "en": [
+  {
+   "from": "/taglist.html",
+   "to": "/tags.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/tagdetail/2117686035137761280.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2106830718532358144.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2095985441880084480.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2094711946341654528.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2084772642270093312.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2073912501698748416.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2063038043169382400.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2062067839956037632.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2049385023818506240.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2041223589244375040.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/tagdetail/2040137945376665600.html",
+   "to": "/tags.html",
+   "group": "tag"
+  },
+  {
+   "from": "/products-list/5.html",
+   "to": "/products-automatic-lathe-accessories.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products-list/2.html",
+   "to": "/products-cnc-machined-parts.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/BusinessCard.html",
+   "to": "/about.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/News.html",
+   "to": "/blog.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/products-list.html",
+   "to": "/products.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/News/5.html",
+   "to": "/blog.html",
+   "group": "article-fallback"
+  },
+  {
+   "from": "/products-list/4.html",
+   "to": "/products-cnc-lathe-accessories.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products-list/3.html",
+   "to": "/products-pressing-accessories.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Blog/1.html",
+   "to": "/blog.html",
+   "group": "blog"
+  },
+  {
+   "from": "/Blog/2.html",
+   "to": "/blog.html",
+   "group": "blog"
+  },
+  {
+   "from": "/Blog/3.html",
+   "to": "/blog.html",
+   "group": "blog"
+  },
+  {
+   "from": "/products-list/1.html",
+   "to": "/products.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/News-Detail/109.html",
+   "to": "/news-109.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/108.html",
+   "to": "/news-108.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/107.html",
+   "to": "/news-107.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/106.html",
+   "to": "/news-106.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/105.html",
+   "to": "/news-105.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/104.html",
+   "to": "/news-104.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/103.html",
+   "to": "/news-103.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/102.html",
+   "to": "/news-102.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/88.html",
+   "to": "/news-88.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/70.html",
+   "to": "/news-70.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/96.html",
+   "to": "/news-96.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/98.html",
+   "to": "/news-98.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/99.html",
+   "to": "/news-99.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/100.html",
+   "to": "/news-100.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/97.html",
+   "to": "/news-97.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/87.html",
+   "to": "/news-87.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/86.html",
+   "to": "/news-86.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/85.html",
+   "to": "/news-85.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/84.html",
+   "to": "/news-84.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/83.html",
+   "to": "/news-83.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/82.html",
+   "to": "/news-82.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/81.html",
+   "to": "/news-81.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/80.html",
+   "to": "/news-80.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/79.html",
+   "to": "/news-79.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/78.html",
+   "to": "/news-78.html",
+   "group": "article"
+  },
+  {
+   "from": "/stainless-steel-spray-painting-accessories-oem.html",
+   "to": "/p-Stainless_steel_spray_painting_accessories.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/standing-draping-mannequin-with-a-hanging-rod-oem.html",
+   "to": "/p-Standing_draping_mannequin_with_a_hanging_rod.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/bronze-worm-gear-of-a-speed-reducer-wholesale.html",
+   "to": "/p-Bronze_worm_gear_of_a_speed_reducer.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/77.html",
+   "to": "/news-77.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/76.html",
+   "to": "/news-76.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/75.html",
+   "to": "/news-75.html",
+   "group": "article"
+  },
+  {
+   "from": "/oem-fan-shaft.html",
+   "to": "/p-Motor_shaft_Fan_shaft_Precision_shaft_Knurled_shaft_Toy_shaft.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/products_detail/Motor_shaft_Fan_shaft_Precision_shaft_Knurled_shaft_Toy_shaft.html",
+   "to": "/p-Motor_shaft_Fan_shaft_Precision_shaft_Knurled_shaft_Toy_shaft.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/News-Detail/74.html",
+   "to": "/news-74.html",
+   "group": "article"
+  },
+  {
+   "from": "/AISearch.html",
+   "to": "/search.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/globalSearch.html",
+   "to": "/search.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Culture.html",
+   "to": "/about.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Contact.html",
+   "to": "/contact.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/History.html",
+   "to": "/about.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Solution.html",
+   "to": "/application.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Privacy-Policy.html",
+   "to": "/privacy.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Capability.html",
+   "to": "/advantage.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Video.html",
+   "to": "/gallery.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/download_list.html",
+   "to": "/contact.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Partner.html",
+   "to": "/partner.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Certificate.html",
+   "to": "/certificate.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/About.html",
+   "to": "/about.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Equipment.html",
+   "to": "/equipment.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/homeindex.html",
+   "to": "/",
+   "group": "page-table"
+  },
+  {
+   "from": "/successfully.html",
+   "to": "/inquiry.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/Inquirys.html",
+   "to": "/inquiry.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/quality-adjusting-knob.html",
+   "to": "/p-Adjusting_knob.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/73.html",
+   "to": "/news-73.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/72.html",
+   "to": "/news-72.html",
+   "group": "article"
+  },
+  {
+   "from": "/durable-limit-post.html",
+   "to": "/p-Limit_post.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/71.html",
+   "to": "/news-71.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/69.html",
+   "to": "/news-69.html",
+   "group": "article"
+  },
+  {
+   "from": "/customize-3d-printer-nozzle.html",
+   "to": "/p-3D_printer_nozzle.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/68.html",
+   "to": "/news-68.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/67.html",
+   "to": "/news-67.html",
+   "group": "article"
+  },
+  {
+   "from": "/oem-positioning-screw.html",
+   "to": "/p-Positioning_screw.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/66.html",
+   "to": "/news-66.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/65.html",
+   "to": "/news-65.html",
+   "group": "article"
+  },
+  {
+   "from": "/oem-electric-vehicle-heat-sink.html",
+   "to": "/p-Electric_vehicle_heat_sink.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/64.html",
+   "to": "/news-64.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/63.html",
+   "to": "/news-63.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/62.html",
+   "to": "/news-62.html",
+   "group": "article"
+  },
+  {
+   "from": "/oem-wine-dispenser-tube.html",
+   "to": "/p-Wine_dispenser_tube.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/61.html",
+   "to": "/news-61.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/60.html",
+   "to": "/news-60.html",
+   "group": "article"
+  },
+  {
+   "from": "/quality-threaded-knurled-parts.html",
+   "to": "/p-Stainless_Steel_Knurled_Threaded_Screws.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/59.html",
+   "to": "/news-59.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/58.html",
+   "to": "/news-58.html",
+   "group": "article"
+  },
+  {
+   "from": "/newest-shaft-core.html",
+   "to": "/p-Shaft_core.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/57.html",
+   "to": "/news-57.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/56.html",
+   "to": "/news-56.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/55.html",
+   "to": "/news-55.html",
+   "group": "article"
+  },
+  {
+   "from": "/high-precision-positioning-screw-for-accurate-industrial-alignment-and-long-term-assembly-stability.html",
+   "to": "/p-Positioning_screw.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/54.html",
+   "to": "/news-54.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/53.html",
+   "to": "/news-53.html",
+   "group": "article"
+  },
+  {
+   "from": "/3d-printer-nozzle.html",
+   "to": "/p-3D_printer_nozzle.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/52.html",
+   "to": "/news-52.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/51.html",
+   "to": "/news-51.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/50.html",
+   "to": "/news-50.html",
+   "group": "article"
+  },
+  {
+   "from": "/knurled-precision-locking-stainless-steel-threaded-knurled-parts-for-industrial-fastening-systems.html",
+   "to": "/p-Stainless_Steel_Knurled_Threaded_Screws.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/49.html",
+   "to": "/news-49.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/48.html",
+   "to": "/news-48.html",
+   "group": "article"
+  },
+  {
+   "from": "/fancy-bronze-worm-gear-of-a-speed-reducer-supply.html",
+   "to": "/p-Bronze_worm_gear_of_a_speed_reducer.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/47.html",
+   "to": "/news-47.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/46.html",
+   "to": "/news-46.html",
+   "group": "article"
+  },
+  {
+   "from": "/customize-toy-car-pedals.html",
+   "to": "/p-Toy_car_pedals.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/41.html",
+   "to": "/news-41.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/40.html",
+   "to": "/news-40.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/39.html",
+   "to": "/news-39.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/43.html",
+   "to": "/news-43.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/44.html",
+   "to": "/news-44.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/45.html",
+   "to": "/blog.html",
+   "group": "article-fallback"
+  },
+  {
+   "from": "/News-Detail/42.html",
+   "to": "/news-42.html",
+   "group": "article"
+  },
+  {
+   "from": "/products_detail/Toy_car_pedals.html",
+   "to": "/p-Toy_car_pedals.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/advanced-gravity-bearing-for-machinery.html",
+   "to": "/p-Gravity_Bearing.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/fancy-3d-printer-nozzle-oem.html",
+   "to": "/p-3D_printer_nozzle.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/durable-automatic-lathe-parts.html",
+   "to": "/products-automatic-lathe-accessories.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/2054262011649740800.html",
+   "to": "/news-2054262011649740800.html",
+   "group": "article"
+  },
+  {
+   "from": "/aboutUs/7.html",
+   "to": "/about.html",
+   "group": "aboutus"
+  },
+  {
+   "from": "/aboutUs/6.html",
+   "to": "/about.html",
+   "group": "aboutus"
+  },
+  {
+   "from": "/aboutUs/5.html",
+   "to": "/about.html",
+   "group": "aboutus"
+  },
+  {
+   "from": "/aboutUs/4.html",
+   "to": "/about.html",
+   "group": "aboutus"
+  },
+  {
+   "from": "/News-Detail/2053172776687341568.html",
+   "to": "/news-2053172776687341568.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2052087206672859136.html",
+   "to": "/news-2052087206672859136.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2050998486623010816.html",
+   "to": "/news-2050998486623010816.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2049913313551974400.html",
+   "to": "/news-2049913313551974400.html",
+   "group": "article"
+  },
+  {
+   "from": "/quality-cap-torque-wrench-parts.html",
+   "to": "/p-Cap_torque_wrench.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/products_detail/Cap_torque_wrench.html",
+   "to": "/p-Cap_torque_wrench.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/News-Detail/2048826281348775936.html",
+   "to": "/news-2042313674622898176.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2047739963252359168.html",
+   "to": "/news-2042313674622898176.html",
+   "group": "article"
+  },
+  {
+   "from": "/newest-steering-ball-joint.html",
+   "to": "/p-Steering_ball_joint.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/2046653038403862528.html",
+   "to": "/news-2046653038403862528.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2045567856184918016.html",
+   "to": "/blog.html",
+   "group": "article-fallback"
+  },
+  {
+   "from": "/newest-controller-casing-machining.html",
+   "to": "/p-Controller_Casing.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/products_detail/Controller_Casing.html",
+   "to": "/p-Controller_Casing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/News-Detail/2044483342222229504.html",
+   "to": "/news-2044483342222229504.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2043397546828910592.html",
+   "to": "/news-2043397546828910592.html",
+   "group": "article"
+  },
+  {
+   "from": "/advanced-perming-sheet-machining-parts.html",
+   "to": "/products.html",
+   "group": "product-fallback"
+  },
+  {
+   "from": "/News-Detail/2042313674622898176.html",
+   "to": "/news-2042313674622898176.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2041223589139714048.html",
+   "to": "/news-2041223589139714048.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2040137945252499456.html",
+   "to": "/news-2040137945252499456.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2039051144615129088.html",
+   "to": "/news-2039051144615129088.html",
+   "group": "article"
+  },
+  {
+   "from": "/products_detail/Radiator_housing.html",
+   "to": "/p-Radiator_housing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/News-Detail/2037962231007051776.html",
+   "to": "/news-2037962231007051776.html",
+   "group": "article"
+  },
+  {
+   "from": "/best-mainspring-gear-rivets.html",
+   "to": "/p-Mainspring_gear_rivets.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/News-Detail/2036878717102657536.html",
+   "to": "/news-2036878717102657536.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/2035779936084889600.html",
+   "to": "/news-2035779936084889600.html",
+   "group": "article"
+  },
+  {
+   "from": "/Robot.html",
+   "to": "/app-robot.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Household.html",
+   "to": "/app-household.html",
+   "group": "application"
+  },
+  {
+   "from": "/Automation.html",
+   "to": "/app-automation.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Medical.html",
+   "to": "/app-medical.html",
+   "group": "application"
+  },
+  {
+   "from": "/Automotive.html",
+   "to": "/app-automotive.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/Aerospace-Aviation.html",
+   "to": "/app-aerospace.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/News-Detail/37.html",
+   "to": "/news-37.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/38.html",
+   "to": "/news-38.html",
+   "group": "article"
+  },
+  {
+   "from": "/News-Detail/19.html",
+   "to": "/news-19.html",
+   "group": "article"
+  },
+  {
+   "from": "/products_detail/Stainless_Steel_Knurled_Threaded_Screws.html",
+   "to": "/p-Stainless_Steel_Knurled_Threaded_Screws.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Various_types_of_knobs.html",
+   "to": "/p-Various_types_of_knobs.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Arcade_machine_joystick_shaft.html",
+   "to": "/p-Arcade_machine_joystick_shaft.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Hot_air_brush_housing.html",
+   "to": "/p-Hot_air_brush_housing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Electric_massage_gun.html",
+   "to": "/p-Electric_massage_gun.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Bronze_worm_gear_of_a_speed_reducer.html",
+   "to": "/p-Bronze_worm_gear_of_a_speed_reducer.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/CNC_combined_turning_and_milling_machine_parts.html",
+   "to": "/p-CNC_combined_turning_and_milling_machine_parts.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/lang/vi/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/vi/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/uz/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/uz/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ur/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ur/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/tw/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/tw/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/tr/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/tr/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/tl/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/tl/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/tk/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/tk/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/th/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/th/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/tg/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/tg/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/sw/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sw/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/sv/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sv/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/so/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/so/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/sn/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sn/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/sm/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sm/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/sk/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sk/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/sg/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sg/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/sd/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sd/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/rw/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/rw/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ru/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ru/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ro/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ro/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/qu/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/qu/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/pt/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/pt/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ps/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ps/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/pl/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/pl/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ny/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ny/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/nl/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/nl/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ne/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ne/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/my/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/my/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ms/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ms/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/mi/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/mi/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/mg/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/mg/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/lo/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/lo/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ky/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ky/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ko/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ko/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/km/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/km/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/jv/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/jv/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ja/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ja/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/iu/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/iu/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/it/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/it/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/is/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/is/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/id/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/id/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/hy/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/hy/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ht/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ht/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/hi/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/hi/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ha/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ha/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/gn/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/gn/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/gl/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ga/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/gl/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ga/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/fr/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/fr/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/fi/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/fi/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/fa/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/fa/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/es/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/es/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/de/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/de/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/bn/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/bn/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/bg/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/bg/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ber/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ber/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/az/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/az/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/ar/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ar/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/am/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/am/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/af/",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/af/news/1.html",
+   "to": "/blog.html",
+   "group": "lang-news"
+  },
+  {
+   "from": "/lang/vi/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/uz/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ur/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/tw/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/tr/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/tl/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/tk/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/th/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/tg/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sw/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sv/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/so/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sn/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sm/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sk/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sg/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/rw/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/sd/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ru/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ro/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/qu/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/pt/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ps/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/pl/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ny/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/nl/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ne/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/my/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ms/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/mi/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/mg/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/lo/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ky/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ko/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/km/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/jv/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ja/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/iu/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/it/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/is/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/id/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/hy/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ht/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/hi/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ha/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/gn/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/gl/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ga/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/fr/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/fi/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/fa/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/es/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/de/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/bn/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/bg/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ber/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/az/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/ar/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/am/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/lang/af/products/1.html",
+   "to": "/",
+   "group": "lang-home"
+  },
+  {
+   "from": "/Sun_Meng",
+   "to": "/about.html",
+   "group": "page-table"
+  },
+  {
+   "from": "/products_detail/Stainless_steel_spray_painting_accessories.html",
+   "to": "/p-Stainless_steel_spray_painting_accessories.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/aboutUs/3.html",
+   "to": "/privacy.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/aboutUs/1.html",
+   "to": "/about.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Radiator_water_cooling_bracket.html",
+   "to": "/p-Radiator_water_cooling_bracket.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Perming_sheets.html",
+   "to": "/p-Perming_sheets.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Spiral_bevel_gear.html",
+   "to": "/p-Spiral_bevel_gear.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Electric_vehicle_heat_sink.html",
+   "to": "/p-Electric_vehicle_heat_sink.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/External_threaded_knurling_ring.html",
+   "to": "/p-External_threaded_knurling_ring.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Limit_post.html",
+   "to": "/p-Limit_post.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/1398012561873776640.html",
+   "to": "/p-Mainspring_gear_rivets.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/DC_power_copper_sheet.html",
+   "to": "/p-DC_power_copper_sheet.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Shaft_core.html",
+   "to": "/p-Shaft_core.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Positioning_screw.html",
+   "to": "/p-Positioning_screw.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Mainspring_gear_rivets.html",
+   "to": "/p-Mainspring_gear_rivets.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/3D_printer_nozzle.html",
+   "to": "/p-3D_printer_nozzle.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/35.html",
+   "to": "/p-Wine_dispenser_tube.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Aluminum_alloy_audio_multimedia_knob.html",
+   "to": "/p-Aluminum_alloy_audio_multimedia_knob.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Adjusting_knob.html",
+   "to": "/p-Adjusting_knob.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Standing_draping_mannequin_with_a_hanging_rod.html",
+   "to": "/p-Standing_draping_mannequin_with_a_hanging_rod.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Beryllium_bronze_bushing.html",
+   "to": "/p-Beryllium_bronze_bushing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/40.html",
+   "to": "/p-Nail_drill_bit.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Gravity_Bearing.html",
+   "to": "/p-Gravity_Bearing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Steering_ball_joint.html",
+   "to": "/p-Steering_ball_joint.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Tattoo_pen_casing.html",
+   "to": "/p-Tattoo_pen_casing.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Folding_head_accessories.html",
+   "to": "/p-Folding_head_accessories.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Pulley.html",
+   "to": "/p-Pulley.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Nail_drill_bit.html",
+   "to": "/p-Nail_drill_bit.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Wine_dispenser_tube.html",
+   "to": "/p-Wine_dispenser_tube.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/Stainless_steel_locating_sleeve.html",
+   "to": "/p-Stainless_steel_locating_sleeve.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/products_detail/38.html",
+   "to": "/p-Arcade_machine_joystick_shaft.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/products_detail/41.html",
+   "to": "/p-Spring_glass_bead.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/products_detail/39.html",
+   "to": "/p-Computer_Stand.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/products_detail/37.html",
+   "to": "/p-Motor_shaft_Fan_shaft_Precision_shaft_Knurled_shaft_Toy_shaft.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/products_detail/36.html",
+   "to": "/p-Fan_bracket_nut.html",
+   "group": "product-token"
+  },
+  {
+   "from": "/products_detail/Spring_glass_bead.html",
+   "to": "/p-Spring_glass_bead.html",
+   "group": "product-slug"
+  },
+  {
+   "from": "/products_detail/Computer_Stand.html",
+   "to": "/p-Computer_Stand.html",
+   "group": "product-slug"
+  },
+  {
+   "from": "/products_detail/Fan_bracket_nut.html",
+   "to": "/p-Fan_bracket_nut.html",
+   "group": "product-slug"
+  },
+  {
+   "from": "/products_detail/Bracket.html",
+   "to": "/p-Bracket.html",
+   "group": "product-slug"
+  },
+  {
+   "from": "/aboutUs/2.html",
+   "to": "/partner.html",
+   "group": "page-h1"
+  },
+  {
+   "from": "/aboutUs/2665.html",
+   "to": "/contact.html",
+   "group": "page-h1"
+  }
+ ]
+}
