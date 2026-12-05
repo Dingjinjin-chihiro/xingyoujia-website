@@ -6,7 +6,7 @@
 <title>Company gallery | Xingyoujia Hardware</title>
 <meta name="description" content="59 photos of the Dongguan plant: CNC lathe and press workshops, metrology lab, ISO 9001 and patent certificates, team events and customer visits.">
 <link rel="icon" href="assets/images/104dc3a2-3f71-4b36-9b15-ddde9eab6062.webp">
-<link rel="stylesheet" href="assets/css/site.css?v=29">
+<link rel="stylesheet" href="assets/css/site.css?v=31">
 <link rel="alternate" hreflang="en" href="gallery.html">
 <link rel="alternate" hreflang="zh-CN" href="zh/gallery.html">
 <link rel="alternate" hreflang="x-default" href="gallery.html">
@@ -23,7 +23,7 @@
 .album-filter button{font:inherit;font-size:14px;padding:9px 16px;border:1px solid #e2e4ea;background:#fff;border-radius:999px;color:#333;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .album-filter button:hover{border-color:#12206b;color:#12206b}
 .album-filter button[aria-pressed="true"]{background:#12206b;border-color:#12206b;color:#fff}
-.album-filter .n{opacity:.6;margin-left:6px;font-size:12px}
+.album-filter .n{opacity:.75;margin-left:6px;font-size:12px}
 .album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .album-grid figure[hidden]{display:none}
 .album-grid figure{margin:0;border:1px solid #eceef3;border-radius:6px;overflow:hidden;background:#fff}
@@ -31,7 +31,7 @@
 .album-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
 .album-card:hover img,.album-card:focus-visible img{transform:scale(1.04)}
 .album-cap{display:block;padding:12px 14px 14px;font-size:14px;line-height:1.45}
-.album-tag{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#8a90a2;margin-bottom:5px}
+.album-tag{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#666c80;margin-bottom:5px}
 .album-empty{margin:18px 0 0;color:#6b7280}
 .album-lightbox{position:fixed;inset:0;z-index:9999;background:#080a14;display:flex;align-items:center;justify-content:center;padding:24px}
 .album-lightbox[hidden]{display:none}
@@ -103,14 +103,14 @@ body.album-lock{overflow:hidden}
 </section>
 <div class="breadcrumb"><div class="container"><a href="index.html">Home</a> / <a href="about.html">About Us</a> / Company gallery</div></div>
 <section class="section" style="padding-top:10px"><div class="container side-layout">
-<aside class="side-nav"><h2>About Us</h2>
+<nav class="side-nav" aria-label="Section navigation"><h2>About Us</h2>
   <a href="about.html">Company Profile</a>
   <a href="equipment.html">Workshop equipment</a>
   <a href="gallery.html" class="is-active" aria-current="page">Company gallery</a>
   <a href="certificate.html">Qualifications and patents</a>
   <a href="partner.html">Partners</a>
   <a href="advantage.html">Core advantages</a>
-</aside>
+</nav>
   <div>
     <div class="prose"><h2>59 photographs from the Fenggang plant</h2>
     <p>The lathe and press shops, the metrology laboratory, our ISO 9001 and patent paperwork, team events and the customers who visit us. Click any photo to open it full size; use the filters to jump to the part you care about.</p></div>
@@ -504,7 +504,7 @@ body.album-lock{overflow:hidden}
     <span><a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="sitemap.xml">Sitemap</a> &nbsp;|&nbsp; Support: 300.cn Dongguan</span>
   </div></div>
 </footer>
-<a class="wa-float" href="https://wa.me/8613922805209" aria-label="Chat on WhatsApp" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 2a8 8 0 016.6 12.5l-.6.8.8 2.8-2.9-.8-.8.5A8 8 0 1112 4z"/></svg><span>WhatsApp</span></a>
+<aside class="wa-float-wrap" aria-label="Quick contact"><a class="wa-float" href="https://wa.me/8613922805209" aria-label="Chat on WhatsApp" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 2a8 8 0 016.6 12.5l-.6.8.8 2.8-2.9-.8-.8.5A8 8 0 1112 4z"/></svg><span>WhatsApp</span></a></aside>
 <div class="album-lightbox" id="albumLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
   <p class="album-lightbox__count"></p>
   <button class="album-lightbox__close" type="button" aria-label="Close">&times;</button>

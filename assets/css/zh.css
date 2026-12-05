@@ -21,8 +21,8 @@ p, li { line-height: 1.85; }
 .contact-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start}
 .contact-list{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
 .contact-list li{padding:16px 0;border-bottom:1px solid var(--line);display:block}
-.contact-list strong{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a90a2;margin-bottom:6px}
-.contact-list a{color:var(--indigo);font-size:15px}
+.contact-list strong{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#666c80;margin-bottom:6px}
+.contact-list a{color:var(--indigo);font-size:15px;text-decoration:underline;text-underline-offset:2px}
 .contact-list span{display:block;color:#5a5f6d;font-size:13.5px;margin-top:4px;line-height:1.7}
 .map-block{border:1px solid var(--line);margin-top:20px}
 .map-block__canvas{position:relative;height:320px;background:linear-gradient(135deg,#0c1330,#1b2450 55%,#0c1330);display:flex;align-items:center;justify-content:center}
@@ -33,7 +33,7 @@ p, li { line-height: 1.85; }
 .map-block__bar a{color:var(--red)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:22px}
 .step{border-top:2px solid var(--indigo);padding-top:14px}
-.step__day{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a90a2}
+.step__day{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#666c80}
 .step h3{font-size:17px;margin:8px 0 6px}
 .step p{font-size:13.5px;color:#5a5f6d;margin:0}
 .checklist{list-style:none;padding:0;margin:18px 0}
