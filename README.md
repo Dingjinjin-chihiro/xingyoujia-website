@@ -480,7 +480,7 @@ Every number below is reproducible with the scripts in section 6.
 | Redirects on a real server | Apache 2.4.71 (`mod_rewrite` + `.htaccess`) and nginx 1.27.4: **603/603** return 301 → 200 |
 | Language switch | tested both directions; an English-only article lands on `zh/blog.html`, not a 404 |
 | Inquiry endpoint | 405 / 422 / 413 / 500 branches and successful delivery verified on PHP 8.3.37 |
-| Modern platform features | speculation rules + view transitions on **280 / 280** pages, `content-visibility` on the card grids, 0 console errors |
+| Modern platform features | speculation rules + view transitions on **280 / 280** pages, `content-visibility` on the card grids; no console errors on the pages checked (home, gallery) |
 | Compression and cache headers | verified on Apache 2.4.71 and nginx 1.27.4: `site.css` 27,505 → **6,756 B** (−75 %), assets `immutable` 1 y, HTML `no-cache`, plus `nosniff` / `Referrer-Policy` / `Permissions-Policy` / HSTS |
 
 Browser checks (Chromium, 1440 px and 390 px): home, about, products, product detail, family landing,
