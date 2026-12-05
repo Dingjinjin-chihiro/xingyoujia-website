@@ -855,6 +855,37 @@ identically. The image re-encode was checked against the alpha channel first —
 transparency is the industry-page cutout, which keeps its alpha in WebP.
 
 ---
+
+## 12. Content and metadata QA round
+
+A second pass over the same 280 pages, this time reading them as a crawler and a screen reader would. Every
+number below was measured before and after; nothing here changes the visual layout.
+
+| Finding | Fix | Result |
+|---|---|---|
+| Double-escaped entities printed literally (`&amp;#x27;`) | decoded once | 20 strings / 11 pages |
+| Chinese left inside English pages | rewritten in English | 20 strings / 11 pages, 0 CJK left in `<main>` |
+| Three articles shared one `<h1>` | retitled (page, cards, JSON-LD) | 3 articles, 0 duplicate `<h1>` |
+| `<h4>` used for footer column titles, `<h3>` inside sidebars and city blocks | promoted to `h2` (CSS follows) | 1,126 headings |
+| 28 pages had no structured data | `WebPage` + `BreadcrumbList` added | 278 blocks, 0 invalid |
+| 1,354 images had no reserved space | real `width`/`height` from the file headers, plus `img{height:auto}` | 1,350 tags / 255 pages |
+| Titles ran to 125 characters | brand suffix normalised (`| Xingyoujia Hardware`) | 357 tags / 141 pages, >70 chars: 103 → 72 |
+| 188 pages shipped no `og:title`/`og:description` | backfilled from `<title>` and the meta description | 374 tags |
+| `sitemap.xml` had no `lastmod` | regenerated from git history | 278 URLs |
+| 9 `target="_blank"` links without `rel` | `rel="noopener"` | 0 left |
+| 3 product pages pulled images and a video from the old CMS CDN | the CDN answers **403** — one image repointed to the local copy, the dead video and duplicate photo removed | 0 third-party media |
+
+Verification after the pass: 280 pages · 18,243 internal links · 2,320 `<img>` — **0 broken**. `jsonld-check`:
+278 blocks, 0 invalid, 0 breadcrumb mismatches. `audit-a11y`: 0 empty links, 0 unlabelled inputs, 0 duplicate ids,
+0 heading jumps, 0 pages without `lang`, exactly one `h1` per page. Chromium at 1440 px and 390 px: no image is
+stretched (checked each rendered image against its intrinsic ratio) and no page scrolls horizontally.
+
+Tooling added this round (all in `C:/PROJ/tools`, outside the repository): `fix-entities.mjs`, `fix-cjk-leaks.mjs`,
+`retitle-pages.mjs`, `fix-heading-order.mjs`, `fix-subheadings.mjs`, `add-jsonld.mjs`, `img-dimensions.mjs`,
+`shorten-titles.mjs`, `add-og-tags.mjs`, `sitemap-lastmod.mjs`, `add-rel-noopener.mjs`, `audit-meta.mjs`,
+`audit-a11y.mjs`. Every script is idempotent and takes `--dry`.
+
+---
 ## 中文说明
 
 ### 这是什么
@@ -990,6 +1021,19 @@ WebP，而不是 208 KB 的 1920w JPEG。
 
 **GitHub Pages 没有开**：全站是静态的，只有询盘表单需要 PHP。放 Pages 上页面都能看，但表单会退回
 `mailto:` 链接（见 8.3）；要完整体验就用 PHP 空间。
+
+
+### 内容与元数据体检（本轮）
+
+同一批 280 个页面，这次按搜索引擎和读屏软件的读法过了一遍：双重转义实体 20 处、英文页残留中文 20 处、
+三篇同名 `<h1>` 重写、1,126 个标题层级修正（页脚 h4→h2、侧栏与城市块 h3→h2）、28 个页面补上
+WebPage + BreadcrumbList、1,350 张图补真实 width/height（并给全局 img 加 `height:auto`，实测无变形）、
+141 个页面的品牌后缀统一（>70 字符的标题从 103 个降到 72 个）、188 个页面补齐 og:title / og:description、
+`sitemap.xml` 全部 278 条补 lastmod、9 个 `target="_blank"` 补 `rel="noopener"`。
+
+还发现一个真问题：3 个产品页的图片和视频还挂在原站 CDN 上，那个域名现在直接返回 **403**，页面上就是空白框。
+其中一张本地的同图副本已经接回去，坏掉的视频和重复照片删掉，全站第三方媒体引用归零。
+`site.css` 版本号已从 28 提到 29。
 
 ### 上线
 
