@@ -121,7 +121,7 @@ but the form would fall back to the `mailto:` link (see 8.3). Use PHP hosting fo
 - **WhatsApp floating button** with the real number (+86 139 2280 5209).
 - **Skip link**, semantic landmarks, one `<h1>` per page, unique `<title>` and meta description.
 - **SEO head**: canonical, Open Graph + Twitter card, `hreflang` alternates (en / zh-CN / x-default).
-- **Cache-busted assets**: `site.css?v=21` (English) and `?v=23` (Chinese) — see 8.5.
+- **Cache-busted assets**: `site.css?v=22` (English) and `?v=24` (Chinese) — see 8.5.
 
 ### 3.2 Home page
 
@@ -436,6 +436,9 @@ The generators live outside the repository, in `C:/PROJ/tools/`, and read the no
 | `redirects-check.py` | Replays all 603 rules through the parsed `.htaccess`, checks targets, second hops, and that no new page is captured |
 | `modernize.mjs` | Idempotently inserts the `<!-- modern:head -->` block (speculation rules, view-transition meta, theme-color) into every page; snippet lives in `tools/snippets/modern-head.html` |
 | `append-modern-css.mjs` | Appends the `/* modern:css */` block once: view transitions, `text-wrap`, `content-visibility`, `:focus-visible` |
+| `add-soft-nav.mjs` | Marks the product tab bars with `data-soft-nav`, loads `soft-nav.js` after `site.js` on the ten product index pages, and bumps the `site.js?v=` query — idempotent |
+| `normalize-product-cats.mjs` | Rewrites product `data-cat` values from display names to slugs (`Pressing accessories` → `pressing-accessories`) across the tree; idempotent |
+| `fix-product-counts.mjs` | One-off: corrects the two `<h2>` product counts that disagreed with the cards below them |
 
 Order after a data change:
 
@@ -629,8 +632,40 @@ max-age=31536000, immutable` for assets, `Cache-Control: no-cache` for HTML, and
 headers. HSTS is only meaningful over HTTPS — the Apache rule is gated on `env=HTTPS`.
 
 **What is deliberately not here:** a service worker (the pages are static and 280 pages of precache is
-worse than the network), a framework, client-side routing, and a CSP (the pages inline JSON-LD and a few
-`style` attributes, so a strict policy would need nonces generated per page).
+worse than the network), a framework, a general client-side router (only the product tab bar swaps content
+in place — section 8.8), and a CSP (the pages inline JSON-LD and a few `style` attributes, so a strict
+policy would need nonces generated per page).
+
+### 8.8 Product tab navigation
+
+The five product index pages (`products.html`, `products-cnc-machined-parts.html`,
+`products-pressing-accessories.html`, `products-cnc-lathe-accessories.html`,
+`products-automatic-lathe-accessories.html`, plus the five `zh/` twins) share a tab bar. Clicking a tab
+used to load a whole document, which pushed the reader back to the top of the page — the banner and the
+heading they were looking at disappeared. `assets/js/soft-nav.js` (loaded right after `site.js`) now
+swaps the tab content in place:
+
+- `fetch()` the target page, parse it with `DOMParser`, replace `<main id="main">` and the
+  page-specific `<head>` nodes (title, description, canonical, hreflang, Open Graph, JSON-LD).
+- `history.pushState` keeps the address bar honest; `popstate` swaps back, so Back/Forward work.
+- The scroll position is restored explicitly, so the reader stays where they were; keyboard activation
+  moves focus to the new `<h1>` with `preventScroll`.
+- `document.startViewTransition` cross-fades the swap where supported, and is skipped under
+  `prefers-reduced-motion: reduce`.
+- The links stay real links: without JavaScript, or if the fetch fails, the browser navigates normally.
+- After a swap, `window.__xyjInitProductFilter()` (exposed by `site.js`) re-binds the `?cat=`/search
+  filter, so `products.html` still filters in place once it has been reached this way.
+
+Markup hooks: the tab container carries `data-soft-nav`; only those links are intercepted. To extend the
+behaviour to another tab strip (blog categories, gallery filters), add the attribute and load the script.
+
+**Product category data.** `data-cat` on `.card-product` must hold the URL slug
+(`cnc-machined-parts`, `pressing-accessories`, `cnc-lathe-accessories`,
+`automatic-lathe-accessories`), not the display name. 168 attributes across 43 files used to carry names
+such as `Pressing accessories`, which made the counter and the filter disagree; `tools/normalize-product-cats.mjs`
+rewrites them idempotently. The tab labels still carry a hand-written count, so `site.js` recomputes it
+from the grid on load, and `tools/fix-product-counts.mjs` corrected two stale `<h2>` counts (pressing 8 → 11,
+CNC lathe 11 → 12).
 
 ---
 
@@ -930,9 +965,12 @@ WebP，而不是 208 KB 的 1920w JPEG。
 6. 性能与安全响应头：nginx 把 `site/deploy/nginx-headers.conf` 粘进 `server {}`（gzip + 静态资源一年缓存 +
    HTML 不缓存 + 四个安全头）；Apache 用 `site/deploy/apache-headers.conf`（已自动追加到 `.htaccess`），
    需要 `mod_deflate`、`mod_expires`、`mod_headers`。实测 `site.css` 27,505 → 6,756 B（-75%）。详见 8.7。
-7. 改完 CSS/JS 记得把 `?v=` 号加一（英文 21、中文 23）。
+7. 改完 CSS/JS 记得把 `?v=` 号加一（英文 22、中文 24）。
 8. 域名和 SPF/DKIM 生效后，从线上表单真发一封询盘，确认能进收件箱、回复地址正确；再随手打开几条旧地址
    （`/products_detail/40.html`、`/News-Detail/2027290124975710208.html`）确认是 301 而不是 404。
+
+产品品类切换现在是在当前页内换内容：地址栏更新、滚动位置不动、可直接后退，不再整页刷新跳回顶部（详见 8.8）。
+链接本身仍是普通链接，关掉 JS 或请求失败时照常跳转。
 
 ### 已知边界
 

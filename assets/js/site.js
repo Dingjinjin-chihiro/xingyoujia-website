@@ -50,14 +50,26 @@
     go(0); play();
   }
 
-  // ---- product filter (tabs + query string)
-  var grid = document.querySelector("[data-product-grid]");
-  if (grid) {
+  // ---- product filter (tabs + query string); re-runnable after a soft navigation
+  function initProductFilter() {
+    var grid = document.querySelector("[data-product-grid]");
+    if (!grid || grid.hasAttribute("data-filter-bound")) return;
+    grid.setAttribute("data-filter-bound", "1");
     var tabs = document.querySelectorAll("[data-product-tabs] .tab");
     var empty = document.querySelector("[data-filter-empty]");
     var params = new URLSearchParams(location.search);
     var current = params.get("cat") || "";
     var query = (params.get("q") || "").toLowerCase().trim();
+    // labels carry a hard-coded count; recompute it from the grid so a tab never
+    // promises a number the page does not show
+    tabs.forEach(function (t) {
+      var cat = t.getAttribute("data-cat") || "";
+      var n = 0;
+      grid.querySelectorAll(".card-product").forEach(function (c) {
+        if (!cat || (c.getAttribute("data-cat") || "").split("|").indexOf(cat) > -1) n++;
+      });
+      t.textContent = t.textContent.replace(/[（(]\s*\d+\s*[）)]/, "(" + n + ")");
+    });
     var apply = function (cat, q) {
       var shown = 0;
       grid.querySelectorAll(".card-product").forEach(function (c) {
@@ -83,6 +95,8 @@
     });
     if (current || query) apply(current, query);
   }
+  initProductFilter();
+  window.__xyjInitProductFilter = initProductFilter;
 
   // ---- inquiry forms
   var forms = document.querySelectorAll("[data-inquiry-form]");
