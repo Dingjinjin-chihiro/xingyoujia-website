@@ -106,6 +106,8 @@
     if (!grid || grid.hasAttribute("data-filter-bound")) return;
     grid.setAttribute("data-filter-bound", "1");
     var PAGE = 24;
+    // only pages that ship a "load more" button paginate; the Chinese list shows all
+    var paged = !!more;
     var tabs = document.querySelectorAll("[data-blog-tabs] .tab");
     var empty = document.getElementById("blog-empty");
     var cards = Array.prototype.slice.call(grid.querySelectorAll(".card-blog[data-cat]"));
@@ -116,15 +118,17 @@
     };
     var params = new URLSearchParams(location.search);
     var cat = decodeURIComponent(params.get("cat") || "");
-    // "knowledge" is the bucket every article carries, so it equals "all"
-    if (cat === "all" || cat === "knowledge") cat = "";
+    if (cat === "all") cat = "";
+    // On the English list every article carries "knowledge", so an old ?cat=knowledge
+    // link means "everything"; on the Chinese list it is a real subset (32 of 37).
+    else if (cat === "knowledge" && cards.every(function (c) { return has(c, "knowledge"); })) cat = "";
     var limit = PAGE;
     var apply = function () {
       var matched = 0, shown = 0;
       cards.forEach(function (c) {
         if (!has(c, cat)) { c.classList.add("is-hidden"); return; }
         matched++;
-        var ok = matched <= limit;
+        var ok = !paged || matched <= limit;
         c.classList.toggle("is-hidden", !ok);
         if (ok) shown++;
       });
@@ -135,7 +139,7 @@
         else t.removeAttribute("aria-current");
       });
       if (empty) empty.hidden = matched !== 0;
-      if (more) more.hidden = matched <= limit;
+      if (more) more.hidden = !paged || matched <= limit;
     };
     // labels carry a hard-coded count; recompute from the grid so a tab never
     // promises a number the page does not show

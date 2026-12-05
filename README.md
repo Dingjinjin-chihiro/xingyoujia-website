@@ -390,6 +390,10 @@ These were real defects caught by crawling and by browser passes, not hypothetic
    stuck.
 9. Python's `http.server` sends no cache headers, so browsers kept old CSS/JS — every asset URL now
    carries a version query, bumped on each edit.
+10. At 390 px the product grids and the home-page advantage cards pushed the page 330–434 px wider than
+    the window: a grid item defaults to `min-width:auto`, so a photo wider than its `1fr` track blew the
+    track out. `.grid-products>*` and `.adv-grid>*` now take `min-width:0`, and the advantage cards drop
+    to one column below 640 px. Every page template measures 0 px overflow at 390 px now.
 
 ### 5.7 The city pages were written, not copied
 
@@ -669,22 +673,30 @@ Markup hooks: the tab container carries `data-soft-nav`; only those links are in
 page: `site.js` hides `.card-blog` elements whose `data-cat` (space-separated) does not match, writes
 `?cat=` with `replaceState`, and recomputes the counters from the grid. The same block drives the
 "Load more articles" button — 24 cards per click, hidden once the category is exhausted — which used to be
-dead markup. `?cat=knowledge` is treated as "all", since every article carries that tag, so the bar now
-reads All (84) / Company News (3) / Industry News (5) rather than repeating "All (84)" twice. Without
-JavaScript all 84 cards stay visible and every tab is still a working link.
+dead markup. Paging only runs on pages that actually ship `#blog-more`; the Chinese list has no button, so
+it shows all 37 cards.
+
+Both lists carry categories now. English: All (84) / Company News (3) / Industry News (5).
+Chinese (`zh/blog.html`): 全部 (37) / 公司新闻 (2) / 行业资讯 (3) / 产品知识 (32) — the 37 cards used to carry no
+`data-cat` at all, so `tools/zh-blog-cats.mjs` tags them once (idempotent). Because "knowledge" is a real
+subset there, `?cat=knowledge` means "all" only on a list where *every* card has that tag; the English list
+still resolves the old links that way. Without JavaScript every card stays visible and each tab is still a
+working link.
 
 **Industry tabs** (`app-aerospace.html`, `app-automotive.html`, `app-medical.html`,
-`app-automation.html`, `app-household.html`, `app-robot.html`) share one strip that lists the *other*
-industries; `data-soft-nav` makes the swap keep the scroll position. `tools/add-soft-nav-app.mjs` wires
-the six pages idempotently.
+`app-automation.html`, `app-household.html`, `app-robot.html`) share one strip under the heading
+"Applications"; `data-soft-nav` makes the swap keep the scroll position. The strip lists all six
+industries and marks the current one with `<span class="tab is-active" aria-current="page">` — a span, not
+a link, so it neither reloads the page nor vanishes from the bar. `tools/add-soft-nav-app.mjs` and
+`tools/app-current-tab.mjs` wire the six pages idempotently (keys: `data-soft-nav` and `data-current-app`).
 
 **Gallery filters** (`gallery.html`, `zh/gallery.html`) were already `<button data-filter>` chips that
 filter in place, so they never reloaded; nothing to change there.
 
 After a swap the soft navigator calls `window.__xyjInitProductFilter()` and `window.__xyjInitBlogFilter()`
 so either filter re-binds if it arrived through a soft navigation. Asset query strings are now a single
-`site.js?v=26` / `soft-nav.js?v=2` site-wide (`tools/bump-js-version.mjs`), replacing the drifted
-21/22/23/24 values.
+`site.js?v=27` / `site.css?v=28` / `soft-nav.js?v=2` site-wide (`tools/bump-js-version.mjs` normalises
+the JS number), replacing the drifted 21/22/23/24 values.
 
 **Product category data.** `data-cat` on `.card-product` must hold the URL slug
 (`cnc-machined-parts`, `pressing-accessories`, `cnc-lathe-accessories`,
