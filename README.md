@@ -919,7 +919,7 @@ bumped (`site.css?v=31`, `zh.css?v=25`) on all 280 pages.
 ## 14. Product specification data cleanup
 
 The product pages carry a specification table each. Those tables were the last place where the scraped source
-still showed through: 40 product pages, 430 cells, audited cell by cell.
+still showed through: 80 product pages (40 English, 40 Chinese), 820 cells, audited cell by cell.
 
 What was wrong:
 
@@ -945,6 +945,15 @@ What was changed:
 | Surface roughness: any value below Ra 0.1 replaced with the shop's real capability, **Ra 1.6 μm** | 18 files |
 | Labels unified to one vocabulary (*Item No.*, *Material*, *Maximum diameter*, *Finish*, *Machining precision*, *Sampling lead time*, *Production lead time*, *Prototyping lead time*, *Annual remaining capacity*, *Annual maximum capacity*) | 115 cells |
 | Brand `None` / `Other` / `XingYouJia` → `Xingyoujia` | throughout |
+
+The Chinese tables had their own layer of the same problem: an English *Per drawing — typically ±0.01 mm turned /
+±0.05 mm stamped* sitting in a Chinese table, 120 labels in a second vocabulary (*加工材料* / *材料* / *材质* all meaning
+material; *加工周期* / *批量加工周期* for lead time), values in half-width brackets (`38（mm）`), capacity cells reading
+`80000（件）`, and English fragments left in place (*Automatic lathe 车削*, `Hardened steel`, `Heat treatment`,
+`Plated`, `Prototype 4–7 天 · Production 8–15 天`). Those 120 labels were collapsed to one Chinese vocabulary
+(材质 / 货号 / 加工类型 / 加工工艺 / 加工精度 / 最大直径 / 最大长度 / 公差 / 表面粗糙度 / 打样周期 / 生产周期 /
+年剩余产能 / 年最大产能), 21 marketplace rows were dropped, and every value was localised and given its unit.
+Chinese product pages now use the same vocabulary throughout, so the spec block reads the same way on both sites.
 
 Two accessibility items surfaced in the same pass, both invisible at the viewport widths used by earlier sweeps:
 the WhatsApp float's white label sat on `#25d366` at **1.98:1** (the label only appears at ≥1280 px, and it is
@@ -1122,7 +1131,7 @@ WebPage + BreadcrumbList、1,350 张图补真实 width/height（并给全局 img
 
 ### 产品规格表清理（本轮）
 
-40 个产品页、430 个规格单元格逐格过了一遍。问题集中在三类：从电商详情页抄来的属性（价格区间、包装规格、
+80 个产品页（40 英文 + 40 中文）、820 个规格单元格逐格过了一遍。问题集中在三类：从电商详情页抄来的属性（价格区间、包装规格、
 是否有专利、适用性别、风格、上市时间、贸易属性、统一换算单位、质量等级、跨境专供等）、一个格子里塞两个属性
 （`非库存产品  质量等级  一等品`）、以及数值没有单位（`公差 0.02`、`长度 7`、`重量 20`）。还有两页把整段规格
 塞进了一个 `<strong>`；表面粗糙度写成了 `0.0211`、`Ra 0.0211 μm` 这种任何工艺都做不到的值。
@@ -1131,6 +1140,13 @@ WebPage + BreadcrumbList、1,350 张图补真实 width/height（并给全局 img
 的写法，虚假粗糙度统一改成本厂实际能力 **Ra 1.6 μm**，115 处标签统一到一套词表（Item No. / Material /
 Maximum diameter / Finish / Machining precision / Sampling lead time / Production lead time / Annual remaining
 capacity 等），品牌里的 `None`、`Other`、`XingYouJia` 统一为 `Xingyoujia`。
+
+中文页的表格另有一层问题：中文表里塞着英文整句「Per drawing — typically ±0.01 mm turned / ±0.05 mm stamped」，
+标签又用第二套词汇（加工材料 / 材料 / 材质 都指材料，加工周期 / 批量加工周期 都指交期）；数值写成半角括号的
+「38（mm）」，产能写成「80000（件）」，还夹着「Automatic lathe 车削」「Hardened steel」「Heat treatment」
+「Prototype 4–7 天 · Production 8–15 天」这类中英混排。这 120 个标签已统一成一套中文词汇（材质 / 货号 / 加工类型 /
+加工工艺 / 加工精度 / 最大直径 / 最大长度 / 公差 / 表面粗糙度 / 打样周期 / 生产周期 / 年剩余产能 / 年最大产能），
+删掉 21 行电商属性，数值全部本地化并补齐单位 —— 现在中英文两个站的规格表读起来是同一套写法。
 
 同轮还修掉两个只在宽屏才出现的可访问性问题：WhatsApp 悬浮按钮的白字压在 `#25d366` 上只有 **1.98:1**
 （文字标签在 ≥1280 px 才显示，之前的扫描视口更窄所以漏检），现改为 `#0f7a4d`（**5.37:1**）；
