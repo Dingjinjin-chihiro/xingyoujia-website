@@ -81,6 +81,8 @@
     if (typeof restoreY === "number") window.scrollTo(0, restoreY);
     if (window.__xyjInitProductFilter) window.__xyjInitProductFilter();
     if (window.__xyjInitBlogFilter) window.__xyjInitBlogFilter();
+    // re-tag the fresh <main> for scroll reveals and re-measure the banner
+    if (window.__xyjInitMotion) window.__xyjInitMotion();
 
     var heading = main.querySelector("h1");
     if (moveFocus && heading) {

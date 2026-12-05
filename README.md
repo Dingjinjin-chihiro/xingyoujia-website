@@ -1017,6 +1017,60 @@ CSS cache paths were bumped to `site.css?v=33` and `zh.css?v=26` on all 280 page
 
 
 ---
+
+## 16. Motion layer
+
+The site now has a motion layer, still with no third-party animation library and still no CDN request at runtime.
+`assets/js/motion.js` (new, loaded by all 280 pages after `site.js`) does the observing; the styling lives at the
+end of `assets/css/site.css`.
+
+**How it degrades.** Every rule that could hide content is scoped to `html[data-motion="on"]`, and `motion.js` only
+sets that attribute when `prefers-reduced-motion: reduce` is *not* requested and `IntersectionObserver` exists. With
+no JavaScript, no observer support, or reduced motion enabled, no rule matches and each page renders exactly as it did
+before this round. Displacement uses the independent `translate` property rather than `transform`, so it never fights
+the `translateY` the product cards already use for their hover lift.
+
+| Effect | Where | Detail |
+|---|---|---|
+| Scroll reveal | section headings, product/blog cards, advantage items, stats, gallery and certificate figures, logo strip, panels, side nav, contact list | opacity 0 → 1 and 24 px → 0 over 0.7 s; siblings stagger 60 ms, capped at 4 steps |
+| Heading rule | every `.section-head` without a tab row | the 46 px red bar grows from `scaleX(0)` as the heading reveals |
+| Tabs | products/blog filter rows | underline now scales from the centre instead of appearing |
+| Header | all pages | shadow fades in once the page scrolls past 8 px |
+| Reading progress | all pages | 2 px gradient bar, `scaleX` of scroll ratio, appears after 60 px, `aria-hidden` |
+| Hero | home page | the active slide's image drifts `scale(1.004) → 1.06` over 7 s |
+| Page banner | inner pages | image parallaxes up to 46 px behind the title |
+| Cards and links | product/blog cards, gallery, logo strip, advantage items, footer links, nav links | hover lift, image `scale`, icon tilt, underline growth — all inside `@media (hover: hover) and (pointer: fine)` |
+| Buttons | `.btn-red` | a white highlight sweeps across on hover |
+| Drawer, language menu, page transitions | all pages | `xyj-slide`, `xyj-pop`, and a 0.16 s / 0.3 s cross-fade for view transitions |
+
+**Reveal timing.** `motion.js` tags targets once per page (and again after soft navigation, which swaps `<main>` without
+a reload — `soft-nav.js` now calls `window.__xyjInitMotion()`). A target whose top edge is already inside the viewport
+is marked shown immediately: it was painted visible, and hiding it at that point would read as a flicker. Only
+below-the-fold targets are hidden, and the transition is armed *after* they are hidden, so nothing ever fades out.
+The observer uses `rootMargin: 0px 0px -70px 0px` so a block reveals just before it reaches the fold.
+
+**Verification.** The axe sweep can now be run in the static (reduced-motion) state, which is the visual equivalent of
+the site before this round:
+
+```bash
+cd C:/PROJ/_aa && REDUCED=1 node axe-all.mjs 1280 900   # CSS motion disabled
+cd C:/PROJ/_aa && node axe-all.mjs 1280 900 blog.html   # motion on, one page
+```
+
+- All 280 pages with reduced motion at 1280×900: **0 violations, 0 horizontal overflow**.
+- Motion enabled, sampled pages (home, about, blog, contact, products, capabilities, a news article, a product page,
+  `zh/index.html`): **0 violations**; the progress bar and the hidden reveal targets introduce nothing.
+- Reveal timing spot check on `blog.html`: first card starts at 922 px (below the fold), so 24 cards are hidden and
+  armed, 60 are shown; scrolling the seventh card into view leaves it at opacity 0 with no running animation, then
+  0.9 s later opacity is 0.46 with a 0.24 s stagger delay — it fades in rather than out.
+- Regression audits unchanged: `linkcheck` 18,524 links across 280 pages, 0 broken; `jsonld-check` 278 blocks,
+  0 bad JSON, 0 breadcrumb issues; `audit-a11y` all counters zero; soft navigation and the mobile drawer were
+  exercised in Chromium with no console errors.
+
+Cache paths were bumped to `site.css?v=34`, `site.js?v=28`, `soft-nav.js?v=3` and the new `motion.js?v=1` on all
+280 pages.
+
+---
 ## 中文说明
 
 ### 这是什么
@@ -1251,6 +1305,52 @@ cd C:/PROJ/_aa && node axe-all.mjs 390 844    # 手机
 | 390×844 | 280 | 0 | 0 |
 
 缓存版本号已提到 `site.css?v=33`、`zh.css?v=26`（280 页）。
+
+### 动效层（本轮）
+
+给站点加了一层克制的动效，仍然不引第三方动画库、运行时不请求任何 CDN。观察逻辑在新文件
+`assets/js/motion.js`（280 页都在 `site.js` 之后加载），样式写在 `site.css` 末尾。
+
+**怎么降级**：所有会“藏内容”的规则都限定在 `html[data-motion="on"]` 下，而这个属性只有 `motion.js` 在系统
+没要求减弱动效、且浏览器支持 `IntersectionObserver` 时才加。关掉 JS、浏览器不支持、或用户在系统里开了
+“减少动态效果”，没有任何规则命中，页面和这一轮之前完全一样。位移用独立的 `translate` 属性而不是 `transform`，
+所以不会和产品卡片 hover 的 `translateY` 打架。
+
+| 动效 | 位置 | 做法 |
+|---|---|---|
+| 滚动揭示 | 栏目标题、产品/博客卡片、优势项、统计数字、相册与证书图、合作 logo、表单面板、侧边导航、联系方式 | 透明度 0→1、上移 24 px→0，0.7 s；同级元素错峰 60 ms，最多 4 级 |
+| 标题红线 | 没有 tab 行的 `.section-head` | 46 px 红条随标题从 `scaleX(0)` 展开 |
+| 筛选 tab | 产品/博客筛选行 | 下划线改为从中间展开，不再突然出现 |
+| 页头 | 全部页面 | 滚动超过 8 px 后淡入投影 |
+| 阅读进度 | 全部页面 | 顶部 2 px 渐变条，按滚动比例 `scaleX`，60 px 后才出现，`aria-hidden` |
+| 首屏 | 首页 | 当前轮播图缓慢放大 1.004→1.06（7 s） |
+| 内页横幅 | 内页 | 图片在标题后视差上移最多 46 px |
+| 卡片与链接 | 产品/博客卡、相册、logo、优势项、页脚链接、导航 | hover 上浮、图片放大、图标微旋、下划线展开；全部包在 `@media (hover: hover) and (pointer: fine)` 里 |
+| 按钮 | `.btn-red` | hover 时一道白色高光斜扫过 |
+| 抽屉、语言菜单、页面过渡 | 全部页面 | `xyj-slide`、`xyj-pop`，view transition 用 0.16 s / 0.3 s 交叉淡入淡出 |
+
+**揭示的时序**：`motion.js` 每页打一次标，软导航换掉 `<main>` 后由 `soft-nav.js` 调 `window.__xyjInitMotion()`
+重新打标。首屏内（上边缘已在视口里）的目标直接标记为已显示——它本来就是可见的，这时再藏起来只会闪一下；
+只有折叠线以下的目标才隐藏，而且“先隐藏、后挂过渡”，所以任何元素都不会出现淡出的反向动画。观察器用
+`rootMargin: 0px 0px -70px 0px`，元素进到折叠线上方一点就开始播。
+
+**验证**：axe 现在可以在“静态态”（等于这一轮之前的样子）下跑：
+
+```bash
+cd C:/PROJ/_aa && REDUCED=1 node axe-all.mjs 1280 900   # 关掉动效
+cd C:/PROJ/_aa && node axe-all.mjs 1280 900 blog.html   # 开动效，抽一页
+```
+
+- 减弱动效 + 1280×900，280 页：**0 违规、0 横向溢出**。
+- 开动效抽样（首页、关于、博客、联系、产品、能力、一篇新闻、一个产品页、`zh/index.html`）：**0 违规**，
+  进度条和隐藏的揭示目标都没有引入问题。
+- 以 `blog.html` 抽查时序：首卡 top=922（在首屏外），24 张卡处于“已隐藏 + 已挂过渡”、60 张已显示；把第 7 张
+  滚进视口后 60 ms 仍是 opacity 0 且没有运行中的动画（说明隐藏那一步没有过渡），0.9 s 后 opacity 0.46、
+  错峰延迟 0.24 s，是淡入而不是淡出。
+- 回归审计不变：`linkcheck` 280 页 18,524 条链接 0 断链；`jsonld-check` 278 块 0 坏 JSON、0 面包屑问题；
+  `audit-a11y` 各项为 0；软导航和移动端抽屉都在 Chromium 里点过，无 console 报错。
+
+缓存版本号提到 `site.css?v=34`、`site.js?v=28`、`soft-nav.js?v=3`，新文件 `motion.js?v=1`（280 页）。
 
 ### 上线
 
