@@ -214,7 +214,8 @@ FAI, PPAP, RoHS/REACH).
   limits, `FILTER_VALIDATE_EMAIL`, header-injection blocking, 64 KB body cap, JSON responses,
   `mail()` delivery with the reason logged on failure.
 - Contact page also carries address, phone, WhatsApp, e-mail, working hours, process steps, a
-  click-to-load Google map (no third-party request until the visitor asks for it) and an FAQ.
+  schematic location card whose links open AMap, Baidu Maps or Tencent Maps in a new tab (Google
+  Maps is blocked in mainland China and is not used anywhere on the site) and an FAQ.
 
 ### 3.9 Chinese site and the language switch
 
@@ -1069,6 +1070,31 @@ cd C:/PROJ/_aa && node axe-all.mjs 1280 900 blog.html   # motion on, one page
 
 Cache paths were bumped to `site.css?v=34`, `site.js?v=28`, `soft-nav.js?v=3` and the new `motion.js?v=1` on all
 280 pages.
+## 17. Maps: no Google, three links that work in mainland China
+
+The contact page used to offer a click-to-load Google Maps iframe. That is useless to the audience the Chinese site
+is written for — Google Maps is unreachable in mainland China — so both language versions now show a drawing of the
+site with three ordinary links:
+
+| Link | Target | Why |
+|---|---|---|
+| AMap / Gaode | `uri.amap.com/search?keyword=…&city=441900` | the default map app on most Android phones sold in China |
+| Baidu Maps | `api.map.baidu.com/geocoder?address=…&output=html` | desktop fallback, and the usual choice when AMap is not installed |
+| Tencent Maps | `apis.map.qq.com/uri/v1/search?keyword=…` | the map built into WeChat, useful when the visitor arrives from a WeChat share |
+
+All three are geocoded from the same postal address (No. 5 Longnan Road, Dalong Industrial Zone, Youganpu, Fenggang
+Town, Dongguan), so the pin lands wherever that provider resolves the address — no invented coordinates. The panel
+itself is an inline SVG street sketch, labelled “schematic only, not to scale”; it is `aria-hidden` decoration and the
+address is repeated as real text underneath.
+
+Because the links are plain `<a target="_blank" rel="noopener">`, **no map provider is contacted until the visitor
+clicks**, which keeps the zero-third-party-request promise. The Chinese page’s old “加载谷歌地图” button had no event
+handler at all (a dead control); it is gone with the rest of the map loader, and the now-unused `.map-block` styles
+were removed from `zh.css`. Both privacy pages were reworded to say no map is embedded.
+
+Verified: `contact.html` and `zh/contact.html` at 1280×900 and 390×844 — 0 axe violations, 0 horizontal overflow,
+no console errors; all 280 pages still pass `linkcheck` and `jsonld-check`. Cache paths were bumped again
+(`site.css?v=35`, `site.js?v=29`, `zh.css?v=27`, `soft-nav.js?v=4`).
 
 ---
 ## 中文说明
@@ -1351,6 +1377,28 @@ cd C:/PROJ/_aa && node axe-all.mjs 1280 900 blog.html   # 开动效，抽一页
   `audit-a11y` 各项为 0；软导航和移动端抽屉都在 Chromium 里点过，无 console 报错。
 
 缓存版本号提到 `site.css?v=34`、`site.js?v=28`、`soft-nav.js?v=3`，新文件 `motion.js?v=1`（280 页）。
+
+### 地图：去掉谷歌，换成国内能用的三个入口（本轮）
+
+联系页原来放的是“点击加载谷歌地图”的 iframe。对中文站的目标读者来说这东西基本打不开——国内访问不了谷歌地图，
+所以中英两版现在都改成一幅厂区位置示意图加三个普通链接：
+
+| 链接 | 指向 | 说明 |
+|---|---|---|
+| 高德地图 | `uri.amap.com/search?keyword=…&city=441900` | 国内安卓手机默认地图 App，命中率最高 |
+| 百度地图 | `api.map.baidu.com/geocoder?address=…&output=html` | 桌面端兜底，没装高德时最常用 |
+| 腾讯地图 | `apis.map.qq.com/uri/v1/search?keyword=…` | 微信内置地图，从微信分享点进来时顺手 |
+
+三个链接都用同一个邮政地址（广东省东莞市凤岗镇油甘埔大龙工业区龙南路5号）去检索，落点由各家自己解析，**没有
+编造经纬度**。面板本身是内联 SVG 画的街区示意图，标注了“位置示意图，非实际比例”，对读屏是 `aria-hidden` 的纯装饰，
+真实地址在下面用正文重复一遍。
+
+因为链接就是普通的 `<a target="_blank" rel="noopener">`，**不点就不会向任何地图服务发请求**，零第三方请求的承诺不变。
+顺带发现中文页原来的“加载谷歌地图”按钮根本没绑事件（是个死控件），已随整段加载逻辑一起删掉，`zh.css` 里没人用的
+`.map-block` 样式也清理了；中英两版隐私页的措辞同步改成“页面内不嵌入任何地图”。
+
+验证：`contact.html` 和 `zh/contact.html` 在 1280×900、390×844 下 0 axe 违规、0 横向溢出、无 console 报错；280 页
+`linkcheck`、`jsonld-check` 仍然全过。缓存号再提一版（`site.css?v=35`、`site.js?v=29`、`zh.css?v=27`、`soft-nav.js?v=4`）。
 
 ### 上线
 

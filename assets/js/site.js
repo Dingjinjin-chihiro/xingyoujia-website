@@ -239,17 +239,3 @@
     });
   });
 })();
-
-(function(){
-  var map = document.querySelector("[data-map]");
-  if (!map) return;
-  var btn = map.querySelector("[data-map-load]");
-  var frame = map.querySelector("[data-map-frame]");
-  if (!btn || !frame) return;
-  btn.addEventListener("click", function(){
-    frame.src = frame.getAttribute("data-src");
-    frame.hidden = false;
-    map.classList.add("is-loaded");
-    btn.remove();
-  });
-})();
